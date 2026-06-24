@@ -14,14 +14,22 @@ import com.healthapp.bodynex.R;
 import com.healthapp.bodynex.adapters.FamilyAdapter;
 import com.healthapp.bodynex.models.FamilyMember;
 
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.EditText;
+
+import com.google.android.material.textfield.TextInputEditText;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class FamilyMonitoringActivity extends AppCompatActivity {
 
     private RecyclerView rvFamilyMembers;
     private FamilyAdapter adapter;
     private List<FamilyMember> memberList;
+    private TextInputEditText etSearch;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,6 +38,33 @@ public class FamilyMonitoringActivity extends AppCompatActivity {
 
         initViews();
         loadDummyData();
+        setupSearch();
+    }
+
+    private void setupSearch() {
+        etSearch = findViewById(R.id.etSearchFamily);
+        etSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                filter(s.toString());
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {}
+        });
+    }
+
+    private void filter(String text) {
+        List<FamilyMember> filteredList = new ArrayList<>();
+        for (FamilyMember item : memberList) {
+            if (item.getName().toLowerCase().contains(text.toLowerCase())) {
+                filteredList.add(item);
+            }
+        }
+        adapter.updateList(filteredList);
     }
 
     private void setupToolbar() {

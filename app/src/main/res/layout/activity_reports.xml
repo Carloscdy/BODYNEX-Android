@@ -17,6 +17,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
+            android:background="@color/colorBackground"
             app:navigationIcon="@drawable/ic_arrow_left"
             app:navigationIconTint="@color/colorTextPrimary">
 
@@ -37,6 +38,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"
+        android:fillViewport="true"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
@@ -198,15 +200,34 @@
                 android:layout_width="match_parent"
                 android:layout_height="60dp"
                 android:layout_marginTop="32dp"
-                android:layout_marginBottom="40dp"
-                android:text="@string/download_pdf"
+                android:text="Download PDF"
                 android:textAllCaps="false"
                 android:textColor="@color/colorTextWhite"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                app:backgroundTint="@color/colorPrimary"
+                app:backgroundTint="@color/colorSuccess"
                 app:cornerRadius="16dp"
                 app:icon="@drawable/medicalreport"
+                app:iconSize="24dp"
+                app:iconGravity="textStart"
+                app:iconPadding="12dp"
+                app:iconTint="@color/colorTextWhite" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnShareReport"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="40dp"
+                android:text="Share Report"
+                android:textAllCaps="false"
+                android:textColor="@color/colorTextWhite"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/colorSuccess"
+                app:cornerRadius="16dp"
+                app:icon="@android:drawable/ic_menu_share"
+                app:iconSize="24dp"
                 app:iconGravity="textStart"
                 app:iconPadding="12dp"
                 app:iconTint="@color/colorTextWhite" />

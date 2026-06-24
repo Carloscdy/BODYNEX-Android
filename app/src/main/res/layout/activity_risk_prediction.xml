@@ -17,6 +17,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
+            android:background="@color/colorBackground"
             app:navigationIcon="@drawable/ic_arrow_left"
             app:navigationIconTint="@color/colorTextPrimary">
 
@@ -35,7 +36,7 @@
                 android:layout_height="24dp"
                 android:layout_gravity="end"
                 android:layout_marginEnd="16dp"
-                android:src="@android:drawable/ic_dialog_info"
+                android:src="@drawable/outline_symptoms_24"
                 app:tint="@color/colorTextPrimary" />
 
         </com.google.android.material.appbar.MaterialToolbar>
@@ -46,6 +47,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"
+        android:fillViewport="true"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
@@ -123,13 +125,13 @@
                     <!-- GAUGE / PROGRESS -->
                     <FrameLayout
                         android:layout_width="220dp"
-                        android:layout_height="140dp"
+                        android:layout_height="220dp"
                         android:layout_marginTop="32dp">
 
                         <com.mikhaellopez.circularprogressbar.CircularProgressBar
                             android:id="@+id/riskProgress"
-                            android:layout_width="220dp"
-                            android:layout_height="220dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
                             app:cpb_background_progressbar_color="#E0E0E0"
                             app:cpb_background_progressbar_width="14dp"
                             app:cpb_progress="22"
@@ -140,8 +142,7 @@
                         <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="center_horizontal"
-                            android:layout_marginTop="45dp"
+                            android:layout_gravity="center"
                             android:gravity="center"
                             android:orientation="vertical">
 
@@ -425,9 +426,10 @@
                 android:textColor="@color/colorTextWhite"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                app:backgroundTint="@color/colorPrimary"
+                app:backgroundTint="@color/colorSuccess"
                 app:cornerRadius="16dp"
                 app:icon="@drawable/medicalreport"
+                app:iconSize="24dp"
                 app:iconGravity="textStart"
                 app:iconPadding="12dp"
                 app:iconTint="@color/colorTextWhite" />

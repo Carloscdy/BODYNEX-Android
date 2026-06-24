@@ -16,6 +16,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
+            android:background="@color/colorBackground"
             app:navigationIcon="@drawable/ic_arrow_left"
             app:navigationIconTint="@color/colorTextPrimary">
 
@@ -43,6 +44,7 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:fillViewport="true"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
@@ -372,24 +374,36 @@
                     android:layout_height="60dp"
                     android:layout_weight="1"
                     android:layout_marginEnd="8dp"
-                    android:text="Download PDF"
+                    android:text="Download"
                     android:textColor="@color/colorTextWhite"
+                    android:textAllCaps="false"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
                     app:iconTint="@color/colorTextWhite"
                     app:backgroundTint="@color/colorSuccess"
                     app:cornerRadius="12dp"
-                    app:icon="@drawable/medicalreport" />
+                    app:icon="@drawable/medicalreport"
+                    app:iconSize="20dp"
+                    app:iconGravity="textStart"
+                    app:iconPadding="4dp" />
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnShareReport"
                     android:layout_width="0dp"
                     android:layout_height="60dp"
                     android:layout_weight="1"
                     android:layout_marginStart="8dp"
-                    android:text="Share Report"
+                    android:text="Share"
                     android:textColor="@color/colorTextWhite"
+                    android:textAllCaps="false"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
                     app:iconTint="@color/colorTextWhite"
                     app:backgroundTint="@color/colorSuccess"
                     app:cornerRadius="12dp"
-                    app:icon="@android:drawable/ic_menu_share" />
+                    app:icon="@android:drawable/ic_menu_share"
+                    app:iconSize="20dp"
+                    app:iconGravity="textStart"
+                    app:iconPadding="4dp" />
             </LinearLayout>
 
             <!-- EMERGENCY CONTACT -->

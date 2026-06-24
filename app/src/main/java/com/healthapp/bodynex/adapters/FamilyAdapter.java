@@ -28,6 +28,11 @@ public class FamilyAdapter extends RecyclerView.Adapter<FamilyAdapter.ViewHolder
         this.context = context;
     }
 
+    public void updateList(List<FamilyMember> newList) {
+        this.members = newList;
+        notifyDataSetChanged();
+    }
+
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
