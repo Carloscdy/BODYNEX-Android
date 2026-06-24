@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Primary Brand Colors -->
+    <color name="colorPrimary">#2E7D32</color>
+    <color name="colorPrimaryDark">#1B5E20</color>
+    <color name="colorPrimaryLight">#4CAF50</color>
+    <color name="colorAccent">#66BB6A</color>
+
+    <!-- Background Colors -->
+    <color name="colorBackground">#F5F5F5</color>
+    <color name="colorCard">#FFFFFF</color>
+    <color name="colorSplashBg">#1B5E20</color>
+
+    <!-- Text Colors -->
+    <color name="colorTextPrimary">#212121</color>
+    <color name="colorTextSecondary">#757575</color>
+    <color name="colorTextHint">#BDBDBD</color>
+    <color name="colorTextWhite">#FFFFFF</color>
+    <color name="colorTextGreen">#2E7D32</color>
+
+    <!-- Status Colors -->
+    <color name="colorDanger">#D32F2F</color>
+    <color name="colorDangerLight">#FFEBEE</color>
+    <color name="colorWarning">#F57C00</color>
+    <color name="colorWarningLight">#FFF3E0</color>
+    <color name="colorSuccess">#388E3C</color>
+    <color name="colorSuccessLight">#E8F5E9</color>
+    <color name="colorInfo">#1565C0</color>
+    <color name="colorInfoLight">#E3F2FD</color>
+
+    <!-- Health Metrics Colors -->
+    <color name="colorBP">#E53935</color>
+    <color name="colorSugar">#FB8C00</color>
+    <color name="colorBMI">#2196F3</color>
+    <color name="colorSteps">#43A047</color>
+    <color name="colorSleep">#7B1FA2</color>
+    <color name="colorHeart">#E91E63</color>
+    <color name="colorWater">#0288D1</color>
+    <color name="colorCalories">#FF6F00</color>
+
+    <!-- Sleep Specific -->
+    <color name="colorSleepBg">#F5F7FA</color>
+    <color name="colorSleepSummaryStart">#0D3D22</color>
+    <color name="colorSleepSummaryEnd">#2E7D32</color>
+    <color name="colorSleepStatusExcellent">#2E7D32</color>
+    <color name="colorSleepStatusGood">#4CAF50</color>
+    <color name="colorSleepStatusFair">#FFA726</color>
+    <color name="colorSleepStatusPoor">#E53935</color>
+
+    <!-- Graph Colors -->
+    <color name="colorGraphLine">#4CAF50</color>
+    <color name="colorGraphFill">#80C783</color>
+
+    <!-- Divider -->
+    <color name="colorDivider">#E0E0E0</color>
+
+    <!-- Bottom Navigation -->
+    <color name="colorNavSelected">#2E7D32</color>
+    <color name="colorNavUnselected">#9E9E9E</color>
+
+    <!-- Switch/Toggle -->
+    <color name="colorSwitchOn">#2E7D32</color>
+    <color name="colorSwitchOff">#BDBDBD</color>
+
+    <!-- Onboarding Dots -->
+    <color name="colorDotActive">#2E7D32</color>
+    <color name="colorDotInactive">#C8E6C9</color>
+
+</resources>

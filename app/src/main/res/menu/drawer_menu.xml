@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+
+        <item
+            android:id="@+id/menu_bmi"
+            android:title="BMI Calculator"
+            android:icon="@drawable/bmi"/>
+
+        <item
+            android:id="@+id/menu_health"
+            android:title="Health Monitor"
+            android:icon="@drawable/bloodpressure"/>
+
+        <item
+            android:id="@+id/menu_sleep"
+            android:title="Sleep Analysis"
+            android:icon="@drawable/dream"/>
+
+        <item
+            android:id="@+id/menu_family"
+            android:title="Family Monitoring"
+            android:icon="@drawable/family"/>
+
+        <item
+            android:id="@+id/menu_risk"
+            android:title="Risk Prediction"
+            android:icon="@drawable/dashboard"/>
+
+        <item
+            android:id="@+id/menu_reminder"
+            android:title="Smart Reminders"
+            android:icon="@drawable/alarm"/>
+
+        <item
+            android:id="@+id/menu_map"
+            android:title="GPS Tracking"
+            android:icon="@drawable/footstep"/>
+
+    </group>
+
+    <item android:title="General">
+        <menu>
+
+            <item
+                android:id="@+id/menu_notifications"
+                android:title="Notifications"/>
+
+            <item
+                android:id="@+id/menu_settings"
+                android:title="Settings"/>
+
+            <item
+                android:id="@+id/menu_help"
+                android:title="Help &amp; Support"/>
+
+            <item
+                android:id="@+id/menu_about"
+                android:title="About"/>
+
+            <item
+                android:id="@+id/menu_logout"
+                android:title="Logout"/>
+
+        </menu>
+    </item>
+
+</menu>
