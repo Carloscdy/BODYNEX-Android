@@ -1,63 +1,50 @@
 package com.healthapp.bodynex.activities;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ObjectAnimator;
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.Handler;
 import android.widget.ProgressBar;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.healthapp.bodynex.R;
 import com.healthapp.bodynex.utils.SessionManager;
 
 public class SplashActivity extends AppCompatActivity {
 
-    private ProgressBar progressBar;
+    private static final long SPLASH_DURATION = 1800L;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_splash);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
 
-        progressBar = findViewById(R.id.progressBar);
+        ProgressBar progressBar = findViewById(R.id.progressBar);
+        SessionManager session = new SessionManager(this);
 
-        new Thread(() -> {
-
-            for (int i = 0; i <= 100; i++) {
-
-                int progress = i;
-
-                runOnUiThread(() ->
-                        progressBar.setProgress(progress)
-                );
-
-                try {
-                    Thread.sleep(30);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
+        ObjectAnimator animator = ObjectAnimator.ofInt(progressBar, "progress", 0, 100);
+        animator.setDuration(SPLASH_DURATION);
+        animator.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                routeNext(session);
             }
+        });
+        animator.start();
+    }
 
-            runOnUiThread(() -> {
-                Intent intent =
-                        new Intent(SplashActivity.this,
-                                OnboardingActivity.class);
-
-                startActivity(intent);
-                finish();
-            });
-
-        }).start();
-
+    private void routeNext(SessionManager session) {
+        Intent intent;
+        if (session.isLoggedIn()) {
+            intent = session.isProfileComplete()
+                    ? new Intent(this, DashboardActivity.class)      // returning user
+                    : new Intent(this, UserInfoSetupActivity.class); // signed up, setup unfinished
+        } else {
+            intent = new Intent(this, OnboardingActivity.class);     // logged out / first launch
+        }
+        startActivity(intent);
+        finish();
     }
 }

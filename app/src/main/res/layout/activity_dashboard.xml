@@ -36,9 +36,7 @@
                     android:textColor="@color/colorPrimary"
                     android:textSize="20sp"
                     android:textStyle="bold" />
-
             </com.google.android.material.appbar.MaterialToolbar>
-
         </com.google.android.material.appbar.AppBarLayout>
 
         <androidx.core.widget.NestedScrollView
@@ -83,14 +81,14 @@
                             <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:orientation="horizontal"
-                                android:layout_marginTop="4dp">
+                                android:layout_marginTop="4dp"
+                                android:orientation="horizontal">
 
                                 <TextView
                                     android:id="@+id/tvHealthScore"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="82"
+                                    android:text="0"
                                     android:textColor="@color/colorTextPrimary"
                                     android:textSize="36sp"
                                     android:textStyle="bold" />
@@ -98,21 +96,21 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
+                                    android:layout_gravity="bottom"
+                                    android:layout_marginBottom="6dp"
                                     android:text=" / 100"
                                     android:textColor="@color/colorTextSecondary"
-                                    android:textSize="18sp"
-                                    android:layout_gravity="bottom"
-                                    android:layout_marginBottom="6dp" />
+                                    android:textSize="18sp" />
                             </LinearLayout>
 
                             <TextView
+                                android:id="@+id/tvHealthStatus"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/status_good"
                                 android:textColor="@color/colorSuccess"
                                 android:textSize="16sp"
                                 android:textStyle="bold" />
-
                         </LinearLayout>
 
                         <com.mikhaellopez.circularprogressbar.CircularProgressBar
@@ -121,11 +119,10 @@
                             android:layout_height="80dp"
                             app:cpb_background_progressbar_color="#E0E0E0"
                             app:cpb_background_progressbar_width="8dp"
-                            app:cpb_progress="82"
+                            app:cpb_progress="0"
                             app:cpb_progressbar_color="@color/colorPrimary"
                             app:cpb_progressbar_width="8dp"
                             app:cpb_round_border="true" />
-
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
@@ -145,45 +142,23 @@
                         android:layout_margin="8dp"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="2dp">
-
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
                             android:padding="16dp">
-
-                            <ImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:src="@drawable/bmi"
-                                app:tint="@color/colorBMI"
+                            <ImageView android:layout_width="24dp" android:layout_height="24dp"
+                                android:src="@drawable/bmi" app:tint="@color/colorBMI"
                                 android:contentDescription="@string/label_bmi" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp"
-                                android:text="@string/label_bmi"
-                                android:textColor="@color/colorTextSecondary"
-                                android:textSize="12sp" />
-
-                            <TextView
-                                android:id="@+id/tvBMIValue"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="22.4"
-                                android:textColor="@color/colorTextPrimary"
-                                android:textSize="18sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/tvBMIStatus"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/bmi_normal"
-                                android:textColor="@color/colorSuccess"
-                                android:textSize="12sp" />
-
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp" android:text="@string/label_bmi"
+                                android:textColor="@color/colorTextSecondary" android:textSize="12sp" />
+                            <TextView android:id="@+id/tvBMIValue" android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" android:text="0.0"
+                                android:textColor="@color/colorTextPrimary" android:textSize="18sp" android:textStyle="bold" />
+                            <TextView android:id="@+id/tvBMIStatus" android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" android:text="—"
+                                android:textColor="@color/colorSuccess" android:textSize="12sp" />
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
 
@@ -195,44 +170,22 @@
                         android:layout_margin="8dp"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="2dp">
-
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
                             android:padding="16dp">
-
-                            <ImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:src="@drawable/footstep"
-                                app:tint="@color/colorSteps"
+                            <ImageView android:layout_width="24dp" android:layout_height="24dp"
+                                android:src="@drawable/footstep" app:tint="@color/colorSteps"
                                 android:contentDescription="@string/label_steps" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp"
-                                android:text="@string/label_steps"
-                                android:textColor="@color/colorTextSecondary"
-                                android:textSize="12sp" />
-
-                            <TextView
-                                android:id="@+id/tvStepsValue"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="5,432"
-                                android:textColor="@color/colorTextPrimary"
-                                android:textSize="18sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/label_steps"
-                                android:textColor="@color/colorTextSecondary"
-                                android:textSize="12sp" />
-
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp" android:text="@string/label_steps"
+                                android:textColor="@color/colorTextSecondary" android:textSize="12sp" />
+                            <TextView android:id="@+id/tvStepsValue" android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" android:text="0"
+                                android:textColor="@color/colorTextPrimary" android:textSize="18sp" android:textStyle="bold" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="@string/label_steps" android:textColor="@color/colorTextSecondary" android:textSize="12sp" />
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
 
@@ -244,48 +197,26 @@
                         android:layout_margin="8dp"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="2dp">
-
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
                             android:padding="16dp">
-
-                            <ImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:src="@drawable/dream"
-                                app:tint="@color/colorSleep"
+                            <ImageView android:layout_width="24dp" android:layout_height="24dp"
+                                android:src="@drawable/dream" app:tint="@color/colorSleep"
                                 android:contentDescription="@string/label_sleep" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp"
-                                android:text="@string/label_sleep"
-                                android:textColor="@color/colorTextSecondary"
-                                android:textSize="12sp" />
-
-                            <TextView
-                                android:id="@+id/tvSleepValue"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="7h 30m"
-                                android:textColor="@color/colorTextPrimary"
-                                android:textSize="18sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/label_total"
-                                android:textColor="@color/colorTextSecondary"
-                                android:textSize="12sp" />
-
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp" android:text="@string/label_sleep"
+                                android:textColor="@color/colorTextSecondary" android:textSize="12sp" />
+                            <TextView android:id="@+id/tvSleepValue" android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" android:text="0h 0m"
+                                android:textColor="@color/colorTextPrimary" android:textSize="18sp" android:textStyle="bold" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="@string/label_total" android:textColor="@color/colorTextSecondary" android:textSize="12sp" />
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
 
-                    <!-- HEART RATE -->
+                    <!-- BLOOD PRESSURE -->
                     <androidx.cardview.widget.CardView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -293,47 +224,25 @@
                         android:layout_margin="8dp"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="2dp">
-
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
                             android:padding="16dp">
-
-                            <ImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:src="@drawable/bloodpressure"
-                                app:tint="@color/colorHeart"
-                                android:contentDescription="@string/label_heart_rate" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp"
-                                android:text="@string/label_heart_rate"
-                                android:textColor="@color/colorTextSecondary"
-                                android:textSize="12sp" />
-
-                            <TextView
-                                android:id="@+id/tvHeartRateValue"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="72"
-                                android:textColor="@color/colorTextPrimary"
-                                android:textSize="18sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/unit_bpm"
-                                android:textColor="@color/colorTextSecondary"
-                                android:textSize="12sp" />
-
+                            <ImageView android:layout_width="24dp" android:layout_height="24dp"
+                                android:src="@drawable/bloodpressure" app:tint="@color/colorBP"
+                                android:contentDescription="@string/label_blood_pressure" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp" android:text="@string/label_blood_pressure"
+                                android:textColor="@color/colorTextSecondary" android:textSize="12sp" />
+                            <TextView android:id="@+id/tvBPValue" android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" android:text="0/0"
+                                android:textColor="@color/colorTextPrimary" android:textSize="18sp" android:textStyle="bold" />
+                            <TextView android:id="@+id/tvBPStatus" android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" android:text="@string/unit_mmhg"
+                                android:textColor="@color/colorTextSecondary" android:textSize="12sp" />
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
-
                 </GridLayout>
 
                 <!-- TODAY'S OVERVIEW -->
@@ -360,42 +269,22 @@
                         android:layout_margin="8dp"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="2dp">
-
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="center_vertical"
                             android:orientation="horizontal"
                             android:padding="16dp">
-
-                            <ImageView
-                                android:layout_width="32dp"
-                                android:layout_height="32dp"
-                                android:src="@drawable/drinkwater"
-                                app:tint="@color/colorWater"
+                            <ImageView android:layout_width="32dp" android:layout_height="32dp"
+                                android:src="@drawable/drinkwater" app:tint="@color/colorWater"
                                 android:contentDescription="@string/label_water" />
-
-                            <LinearLayout
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="12dp"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/label_water"
-                                    android:textColor="@color/colorTextSecondary"
-                                    android:textSize="12sp" />
-
-                                <TextView
-                                    android:id="@+id/tvWaterValue"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="2.0 / 3.0 L"
-                                    android:textColor="@color/colorTextPrimary"
-                                    android:textSize="14sp"
-                                    android:textStyle="bold" />
+                            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp" android:orientation="vertical">
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text="@string/label_water" android:textColor="@color/colorTextSecondary" android:textSize="12sp" />
+                                <TextView android:id="@+id/tvWaterValue" android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" android:text="0.0 / 3.0 L"
+                                    android:textColor="@color/colorTextPrimary" android:textSize="14sp" android:textStyle="bold" />
                             </LinearLayout>
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
@@ -408,85 +297,42 @@
                         android:layout_margin="8dp"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="2dp">
-
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="center_vertical"
                             android:orientation="horizontal"
                             android:padding="16dp">
-
-                            <ImageView
-                                android:layout_width="32dp"
-                                android:layout_height="32dp"
-                                android:src="@drawable/medicalreport"
-                                app:tint="@color/colorCalories"
+                            <ImageView android:layout_width="32dp" android:layout_height="32dp"
+                                android:src="@drawable/medicalreport" app:tint="@color/colorCalories"
                                 android:contentDescription="@string/label_calories" />
-
-                            <LinearLayout
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="12dp"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/label_calories"
-                                    android:textColor="@color/colorTextSecondary"
-                                    android:textSize="12sp" />
-
-                                <TextView
-                                    android:id="@+id/tvCaloriesValue"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="320 / 1500 kcal"
-                                    android:textColor="@color/colorTextPrimary"
-                                    android:textSize="14sp"
-                                    android:textStyle="bold" />
+                            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp" android:orientation="vertical">
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text="@string/label_calories" android:textColor="@color/colorTextSecondary" android:textSize="12sp" />
+                                <TextView android:id="@+id/tvCaloriesValue" android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" android:text="0 / 500 kcal"
+                                    android:textColor="@color/colorTextPrimary" android:textSize="14sp" android:textStyle="bold" />
                             </LinearLayout>
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
                 </LinearLayout>
 
-                <!-- Padding for BottomAppBar -->
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="80dp" />
-
+                <View android:layout_width="match_parent" android:layout_height="80dp" />
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
 
-        <com.google.android.material.bottomappbar.BottomAppBar
-            android:id="@+id/bottomAppBar"
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottomNav"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
-            app:fabAlignmentMode="center"
-            app:fabCradleMargin="8dp"
-            app:fabCradleRoundedCornerRadius="16dp"
-            app:fabCradleVerticalOffset="8dp">
-
-            <com.google.android.material.bottomnavigation.BottomNavigationView
-                android:id="@+id/bottomNav"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="16dp"
-                android:background="@android:color/transparent"
-                app:elevation="0dp"
-                app:menu="@menu/menu_bottom" />
-
-        </com.google.android.material.bottomappbar.BottomAppBar>
-
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/fabAdd"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@android:drawable/ic_input_add"
-            app:backgroundTint="@color/colorPrimary"
-            app:layout_anchor="@id/bottomAppBar"
-            app:tint="@android:color/white"
-            android:contentDescription="@string/nav_add" />
+            android:background="@color/colorCard"
+            app:elevation="8dp"
+            app:itemIconTint="@color/bottom_nav_color"
+            app:itemTextColor="@color/bottom_nav_color"
+            app:labelVisibilityMode="labeled"
+            app:menu="@menu/menu_bottom" />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
@@ -497,19 +343,6 @@
         android:layout_gravity="start"
         android:fitsSystemWindows="true"
         app:headerLayout="@layout/nav_header"
-        app:menu="@menu/drawer_menu">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="bottom|end"
-            android:layout_marginEnd="16dp"
-            android:layout_marginBottom="16dp"
-            android:text="@string/app_name"
-            android:textColor="@color/colorPrimary"
-            android:textStyle="bold"
-            android:textSize="14sp" />
-
-    </com.google.android.material.navigation.NavigationView>
+        app:menu="@menu/drawer_menu" />
 
 </androidx.drawerlayout.widget.DrawerLayout>

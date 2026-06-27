@@ -11,11 +11,10 @@
 
     </style>
 
-    <!-- Splash screen theme (no status bar) -->
-    <style name="SplashTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
-        <item name="android:windowBackground">@drawable/splash_background</item>
-        <item name="android:windowFullscreen">true</item>
-        <item name="colorPrimary">@color/colorPrimary</item>
+    <!-- Splash screen theme (Modern API) -->
+    <style name="SplashTheme" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/colorSplashBg</item>
+        <item name="postSplashScreenTheme">@style/Base.Theme.BODYNEX</item>
     </style>
 
     <!-- Green Button Style -->
