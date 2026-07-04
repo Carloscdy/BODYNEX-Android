@@ -134,7 +134,7 @@
                     <ImageView
                         android:layout_width="12dp"
                         android:layout_height="12dp"
-                        android:src="@drawable/drinkwater"
+                        android:src="@drawable/ic_water_drop"
                         app:tint="@color/colorWater" />
                     <TextView
                         android:id="@+id/tvWater"

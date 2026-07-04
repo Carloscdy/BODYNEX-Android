@@ -6,6 +6,18 @@ import com.healthapp.bodynex.models.LoginResponse;
 import com.healthapp.bodynex.models.RegisterRequest;
 import com.healthapp.bodynex.models.HealthProfileRequest;
 import com.healthapp.bodynex.models.Dashboard;
+import com.healthapp.bodynex.models.BmiRequest;
+import com.healthapp.bodynex.models.BmiResponse;
+import com.healthapp.bodynex.models.BpRequest;
+import com.healthapp.bodynex.models.BpResponse;
+import com.healthapp.bodynex.models.SugarRequest;
+import com.healthapp.bodynex.models.SugarResponse;
+import com.healthapp.bodynex.models.DailyTrackingRequest;
+import com.healthapp.bodynex.models.DailyTrackingResponse;
+import retrofit2.http.Query;
+import java.util.List;
+import retrofit2.http.DELETE;
+import retrofit2.http.Path;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.POST;
@@ -24,4 +36,31 @@ public interface ApiService {
 
     @GET("api/dashboard")
     Call<ApiResponse<Dashboard>> getDashboard();
+
+    @POST("api/bmi")
+    Call<ApiResponse<BmiResponse>> saveBmi(@Body BmiRequest request);
+
+    @GET("api/bmi")
+    Call<ApiResponse<List<BmiResponse>>> getBmiHistory();
+
+    @DELETE("api/bmi/{id}")
+    Call<ApiResponse<Object>> deleteBmi(@Path("id") long id);
+
+    @POST("api/health/bp")
+    Call<ApiResponse<BpResponse>> saveBp(@Body BpRequest request);
+
+    @GET("api/health/bp")
+    Call<ApiResponse<List<BpResponse>>> getBpHistory();
+
+    @POST("api/health/sugar")
+    Call<ApiResponse<SugarResponse>> saveSugar(@Body SugarRequest request);
+
+    @GET("api/health/sugar")
+    Call<ApiResponse<List<SugarResponse>>> getSugarHistory();
+
+    @POST("api/tracking")
+    Call<ApiResponse<DailyTrackingResponse>> saveTracking(@Body DailyTrackingRequest request);
+
+    @GET("api/tracking")
+    Call<ApiResponse<DailyTrackingResponse>> getTracking(@Query("date") String date);
 }

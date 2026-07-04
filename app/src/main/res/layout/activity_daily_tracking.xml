@@ -102,7 +102,7 @@
                         <ImageView
                             android:layout_width="32dp"
                             android:layout_height="32dp"
-                            android:src="@drawable/drinkwater"
+                            android:src="@drawable/ic_water_drop"
                             app:tint="@color/colorWater"
                             android:contentDescription="@string/label_water" />
 
@@ -379,46 +379,47 @@
                 android:id="@+id/cardSymptoms"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="2dp"
+                android:layout_marginTop="@dimen/spacing_md"
                 android:clickable="true"
                 android:focusable="true"
-                android:foreground="?attr/selectableItemBackground">
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/colorCard">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="top"
+                    android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="16dp">
+                    android:padding="@dimen/spacing_md">
 
                     <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
                         android:src="@drawable/outline_symptoms_24"
                         app:tint="@color/colorDanger"
                         android:contentDescription="@string/label_symptoms" />
 
                     <TextView
-                        android:layout_width="0dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
-                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:singleLine="true"
                         android:text="@string/label_symptoms"
                         android:textColor="@color/colorTextSecondary"
-                        android:textSize="14sp" />
+                        android:textSize="@dimen/text_md" />
 
                     <TextView
                         android:id="@+id/tvSymptomsStatus"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:gravity="end"
                         android:text="@string/status_no_symptoms"
                         android:textColor="@color/colorTextPrimary"
-                        android:textSize="14sp"
-                        android:textStyle="bold"
-                        android:gravity="end"
-                        android:lineSpacingExtra="4dp" />
+                        android:textSize="@dimen/text_body"
+                        android:textStyle="bold" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
@@ -427,6 +428,7 @@
                 android:id="@+id/btnSaveTracking"
                 android:layout_width="match_parent"
                 android:layout_height="64dp"
+                android:layout_marginTop="@dimen/spacing_xl"
                 android:text="@string/btn_save_record"
                 android:textAllCaps="false"
                 android:textSize="16sp"

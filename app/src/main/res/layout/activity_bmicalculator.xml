@@ -116,6 +116,8 @@
                 android:max="250"
                 android:progress="175"
                 android:progressDrawable="@drawable/seekbar_track"
+                android:thumb="@drawable/seekbar_thumb"
+                android:splitTrack="false"
                 android:thumbTint="@color/colorPrimary"
                 android:paddingStart="0dp"
                 android:paddingEnd="0dp" />
@@ -162,6 +164,8 @@
                 android:max="200"
                 android:progress="68"
                 android:progressDrawable="@drawable/seekbar_track"
+                android:thumb="@drawable/seekbar_thumb"
+                android:splitTrack="false"
                 android:thumbTint="@color/colorPrimary"
                 android:paddingStart="0dp"
                 android:paddingEnd="0dp" />
@@ -170,7 +174,7 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCalculateBMI"
                 android:layout_width="match_parent"
-                android:layout_height="64dp"
+                android:layout_height="56dp"
                 android:layout_marginTop="@dimen/spacing_xl"
                 android:text="@string/btn_calculate_bmi"
                 android:textAllCaps="false"
@@ -181,6 +185,22 @@
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 app:cornerRadius="12dp" />
+
+            <!-- Save Result -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSaveBMI"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="@dimen/spacing_md"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:text="@string/save_result"
+                android:textAllCaps="false"
+                android:textSize="18sp"
+                android:textColor="@color/colorTextWhite"
+                android:backgroundTint="@color/colorPrimary"
+                app:cornerRadius="12dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp" />
 
             <!-- Result Section -->
             <TextView
@@ -313,6 +333,34 @@
                 </LinearLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- History -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xl"
+                android:text="History"
+                android:textColor="@color/colorTextPrimary"
+                android:textSize="@dimen/text_lg"
+                android:textStyle="bold" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvBmiHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:nestedScrollingEnabled="false" />
+
+            <TextView
+                android:id="@+id/tvNoHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:gravity="center"
+                android:padding="@dimen/spacing_md"
+                android:text="No saved records yet"
+                android:textColor="@color/colorTextSecondary"
+                android:visibility="gone" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

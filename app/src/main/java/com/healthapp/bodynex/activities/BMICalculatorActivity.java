@@ -5,35 +5,62 @@ import android.os.Bundle;
 import android.widget.ImageView;
 import android.widget.SeekBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.healthapp.bodynex.R;
+import com.healthapp.bodynex.adapters.BmiHistoryAdapter;
+import com.healthapp.bodynex.api.ApiClient;
+import com.healthapp.bodynex.api.ApiService;
+import com.healthapp.bodynex.models.ApiResponse;
+import com.healthapp.bodynex.models.BmiRequest;
+import com.healthapp.bodynex.models.BmiResponse;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class BMICalculatorActivity extends AppCompatActivity {
 
     private SeekBar seekHeight, seekWeight;
     private TextView tvHeightValue, tvWeightValue, tvHeightUnit, tvWeightUnit, tvHeightLabel, tvWeightLabel;
-    private TextView tvBMIResult, tvBMICategory;
+    private TextView tvBMIResult, tvBMICategory, tvNoHistory;
     private ImageView ivIndicator;
-    private MaterialButton btnMetric, btnUS;
+    private MaterialButton btnMetric, btnUS, btnSaveBMI;
+    private RecyclerView rvBmiHistory;
 
     private boolean isMetric = true;
+
+    private ApiService apiService;
+    private final List<BmiResponse> historyItems = new ArrayList<>();
+    private BmiHistoryAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_bmicalculator);
 
+        apiService = ApiClient.getApiService(this);
+
         setupToolbar();
         initViews();
+        setupHistory();
         setupBackPress();
+
+        loadHistory();
     }
 
     private void setupToolbar() {
@@ -69,9 +96,12 @@ public class BMICalculatorActivity extends AppCompatActivity {
         tvBMIResult = findViewById(R.id.tvBMIResult);
         tvBMICategory = findViewById(R.id.tvBMICategory);
         ivIndicator = findViewById(R.id.ivIndicator);
+        tvNoHistory = findViewById(R.id.tvNoHistory);
+        rvBmiHistory = findViewById(R.id.rvBmiHistory);
 
         btnMetric = findViewById(R.id.btnMetric);
         btnUS = findViewById(R.id.btnUS);
+        btnSaveBMI = findViewById(R.id.btnSaveBMI);
 
         MaterialButton btnCalculateBMI = findViewById(R.id.btnCalculateBMI);
         MaterialButtonToggleGroup toggleUnit = findViewById(R.id.toggleUnit);
@@ -82,7 +112,6 @@ public class BMICalculatorActivity extends AppCompatActivity {
             }
         });
 
-        // Initialize with Metric - Ensure visually correct
         btnMetric.post(() -> updateUnitSystem(true));
 
         SeekBar.OnSeekBarChangeListener listener = new SeekBar.OnSeekBarChangeListener() {
@@ -94,20 +123,23 @@ public class BMICalculatorActivity extends AppCompatActivity {
                     tvWeightValue.setText(String.valueOf(progress));
                 }
             }
-
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {}
-
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {}
+            @Override public void onStartTrackingTouch(SeekBar seekBar) {}
+            @Override public void onStopTrackingTouch(SeekBar seekBar) {}
         };
 
         seekHeight.setOnSeekBarChangeListener(listener);
         seekWeight.setOnSeekBarChangeListener(listener);
 
         btnCalculateBMI.setOnClickListener(v -> calculateBMI());
+        btnSaveBMI.setOnClickListener(v -> saveBmi());
 
         calculateBMI();
+    }
+
+    private void setupHistory() {
+        adapter = new BmiHistoryAdapter(historyItems, this::confirmDelete);
+        rvBmiHistory.setLayoutManager(new LinearLayoutManager(this));
+        rvBmiHistory.setAdapter(adapter);
     }
 
     private void updateUnitSystem(boolean metric) {
@@ -179,6 +211,92 @@ public class BMICalculatorActivity extends AppCompatActivity {
         }
     }
 
+    private double heightCmForSave() {
+        return isMetric ? seekHeight.getProgress() : seekHeight.getProgress() * 2.54;
+    }
+
+    private double weightKgForSave() {
+        return isMetric ? seekWeight.getProgress() : seekWeight.getProgress() * 0.453592;
+    }
+
+    private void saveBmi() {
+        double heightCm = heightCmForSave();
+        double weightKg = weightKgForSave();
+
+        if (heightCm < 50 || weightKg < 10) {
+            Toast.makeText(this, "Enter valid height and weight", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        btnSaveBMI.setEnabled(false);
+        apiService.saveBmi(new BmiRequest(heightCm, weightKg)).enqueue(new Callback<>() {
+            @Override
+            public void onResponse(@NonNull Call<ApiResponse<BmiResponse>> call,
+                                   @NonNull Response<ApiResponse<BmiResponse>> response) {
+                btnSaveBMI.setEnabled(true);
+                if (response.isSuccessful() && response.body() != null && response.body().isSuccess()) {
+                    Toast.makeText(BMICalculatorActivity.this, "Saved to your records", Toast.LENGTH_SHORT).show();
+                    loadHistory();
+                } else {
+                    Toast.makeText(BMICalculatorActivity.this, "Could not save", Toast.LENGTH_SHORT).show();
+                }
+            }
+            @Override
+            public void onFailure(@NonNull Call<ApiResponse<BmiResponse>> call, @NonNull Throwable t) {
+                btnSaveBMI.setEnabled(true);
+                Toast.makeText(BMICalculatorActivity.this, getString(R.string.error_network), Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private void loadHistory() {
+        apiService.getBmiHistory().enqueue(new Callback<>() {
+            @Override
+            public void onResponse(@NonNull Call<ApiResponse<List<BmiResponse>>> call,
+                                   @NonNull Response<ApiResponse<List<BmiResponse>>> response) {
+                if (response.isSuccessful() && response.body() != null
+                        && response.body().isSuccess() && response.body().getData() != null) {
+                    historyItems.clear();
+                    historyItems.addAll(response.body().getData());
+                    adapter.notifyDataSetChanged();
+                    tvNoHistory.setVisibility(historyItems.isEmpty() ? TextView.VISIBLE : TextView.GONE);
+                }
+            }
+            @Override
+            public void onFailure(@NonNull Call<ApiResponse<List<BmiResponse>>> call, @NonNull Throwable t) {
+                // silent; history stays empty on network error
+            }
+        });
+    }
+
+    private void confirmDelete(BmiResponse item) {
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("Delete record")
+                .setMessage("Remove this BMI record?")
+                .setPositiveButton("Delete", (d, w) -> deleteBmi(item))
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void deleteBmi(BmiResponse item) {
+        apiService.deleteBmi(item.getId()).enqueue(new Callback<>() {
+            @Override
+            public void onResponse(@NonNull Call<ApiResponse<Object>> call,
+                                   @NonNull Response<ApiResponse<Object>> response) {
+                if (response.isSuccessful()) {
+                    Toast.makeText(BMICalculatorActivity.this, "Deleted", Toast.LENGTH_SHORT).show();
+                    loadHistory();
+                } else {
+                    Toast.makeText(BMICalculatorActivity.this, "Could not delete", Toast.LENGTH_SHORT).show();
+                }
+            }
+            @Override
+            public void onFailure(@NonNull Call<ApiResponse<Object>> call, @NonNull Throwable t) {
+                Toast.makeText(BMICalculatorActivity.this, getString(R.string.error_network), Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
     private void updateIndicator(double bmi) {
         float bias;
         if (bmi <= 18.5) {
@@ -190,7 +308,6 @@ public class BMICalculatorActivity extends AppCompatActivity {
         } else {
             bias = (float) (0.75 + Math.min(15, bmi - 30) / (45 - 30) * 0.25);
         }
-
         if (bias < 0) bias = 0;
         if (bias > 1) bias = 1;
 

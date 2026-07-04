@@ -276,7 +276,7 @@
                             android:orientation="horizontal"
                             android:padding="16dp">
                             <ImageView android:layout_width="32dp" android:layout_height="32dp"
-                                android:src="@drawable/drinkwater" app:tint="@color/colorWater"
+                                android:src="@drawable/ic_water_drop" app:tint="@color/colorWater"
                                 android:contentDescription="@string/label_water" />
                             <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
                                 android:layout_marginStart="12dp" android:orientation="vertical">
@@ -304,7 +304,7 @@
                             android:orientation="horizontal"
                             android:padding="16dp">
                             <ImageView android:layout_width="32dp" android:layout_height="32dp"
-                                android:src="@drawable/medicalreport" app:tint="@color/colorCalories"
+                                android:src="@drawable/ic_calories" app:tint="@color/colorCalories"
                                 android:contentDescription="@string/label_calories" />
                             <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
                                 android:layout_marginStart="12dp" android:orientation="vertical">
