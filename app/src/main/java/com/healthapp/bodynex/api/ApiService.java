@@ -14,6 +14,10 @@ import com.healthapp.bodynex.models.SugarRequest;
 import com.healthapp.bodynex.models.SugarResponse;
 import com.healthapp.bodynex.models.DailyTrackingRequest;
 import com.healthapp.bodynex.models.DailyTrackingResponse;
+import com.healthapp.bodynex.models.SleepRequest;
+import com.healthapp.bodynex.models.SleepResponse;
+import com.healthapp.bodynex.models.RiskPredictionResponse;
+import com.healthapp.bodynex.models.FullReport;
 import retrofit2.http.Query;
 import java.util.List;
 import retrofit2.http.DELETE;
@@ -63,4 +67,16 @@ public interface ApiService {
 
     @GET("api/tracking")
     Call<ApiResponse<DailyTrackingResponse>> getTracking(@Query("date") String date);
+
+    @POST("api/sleep")
+    Call<ApiResponse<SleepResponse>> saveSleep(@Body SleepRequest request);
+
+    @GET("api/sleep")
+    Call<ApiResponse<List<SleepResponse>>> getSleepHistory();
+
+    @GET("api/risk")
+    Call<ApiResponse<RiskPredictionResponse>> getRiskPrediction();
+
+    @GET("api/report")
+    Call<ApiResponse<FullReport>> getFullReport();
 }

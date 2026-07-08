@@ -6,7 +6,7 @@
         <item android:id="@+id/menu_health"   android:title="Health Monitor"    android:icon="@drawable/bloodpressure"/>
         <item android:id="@+id/menu_sleep"    android:title="Sleep Analysis"    android:icon="@drawable/dream"/>
         <item android:id="@+id/menu_family"   android:title="Family Monitoring" android:icon="@drawable/family"/>
-        <item android:id="@+id/menu_risk"     android:title="Risk Prediction"   android:icon="@drawable/dashboard"/>
+        <item android:id="@+id/menu_risk"     android:title="Risk Prediction"   android:icon="@drawable/ic_risk_shield"/>
         <item android:id="@+id/menu_reminder" android:title="Smart Reminders"   android:icon="@drawable/alarm"/>
         <item android:id="@+id/menu_map"      android:title="GPS Tracking"      android:icon="@drawable/footstep"/>
     </group>

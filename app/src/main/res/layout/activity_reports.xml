@@ -60,7 +60,8 @@
                     android:layout_height="match_parent"
                     app:cpb_background_progressbar_color="#E0E0E0"
                     app:cpb_background_progressbar_width="14dp"
-                    app:cpb_progress="22"
+                    app:cpb_progress="0"
+                    app:cpb_progress_max="100"
                     app:cpb_progressbar_color="@color/colorSuccess"
                     app:cpb_progressbar_width="14dp"
                     app:cpb_round_border="true" />
@@ -79,9 +80,10 @@
                         android:gravity="bottom">
 
                         <TextView
+                            android:id="@+id/tvReportScore"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="22"
+                            android:text="0"
                             android:textColor="@color/colorTextPrimary"
                             android:textSize="56sp"
                             android:textStyle="bold" />
@@ -97,6 +99,7 @@
                     </LinearLayout>
 
                     <TextView
+                        android:id="@+id/tvReportLevel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/low_risk_title"
@@ -130,6 +133,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvReportSummary"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
@@ -158,37 +162,37 @@
 
                     <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_age" android:textColor="@color/colorTextSecondary" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="32 Years" android:textStyle="bold" android:textColor="@color/colorTextPrimary" />
+                        <TextView android:id="@+id/tvValAge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="—" android:textStyle="bold" android:textColor="@color/colorTextPrimary" />
                     </RelativeLayout>
                     <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/colorDivider" />
 
                     <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_gender" android:textColor="@color/colorTextSecondary" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="Male" android:textStyle="bold" android:textColor="@color/colorTextPrimary" />
+                        <TextView android:id="@+id/tvValGender" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="—" android:textStyle="bold" android:textColor="@color/colorTextPrimary" />
                     </RelativeLayout>
                     <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/colorDivider" />
 
                     <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_bmi" android:textColor="@color/colorTextSecondary" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="25.2" android:textStyle="bold" android:textColor="@color/colorTextPrimary" />
+                        <TextView android:id="@+id/tvValBmi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="—" android:textStyle="bold" android:textColor="@color/colorTextPrimary" />
                     </RelativeLayout>
                     <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/colorDivider" />
 
                     <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_blood_pressure" android:textColor="@color/colorTextSecondary" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="120/80" android:textStyle="bold" android:textColor="@color/colorTextPrimary" />
+                        <TextView android:id="@+id/tvValBp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="—" android:textStyle="bold" android:textColor="@color/colorTextPrimary" />
                     </RelativeLayout>
                     <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/colorDivider" />
 
                     <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_blood_sugar" android:textColor="@color/colorTextSecondary" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="90 mg/dL" android:textStyle="bold" android:textColor="@color/colorTextPrimary" />
+                        <TextView android:id="@+id/tvValSugar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="—" android:textStyle="bold" android:textColor="@color/colorTextPrimary" />
                     </RelativeLayout>
                     <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/colorDivider" />
 
                     <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_cholesterol" android:textColor="@color/colorTextSecondary" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="200 mg/dL" android:textStyle="bold" android:textColor="@color/colorTextPrimary" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_sleep" android:textColor="@color/colorTextSecondary" />
+                        <TextView android:id="@+id/tvValSleep" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="—" android:textStyle="bold" android:textColor="@color/colorTextPrimary" />
                     </RelativeLayout>
 
                 </LinearLayout>

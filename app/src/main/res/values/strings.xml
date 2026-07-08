@@ -125,6 +125,7 @@
     <string name="status_excellent">Excellent</string>
     <string name="sleep_time">Sleep Time</string>
     <string name="wake_time">Wake Time</string>
+    <string name="sleep_stages">Sleep Stages</string>
     <string name="total_sleep_duration">Total Sleep Duration</string>
     <string name="sleep_quality_score">Sleep Quality Score</string>
     <string name="excellent_sleep_quality">Excellent Sleep Quality</string>

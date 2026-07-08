@@ -65,8 +65,8 @@ public class DashboardActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        bottomNav.setSelectedItemId(R.id.nav_home);
-        fetchDashboard();
+        if (bottomNav != null) bottomNav.setSelectedItemId(R.id.nav_home);
+        fetchDashboard();   // reload every time the dashboard is shown
     }
 
     private void initViews() {
@@ -218,26 +218,21 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
     private void bind(Dashboard d) {
-        // Health score
         tvHealthScore.setText(String.valueOf(d.getHealthScore()));
         tvHealthStatus.setText(d.getHealthScoreStatus() == null ? "—" : d.getHealthScoreStatus());
         progressHealth.setProgressWithAnimation((float) d.getHealthScore(), 1200L);
 
-        // BMI
         tvBMIValue.setText(d.getBmiValue() == null ? "0.0"
                 : String.format(Locale.getDefault(), "%.1f", d.getBmiValue()));
         String cat = d.getBmiCategory();
         tvBMIStatus.setText(cat == null ? "—" : capitalize(cat));
         tvBMIStatus.setTextColor(colorForBmi(cat));
 
-        // Steps
         tvStepsValue.setText(String.format(Locale.getDefault(), "%,d", d.getSteps()));
 
-        // Sleep
         int mins = d.getSleepMinutes() == null ? 0 : d.getSleepMinutes();
         tvSleepValue.setText(String.format(Locale.getDefault(), "%dh %dm", mins / 60, mins % 60));
 
-        // Blood pressure
         Integer sys = d.getBloodPressureSystolic();
         Integer dia = d.getBloodPressureDiastolic();
         if (sys != null && dia != null) {
@@ -249,7 +244,6 @@ public class DashboardActivity extends AppCompatActivity {
             tvBPStatus.setText(getString(R.string.unit_mmhg));
         }
 
-        // Today's overview
         double water = d.getWaterIntakeL() == null ? 0.0 : d.getWaterIntakeL();
         double waterGoal = d.getWaterGoalL() == null ? 3.0 : d.getWaterGoalL();
         tvWaterValue.setText(String.format(Locale.getDefault(), "%.1f / %.1f L", water, waterGoal));
@@ -269,7 +263,7 @@ public class DashboardActivity extends AppCompatActivity {
         switch (category) {
             case "NORMAL":     return getColor(R.color.colorSuccess);
             case "OBESE":      return getColor(R.color.colorDanger);
-            default:           return getColor(R.color.colorWarning); // UNDER/OVER
+            default:           return getColor(R.color.colorWarning);
         }
     }
 
