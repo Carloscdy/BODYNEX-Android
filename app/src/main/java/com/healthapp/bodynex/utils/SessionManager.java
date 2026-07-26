@@ -30,13 +30,18 @@ public class SessionManager {
                 .apply();
     }
 
+    /** Keeps the drawer header in sync after the user edits their name. */
+    public void saveName(String name) {
+        prefs.edit().putString(KEY_NAME, name).apply();
+    }
+
     public void setProfileComplete(boolean complete) {
         prefs.edit().putBoolean(KEY_PROFILE, complete).apply();
     }
 
     public String getToken()           { return prefs.getString(KEY_TOKEN, null); }
     public String getName()            { return prefs.getString(KEY_NAME, ""); }
-    public String getEmail() { return prefs.getString(KEY_EMAIL, ""); }
+    public String getEmail()           { return prefs.getString(KEY_EMAIL, ""); }
     public String getRole()            { return prefs.getString(KEY_ROLE, "USER"); }
     public boolean isLoggedIn()        { return getToken() != null; }
     public boolean isProfileComplete() { return prefs.getBoolean(KEY_PROFILE, false); }

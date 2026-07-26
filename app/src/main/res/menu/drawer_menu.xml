@@ -8,7 +8,7 @@
         <item android:id="@+id/menu_family"   android:title="Family Monitoring" android:icon="@drawable/family"/>
         <item android:id="@+id/menu_risk"     android:title="Risk Prediction"   android:icon="@drawable/ic_risk_shield"/>
         <item android:id="@+id/menu_reminder" android:title="Smart Reminders"   android:icon="@drawable/alarm"/>
-        <item android:id="@+id/menu_map"      android:title="GPS Tracking"      android:icon="@drawable/footstep"/>
+        <item android:id="@+id/menu_map"      android:title="Walking Tracker"      android:icon="@drawable/footstep"/>
     </group>
 
     <item android:title="General">

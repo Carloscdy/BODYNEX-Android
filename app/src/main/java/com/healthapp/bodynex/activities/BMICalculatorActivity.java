@@ -9,6 +9,7 @@ import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
@@ -270,12 +271,40 @@ public class BMICalculatorActivity extends AppCompatActivity {
     }
 
     private void confirmDelete(BmiResponse item) {
-        new android.app.AlertDialog.Builder(this)
+        // App Behaviour: skip the confirmation if the user turned it off
+        boolean askFirst = getSharedPreferences(SettingsActivity.PREFS, MODE_PRIVATE)
+                .getBoolean(SettingsActivity.KEY_CONFIRM_DELETE, true);
+        if (!askFirst) {
+            deleteBmi(item);
+            return;
+        }
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle("Delete record")
                 .setMessage("Remove this BMI record?")
                 .setPositiveButton("Delete", (d, w) -> deleteBmi(item))
                 .setNegativeButton("Cancel", null)
-                .show();
+                .create();
+
+        dialog.show();
+
+        android.widget.Button positive = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+        android.widget.Button negative = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
+
+        positive.setTextColor(ContextCompat.getColor(this, R.color.colorTextWhite));
+        negative.setTextColor(ContextCompat.getColor(this, R.color.colorTextWhite));
+
+        positive.setBackgroundTintList(ColorStateList.valueOf(
+                ContextCompat.getColor(this, R.color.colorDanger)));
+        negative.setBackgroundTintList(ColorStateList.valueOf(
+                ContextCompat.getColor(this, R.color.colorSuccess)));
+
+        if (negative.getLayoutParams() instanceof android.view.ViewGroup.MarginLayoutParams) {
+            android.view.ViewGroup.MarginLayoutParams params =
+                    (android.view.ViewGroup.MarginLayoutParams) negative.getLayoutParams();
+            params.setMarginEnd((int) (12 * getResources().getDisplayMetrics().density));
+            negative.setLayoutParams(params);
+        }
     }
 
     private void deleteBmi(BmiResponse item) {

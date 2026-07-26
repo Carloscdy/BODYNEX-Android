@@ -18,6 +18,28 @@ import com.healthapp.bodynex.models.SleepRequest;
 import com.healthapp.bodynex.models.SleepResponse;
 import com.healthapp.bodynex.models.RiskPredictionResponse;
 import com.healthapp.bodynex.models.FullReport;
+import com.healthapp.bodynex.models.ReminderModel;
+import com.healthapp.bodynex.models.ReminderRequestModel;
+import com.healthapp.bodynex.models.WalkingSessionRequestModel;
+import com.healthapp.bodynex.models.FamilyOverviewModel;
+import com.healthapp.bodynex.models.FamilyMemberModel;
+import com.healthapp.bodynex.models.MemberHealthModel;
+import com.healthapp.bodynex.models.InviteRequestModel;
+import com.healthapp.bodynex.models.AlertRequestModel;
+import com.healthapp.bodynex.models.NotificationModel;
+import com.healthapp.bodynex.models.AccountModel;
+import com.healthapp.bodynex.models.ProfileImageRequestModel;
+import com.healthapp.bodynex.models.UpdateProfileRequestModel;
+import com.healthapp.bodynex.models.ChangePasswordRequestModel;
+import com.healthapp.bodynex.models.GoalsModel;
+import com.healthapp.bodynex.models.GoalsRequestModel;
+import com.healthapp.bodynex.models.ForgotPasswordRequestModel;
+import com.healthapp.bodynex.models.VerifyOtpRequestModel;
+import com.healthapp.bodynex.models.ResetPasswordRequestModel;
+import com.healthapp.bodynex.models.GoogleAuthRequestModel;
+import java.util.Map;
+import retrofit2.http.PUT;
+import retrofit2.http.PATCH;
 import retrofit2.http.Query;
 import java.util.List;
 import retrofit2.http.DELETE;
@@ -79,4 +101,89 @@ public interface ApiService {
 
     @GET("api/report")
     Call<ApiResponse<FullReport>> getFullReport();
+
+    @GET("api/reminders")
+    Call<ApiResponse<List<ReminderModel>>> getReminders();
+
+    @POST("api/reminders")
+    Call<ApiResponse<ReminderModel>> createReminder(@Body ReminderRequestModel body);
+
+    @PUT("api/reminders/{id}")
+    Call<ApiResponse<ReminderModel>> updateReminder(@Path("id") long id, @Body ReminderRequestModel body);
+
+    @PATCH("api/reminders/{id}/toggle")
+    Call<ApiResponse<ReminderModel>> toggleReminder(@Path("id") long id, @Body Map<String, Boolean> body);
+
+    @DELETE("api/reminders/{id}")
+    Call<ApiResponse<Object>> deleteReminder(@Path("id") long id);
+
+    @POST("api/walking")
+    Call<ApiResponse<Object>> saveWalkingSession(@Body WalkingSessionRequestModel body);
+
+    @POST("api/family/invite")
+    Call<ApiResponse<FamilyMemberModel>> inviteFamily(@Body InviteRequestModel body);
+
+    @GET("api/family")
+    Call<ApiResponse<FamilyOverviewModel>> getFamily();
+
+    @GET("api/family/invitations")
+    Call<ApiResponse<List<FamilyMemberModel>>> getInvitations();
+
+    @POST("api/family/invitations/{id}/accept")
+    Call<ApiResponse<Object>> acceptInvitation(@Path("id") long id);
+
+    @POST("api/family/invitations/{id}/decline")
+    Call<ApiResponse<Object>> declineInvitation(@Path("id") long id);
+
+    @GET("api/family/{id}/health")
+    Call<ApiResponse<MemberHealthModel>> getMemberHealth(@Path("id") long id);
+
+    @POST("api/family/alert")
+    Call<ApiResponse<Object>> sendFamilyAlert(@Body AlertRequestModel body);
+
+    @DELETE("api/family/{id}")
+    Call<ApiResponse<Object>> removeFamilyMember(@Path("id") long id);
+
+    @GET("api/family/notifications")
+    Call<ApiResponse<List<NotificationModel>>> getNotifications();
+
+    @GET("api/account")
+    Call<ApiResponse<AccountModel>> getAccount();
+
+    @PUT("api/account")
+    Call<ApiResponse<AccountModel>> updateAccount(@Body UpdateProfileRequestModel body);
+
+    @POST("api/account/image")
+    Call<ApiResponse<AccountModel>> uploadProfileImage(@Body ProfileImageRequestModel body);
+
+    @DELETE("api/account/image")
+    Call<ApiResponse<AccountModel>> removeProfileImage();
+
+    @POST("api/account/password")
+    Call<ApiResponse<Object>> changePassword(@Body ChangePasswordRequestModel body);
+
+    @GET("api/settings/goals")
+    Call<ApiResponse<GoalsModel>> getGoals();
+
+    @PUT("api/settings/goals")
+    Call<ApiResponse<GoalsModel>> updateGoals(@Body GoalsRequestModel body);
+
+    @DELETE("api/settings/account")
+    Call<ApiResponse<Object>> deleteAccount();
+
+    @POST("api/auth/google")
+    Call<ApiResponse<LoginResponse>> googleLogin(@Body GoogleAuthRequestModel body);
+
+    @POST("api/auth/forgot-password")
+    Call<ApiResponse<Object>> forgotPassword(@Body ForgotPasswordRequestModel body);
+
+    @POST("api/auth/verify-otp")
+    Call<ApiResponse<Object>> verifyOtp(@Body VerifyOtpRequestModel body);
+
+    @POST("api/auth/reset-password")
+    Call<ApiResponse<Object>> resetPassword(@Body ResetPasswordRequestModel body);
+
+    @retrofit2.http.POST("api/auth/fcm-token")
+    retrofit2.Call<com.healthapp.bodynex.models.ApiResponse<Object>> registerFcmToken(
+            @retrofit2.http.Body com.healthapp.bodynex.models.FcmTokenRequest request);
 }

@@ -20,9 +20,12 @@ public class AuthInterceptor implements Interceptor {
     public Response intercept(@NonNull Chain chain) throws IOException {
         Request original = chain.request();
         String token = session.getToken();
+        String path = original.url().encodedPath();
 
-        // Auth endpoints are public; everything else gets the Bearer token.
-        if (token == null || original.url().encodedPath().contains("/api/auth/")) {
+        // Public auth endpoints get NO token — EXCEPT fcm-token, which needs it.
+        boolean isPublicAuth = path.contains("/api/auth/") && !path.contains("/fcm-token");
+
+        if (token == null || isPublicAuth) {
             return chain.proceed(original);
         }
         Request authed = original.newBuilder()

@@ -311,4 +311,12 @@
     <string name="success_record_saved">Record saved successfully!</string>
     <string name="success_reminder_added">Reminder added successfully!</string>
 
+    <string name="theme_on">On</string>
+    <string name="theme_off">Off</string>
+    <string name="no_bmi_yet">No BMI recorded yet</string>
+    <string name="dash">—</string>
+
+    <string name="google_web_client_id">867800968090-ej2td8d7hnh57asa9emo8t6rgv0cv08p.apps.googleusercontent.com
+</string>
+
 </resources>

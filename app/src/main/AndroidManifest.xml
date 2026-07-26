@@ -7,8 +7,15 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
@@ -26,6 +33,23 @@
         android:supportsRtl="true"
         android:usesCleartextTraffic="true"
         android:theme="@style/Theme.BODYNEX">
+
+        <service
+            android:name=".services.BodynexMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".services.WalkTrackingService"
+            android:foregroundServiceType="location"
+            android:exported="false" />
+
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="bodynex_admin" />
         <activity
             android:name=".activities.admin.AdminAlertsActivity"
             android:exported="false" />
@@ -92,6 +116,20 @@
         <activity
             android:name=".activities.OnboardingActivity"
             android:exported="false" />
+        <activity android:name=".activities.AddEditReminderActivity" />
+        <activity android:name=".activities.NotificationsActivity" />
+        <activity android:name=".activities.InvitationsActivity" />
+        <activity android:name=".activities.EditProfileActivity" />
+        <activity android:name=".activities.PersonalInfoActivity" />
+        <activity android:name=".activities.ChangePasswordActivity" />
+        <activity android:name=".activities.NotificationSettingsActivity" />
+        <activity android:name=".activities.AboutActivity" />
+        <activity android:name=".activities.TermsActivity" />
+        <activity android:name=".activities.SettingsActivity" />
+        <activity android:name=".activities.HelpSupportActivity" />
+        <activity android:name=".activities.ForgotPasswordActivity" />
+        <activity android:name=".activities.VerifyOtpActivity" />
+        <activity android:name=".activities.ResetPasswordActivity" />
         <activity
             android:name=".activities.SplashActivity"
             android:theme="@style/Theme.BODYNEX"
@@ -110,6 +148,11 @@
 
         </activity>
 
+        <activity
+            android:name="com.yalantis.ucrop.UCropActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -119,6 +162,14 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
+        <receiver
+            android:name=".reminders.ReminderReceiver"
+            android:exported="false" />
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyCXfnxUCMLEaJl_g0fpmzFfFvcpQBdYsf4" />
     </application>
 
 </manifest>

@@ -53,7 +53,6 @@ public class DailyTrackingActivity extends AppCompatActivity {
     private String currentMood = null;
 
     private final List<String> symptoms = new ArrayList<>();
-
     private ApiService apiService;
 
     @Override
@@ -71,6 +70,12 @@ public class DailyTrackingActivity extends AppCompatActivity {
 
         updateDateDisplay();
         loadForCurrentDate();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadForCurrentDate();   // refresh so an updated goal from Settings shows immediately
     }
 
     private void initToolbar() {
@@ -173,13 +178,25 @@ public class DailyTrackingActivity extends AppCompatActivity {
     }
 
     private void setupClickListeners() {
-        btnWaterPlus.setOnClickListener(v -> { if (waterAmount < 5.0) { waterAmount += 0.25; updateUI(); } });
+        // Water + caps at the user's water goal
+        btnWaterPlus.setOnClickListener(v -> {
+            if (waterAmount + 0.25 <= waterGoal) { waterAmount += 0.25; updateUI(); }
+            else Toast.makeText(this, "You've reached your water goal", Toast.LENGTH_SHORT).show();
+        });
         btnWaterMinus.setOnClickListener(v -> { if (waterAmount >= 0.25) { waterAmount -= 0.25; updateUI(); } });
 
-        btnMealsPlus.setOnClickListener(v -> { if (mealsCount < 10) { mealsCount++; updateUI(); } });
+        // Meals + caps at the meals goal
+        btnMealsPlus.setOnClickListener(v -> {
+            if (mealsCount < mealsGoal) { mealsCount++; updateUI(); }
+            else Toast.makeText(this, "You've reached your meals goal", Toast.LENGTH_SHORT).show();
+        });
         btnMealsMinus.setOnClickListener(v -> { if (mealsCount > 0) { mealsCount--; updateUI(); } });
 
-        btnWorkoutPlus.setOnClickListener(v -> { if (workoutMinutes < 300) { workoutMinutes += 5; updateUI(); } });
+        // Workout + caps at the workout goal
+        btnWorkoutPlus.setOnClickListener(v -> {
+            if (workoutMinutes + 5 <= workoutGoal) { workoutMinutes += 5; updateUI(); }
+            else Toast.makeText(this, "You've reached your workout goal", Toast.LENGTH_SHORT).show();
+        });
         btnWorkoutMinus.setOnClickListener(v -> { if (workoutMinutes >= 5) { workoutMinutes -= 5; updateUI(); } });
 
         cardMood.setOnClickListener(v -> showMoodDialog());
@@ -309,6 +326,15 @@ public class DailyTrackingActivity extends AppCompatActivity {
             Toast.makeText(this, "You can only edit today's record", Toast.LENGTH_SHORT).show();
             return;
         }
+
+        // require at least one value before saving
+        boolean hasData = waterAmount > 0 || mealsCount > 0 || workoutMinutes > 0
+                || currentMood != null || !symptoms.isEmpty();
+        if (!hasData) {
+            Toast.makeText(this, "Please enter at least one value before saving", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         String date = apiFormat.format(currentCalendar.getTime());
         String symptomsToSend = symptoms.isEmpty() ? null : String.join("\n", symptoms);
 

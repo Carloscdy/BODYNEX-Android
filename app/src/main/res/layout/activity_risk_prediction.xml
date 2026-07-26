@@ -30,14 +30,7 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <ImageView
-                android:id="@+id/ivRiskInfo"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_gravity="end"
-                android:layout_marginEnd="16dp"
-                android:src="@drawable/outline_symptoms_24"
-                app:tint="@color/colorTextPrimary" />
+
 
         </com.google.android.material.appbar.MaterialToolbar>
 

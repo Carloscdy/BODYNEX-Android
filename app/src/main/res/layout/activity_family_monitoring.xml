@@ -50,7 +50,6 @@
                     android:background="@drawable/bg_circle_green"
                     android:backgroundTint="@color/colorDanger" />
             </RelativeLayout>
-
         </com.google.android.material.appbar.MaterialToolbar>
 
     </com.google.android.material.appbar.AppBarLayout>
@@ -121,10 +120,11 @@
                                 android:backgroundTint="@color/colorSuccessLight"
                                 android:padding="4dp" />
                             <TextView
+                                android:id="@+id/tvTotalMembers"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
-                                android:text="5"
+                                android:text="0"
                                 android:textStyle="bold"
                                 android:textSize="16sp" />
                             <TextView
@@ -150,10 +150,11 @@
                                 android:backgroundTint="@color/colorSuccessLight"
                                 android:padding="4dp" />
                             <TextView
+                                android:id="@+id/tvHealthyCount"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
-                                android:text="4"
+                                android:text="0"
                                 android:textStyle="bold"
                                 android:textSize="16sp" />
                             <TextView
@@ -179,10 +180,11 @@
                                 android:backgroundTint="@color/colorWarningLight"
                                 android:padding="4dp" />
                             <TextView
+                                android:id="@+id/tvAttentionCount"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
-                                android:text="1"
+                                android:text="0"
                                 android:textStyle="bold"
                                 android:textSize="16sp" />
                             <TextView
@@ -206,17 +208,20 @@
                             android:gravity="center"
                             android:orientation="vertical">
                             <com.mikhaellopez.circularprogressbar.CircularProgressBar
+                                android:id="@+id/cpbFamilyScore"
                                 android:layout_width="50dp"
                                 android:layout_height="50dp"
                                 app:cpb_background_progressbar_color="#E0E0E0"
                                 app:cpb_background_progressbar_width="4dp"
-                                app:cpb_progress="86"
+                                app:cpb_progress="0"
+                                app:cpb_progress_max="100"
                                 app:cpb_progressbar_color="@color/colorSuccess"
                                 app:cpb_progressbar_width="4dp" />
                             <TextView
+                                android:id="@+id/tvFamilyScore"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="86%"
+                                android:text="0%"
                                 android:layout_marginTop="-35dp"
                                 android:textStyle="bold"
                                 android:textSize="12sp" />
@@ -248,10 +253,11 @@
                             android:src="@drawable/ic_lightbulb"
                             app:tint="@color/colorSuccess" />
                         <TextView
+                            android:id="@+id/tvFamilySummary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
-                            android:text="Great job! Your family is staying healthy."
+                            android:text="Invite your family to start monitoring together."
                             android:textColor="@color/colorSuccess"
                             android:textSize="12sp"
                             android:textStyle="bold" />
@@ -268,10 +274,11 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
+                <!-- SEARCH BAR -->
                 <com.google.android.material.textfield.TextInputLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
+                    android:layout_marginTop="20dp"
                     app:hintEnabled="false"
                     app:startIconDrawable="@android:drawable/ic_menu_search"
                     app:boxBackgroundColor="@color/colorCard"
@@ -288,19 +295,11 @@
                         android:layout_height="wrap_content"
                         android:hint="@string/search_hint"
                         android:textSize="14sp"
-                        android:paddingVertical="12dp" />
+                        android:paddingVertical="14dp" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <ImageView
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_marginStart="12dp"
-                    android:padding="8dp"
-                    android:src="@drawable/outline_mood_24"
-                    android:background="@drawable/bg_card_rounded"
-                    android:backgroundTint="@color/colorCard"
-                    app:tint="@color/colorSuccess" />
+
             </LinearLayout>
 
             <!-- FAMILY MEMBERS LIST -->

@@ -1,6 +1,7 @@
 package com.healthapp.bodynex.activities;
 
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -18,11 +19,13 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationView;
+import com.google.firebase.messaging.FirebaseMessaging;
 import com.healthapp.bodynex.R;
 import com.healthapp.bodynex.api.ApiClient;
 import com.healthapp.bodynex.api.ApiService;
 import com.healthapp.bodynex.models.ApiResponse;
 import com.healthapp.bodynex.models.Dashboard;
+import com.healthapp.bodynex.models.FcmTokenRequest;
 import com.healthapp.bodynex.utils.SessionManager;
 import com.mikhaellopez.circularprogressbar.CircularProgressBar;
 
@@ -54,6 +57,15 @@ public class DashboardActivity extends AppCompatActivity {
         apiService = ApiClient.getApiService(this);
         session = new SessionManager(this);
 
+        // FCM: ask for notification permission on Android 13+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(
+                        new String[]{ android.Manifest.permission.POST_NOTIFICATIONS }, 1001);
+            }
+        }
+
         initViews();
         setupToolbar();
         setupDrawerHeader();
@@ -66,7 +78,37 @@ public class DashboardActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         if (bottomNav != null) bottomNav.setSelectedItemId(R.id.nav_home);
-        fetchDashboard();   // reload every time the dashboard is shown
+        setupDrawerHeader();   // name may have changed in Edit Profile
+        fetchDashboard();      // reload every time the dashboard is shown
+    }
+
+    // FCM: fetch the device token and register it with the backend.
+    // Called only AFTER a confirmed authenticated call (dashboard load succeeded),
+    // so the JWT is definitely attached and the backend won't return 403.
+    private void registerFcmToken() {
+        FirebaseMessaging.getInstance().getToken()
+                .addOnCompleteListener(task -> {
+                    if (!task.isSuccessful() || task.getResult() == null) {
+                        android.util.Log.e("FCM_DEBUG", "getToken FAILED", task.getException());
+                        return;
+                    }
+                    String fcmToken = task.getResult();
+                    android.util.Log.d("FCM_DEBUG", "Got token, sending to backend: " + fcmToken);
+
+                    apiService.registerFcmToken(new FcmTokenRequest(fcmToken))
+                            .enqueue(new Callback<ApiResponse<Object>>() {
+                                @Override
+                                public void onResponse(@NonNull Call<ApiResponse<Object>> call,
+                                                       @NonNull Response<ApiResponse<Object>> response) {
+                                    android.util.Log.d("FCM_DEBUG", "Backend responded: " + response.code());
+                                }
+                                @Override
+                                public void onFailure(@NonNull Call<ApiResponse<Object>> call,
+                                                      @NonNull Throwable t) {
+                                    android.util.Log.e("FCM_DEBUG", "Send to backend FAILED", t);
+                                }
+                            });
+                });
     }
 
     private void initViews() {
@@ -116,7 +158,7 @@ public class DashboardActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == R.id.action_notification) {
-            Toast.makeText(this, "Notifications", Toast.LENGTH_SHORT).show();
+            startActivity(new Intent(this, NotificationsActivity.class));
             return true;
         }
         return super.onOptionsItemSelected(item);
@@ -163,13 +205,13 @@ public class DashboardActivity extends AppCompatActivity {
             } else if (id == R.id.menu_map) {
                 startActivity(new Intent(this, MapTrackingActivity.class));
             } else if (id == R.id.menu_notifications) {
-                Toast.makeText(this, "Notifications", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(this, NotificationsActivity.class));
             } else if (id == R.id.menu_settings) {
-                Toast.makeText(this, "Settings", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(this, SettingsActivity.class));
             } else if (id == R.id.menu_help) {
-                Toast.makeText(this, "Help & Support", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(this, HelpSupportActivity.class));
             } else if (id == R.id.menu_about) {
-                Toast.makeText(this, "About BODYNEX", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(this, AboutActivity.class));
             } else if (id == R.id.menu_logout) {
                 logout();
                 return true;
@@ -202,6 +244,7 @@ public class DashboardActivity extends AppCompatActivity {
                 if (response.isSuccessful() && response.body() != null
                         && response.body().isSuccess() && response.body().getData() != null) {
                     bind(response.body().getData());
+                    registerFcmToken();   // token registers only after a confirmed authed call
                 } else if (response.code() == 401 || response.code() == 403) {
                     forceReLogin();
                 } else {
