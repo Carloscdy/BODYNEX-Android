@@ -1,40 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/colorBackground"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="@color/colorBackground">
+
+    <!-- =========================================================
+         TOOLBAR
+         ========================================================= -->
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/colorBackground"
+        android:elevation="0dp"
         app:navigationIcon="@drawable/ic_arrow_left"
         app:navigationIconTint="@color/colorTextPrimary">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_gravity="center" android:text="Edit Profile"
-            android:textColor="@color/colorTextPrimary" android:textSize="18sp" android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Edit Profile"
+            android:textColor="@color/colorTextPrimary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
     </com.google.android.material.appbar.MaterialToolbar>
 
+
+    <!-- =========================================================
+         SCROLLABLE CONTENT
+         ========================================================= -->
+
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:overScrollMode="ifContentScrolls">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingStart="16dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="32dp">
+
+
+            <!-- =================================================
+                 PROFILE FORM CARD
+                 ================================================= -->
 
             <androidx.cardview.widget.CardView
+                android:id="@+id/profileCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/colorCard"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="3dp"
-                app:cardBackgroundColor="@color/colorCard">
+                app:cardUseCompatPadding="false">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -42,73 +75,132 @@
                     android:orientation="vertical"
                     android:padding="20dp">
 
+
+                    <!-- ================================
+                         FULL NAME
+                         ================================ -->
+
                     <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilFullName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="Full Name"
                         app:boxStrokeColor="@color/colorPrimary"
-                        app:hintTextColor="@color/colorPrimary">
+                        app:hintTextColor="@color/colorPrimary"
+                        app:boxCornerRadiusTopStart="10dp"
+                        app:boxCornerRadiusTopEnd="10dp"
+                        app:boxCornerRadiusBottomStart="10dp"
+                        app:boxCornerRadiusBottomEnd="10dp">
+
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etFullName"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:inputType="textPersonName"
-                            android:maxLines="1" />
+                            android:inputType="textPersonName|textCapWords"
+                            android:maxLines="1"
+                            android:imeOptions="actionNext" />
+
                     </com.google.android.material.textfield.TextInputLayout>
 
+
+                    <!-- ================================
+                         AGE
+                         ================================ -->
+
                     <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilAge"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
                         android:hint="Age (years)"
                         app:boxStrokeColor="@color/colorPrimary"
-                        app:hintTextColor="@color/colorPrimary">
+                        app:hintTextColor="@color/colorPrimary"
+                        app:boxCornerRadiusTopStart="10dp"
+                        app:boxCornerRadiusTopEnd="10dp"
+                        app:boxCornerRadiusBottomStart="10dp"
+                        app:boxCornerRadiusBottomEnd="10dp">
+
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etAge"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="number"
-                            android:maxLines="1" />
+                            android:maxLines="1"
+                            android:imeOptions="actionNext" />
+
                     </com.google.android.material.textfield.TextInputLayout>
+
+
+                    <!-- =================================================
+                         HEIGHT + WEIGHT
+                         ================================================= -->
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        android:baselineAligned="false">
+
+                        <!-- HEIGHT -->
 
                         <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/tilHeight"
                             android:layout_width="0dp"
-                            android:layout_weight="1"
                             android:layout_height="wrap_content"
+                            android:layout_weight="1"
                             android:layout_marginEnd="6dp"
                             android:hint="Height (cm)"
                             app:boxStrokeColor="@color/colorPrimary"
-                            app:hintTextColor="@color/colorPrimary">
+                            app:hintTextColor="@color/colorPrimary"
+                            app:boxCornerRadiusTopStart="10dp"
+                            app:boxCornerRadiusTopEnd="10dp"
+                            app:boxCornerRadiusBottomStart="10dp"
+                            app:boxCornerRadiusBottomEnd="10dp">
+
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/etHeight"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:inputType="numberDecimal"
-                                android:maxLines="1" />
+                                android:maxLines="1"
+                                android:imeOptions="actionNext" />
+
                         </com.google.android.material.textfield.TextInputLayout>
 
+
+                        <!-- WEIGHT -->
+
                         <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/tilWeight"
                             android:layout_width="0dp"
-                            android:layout_weight="1"
                             android:layout_height="wrap_content"
+                            android:layout_weight="1"
                             android:layout_marginStart="6dp"
                             android:hint="Weight (kg)"
                             app:boxStrokeColor="@color/colorPrimary"
-                            app:hintTextColor="@color/colorPrimary">
+                            app:hintTextColor="@color/colorPrimary"
+                            app:boxCornerRadiusTopStart="10dp"
+                            app:boxCornerRadiusTopEnd="10dp"
+                            app:boxCornerRadiusBottomStart="10dp"
+                            app:boxCornerRadiusBottomEnd="10dp">
+
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/etWeight"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:inputType="numberDecimal"
-                                android:maxLines="1" />
+                                android:maxLines="1"
+                                android:imeOptions="actionNext" />
+
                         </com.google.android.material.textfield.TextInputLayout>
+
                     </LinearLayout>
+
+
+                    <!-- =================================================
+                         GENDER
+                         ================================================= -->
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilGender"
@@ -118,7 +210,12 @@
                         android:layout_marginTop="14dp"
                         android:hint="Gender"
                         app:boxStrokeColor="@color/colorPrimary"
-                        app:hintTextColor="@color/colorPrimary">
+                        app:hintTextColor="@color/colorPrimary"
+                        app:boxCornerRadiusTopStart="10dp"
+                        app:boxCornerRadiusTopEnd="10dp"
+                        app:boxCornerRadiusBottomStart="10dp"
+                        app:boxCornerRadiusBottomEnd="10dp">
+
                         <AutoCompleteTextView
                             android:id="@+id/acGender"
                             android:layout_width="match_parent"
@@ -126,8 +223,15 @@
                             android:inputType="none"
                             android:focusable="false"
                             android:cursorVisible="false"
-                            android:maxLines="1" />
+                            android:maxLines="1"
+                            android:ellipsize="end" />
+
                     </com.google.android.material.textfield.TextInputLayout>
+
+
+                    <!-- =================================================
+                         BLOOD GROUP
+                         ================================================= -->
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilBlood"
@@ -137,7 +241,12 @@
                         android:layout_marginTop="14dp"
                         android:hint="Blood Group"
                         app:boxStrokeColor="@color/colorPrimary"
-                        app:hintTextColor="@color/colorPrimary">
+                        app:hintTextColor="@color/colorPrimary"
+                        app:boxCornerRadiusTopStart="10dp"
+                        app:boxCornerRadiusTopEnd="10dp"
+                        app:boxCornerRadiusBottomStart="10dp"
+                        app:boxCornerRadiusBottomEnd="10dp">
+
                         <AutoCompleteTextView
                             android:id="@+id/acBlood"
                             android:layout_width="match_parent"
@@ -145,40 +254,72 @@
                             android:inputType="none"
                             android:focusable="false"
                             android:cursorVisible="false"
-                            android:maxLines="1" />
+                            android:maxLines="1"
+                            android:ellipsize="end" />
+
                     </com.google.android.material.textfield.TextInputLayout>
 
+
+                    <!-- =================================================
+                         EXISTING CONDITIONS
+                         ================================================= -->
+
                     <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilDiseases"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
                         android:hint="Existing conditions (optional)"
                         app:boxStrokeColor="@color/colorPrimary"
-                        app:hintTextColor="@color/colorPrimary">
+                        app:hintTextColor="@color/colorPrimary"
+                        app:boxCornerRadiusTopStart="10dp"
+                        app:boxCornerRadiusTopEnd="10dp"
+                        app:boxCornerRadiusBottomStart="10dp"
+                        app:boxCornerRadiusBottomEnd="10dp">
+
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etDiseases"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:inputType="textMultiLine"
+                            android:inputType="textMultiLine|textCapSentences"
                             android:minLines="2"
-                            android:gravity="top" />
+                            android:maxLines="5"
+                            android:gravity="top|start"
+                            android:paddingTop="14dp"
+                            android:paddingBottom="14dp"
+                            android:imeOptions="actionDone" />
+
                     </com.google.android.material.textfield.TextInputLayout>
 
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
+
+
+            <!-- =================================================
+                 SAVE BUTTON
+                 ================================================= -->
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSaveProfile"
                 android:layout_width="match_parent"
-                android:layout_height="54dp"
+                android:layout_height="56dp"
                 android:layout_marginTop="20dp"
-                android:layout_marginBottom="32dp"
                 android:text="Save Changes"
                 android:textAllCaps="false"
                 android:textColor="@color/colorTextWhite"
+                android:textSize="16sp"
                 android:textStyle="bold"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
                 app:backgroundTint="@color/colorSuccess"
                 app:cornerRadius="14dp" />
+
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
+
 </LinearLayout>

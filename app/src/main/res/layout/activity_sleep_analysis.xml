@@ -1,16 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@color/colorBackground">
 
+    <!-- ==================== TOOLBAR ==================== -->
+
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/colorCard"
+        android:elevation="0dp"
         app:navigationIcon="?attr/homeAsUpIndicator"
         app:navigationIconTint="@color/colorTextPrimary">
 
@@ -18,24 +23,42 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
+            android:maxWidth="240dp"
+            android:maxLines="1"
+            android:ellipsize="end"
             android:text="@string/sleep_analysis"
             android:textColor="@color/colorTextPrimary"
             android:textSize="20sp"
             android:textStyle="bold" />
+
     </com.google.android.material.appbar.MaterialToolbar>
+
+
+    <!-- ==================== SCROLL CONTENT ==================== -->
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="@dimen/spacing_md">
+            android:paddingStart="@dimen/spacing_md"
+            android:paddingEnd="@dimen/spacing_md"
+            android:paddingTop="@dimen/spacing_md"
+            android:paddingBottom="@dimen/spacing_lg">
 
-            <!-- Last Night Summary Card -->
+
+            <!-- ================================================= -->
+            <!-- LAST NIGHT SUMMARY -->
+            <!-- ================================================= -->
+
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -48,17 +71,24 @@
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="20dp">
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:paddingTop="18dp"
+                    android:paddingBottom="18dp">
+
+                    <!-- Text -->
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:orientation="vertical"
+                        android:paddingEnd="12dp">
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:maxLines="2"
                             android:text="@string/last_night_sleep"
                             android:textColor="@color/colorTextWhite"
                             android:textSize="14sp" />
@@ -68,32 +98,45 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
+                            android:maxLines="1"
                             android:text="0h 00m"
                             android:textColor="@color/colorTextWhite"
-                            android:textSize="34sp"
+                            android:textSize="32sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/tvLastNightDate"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
+                            android:maxLines="2"
                             android:text="—"
                             android:textColor="@color/colorTextWhite"
                             android:alpha="0.9"
                             android:textSize="13sp" />
+
                     </LinearLayout>
 
+
+                    <!-- Moon -->
+
                     <ImageView
-                        android:layout_width="64dp"
-                        android:layout_height="64dp"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_gravity="center_vertical"
+                        android:contentDescription="@string/sleep_analysis"
                         android:src="@drawable/ic_moon"
-                        app:tint="#FFEB3B"
-                        android:contentDescription="@string/sleep_analysis" />
+                        app:tint="#FFEB3B" />
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
-            <!-- Sleep & Wake Time Card -->
+
+            <!-- ================================================= -->
+            <!-- SLEEP & WAKE TIME -->
+            <!-- ================================================= -->
+
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -108,20 +151,24 @@
                     android:orientation="vertical"
                     android:padding="@dimen/spacing_md">
 
-                    <!-- Sleep Time -->
+
+                    <!-- SLEEP TIME -->
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
+                        android:minHeight="60dp"
                         android:orientation="horizontal"
-                        android:paddingVertical="8dp">
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp">
 
                         <ImageView
                             android:layout_width="28dp"
                             android:layout_height="28dp"
+                            android:contentDescription="@string/sleep_time"
                             android:src="@drawable/ic_bedtime"
-                            app:tint="@color/colorTextPrimary"
-                            android:contentDescription="@string/sleep_time" />
+                            app:tint="@color/colorTextPrimary" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -131,43 +178,54 @@
                             android:orientation="vertical">
 
                             <TextView
-                                android:layout_width="wrap_content"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
+                                android:maxLines="1"
                                 android:text="@string/sleep_time"
                                 android:textColor="@color/colorTextSecondary"
                                 android:textSize="12sp" />
 
                             <TextView
                                 android:id="@+id/tvSleepTime"
-                                android:layout_width="wrap_content"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:maxLines="1"
                                 android:text="10:30 PM"
                                 android:textColor="@color/colorTextPrimary"
                                 android:textSize="18sp"
                                 android:textStyle="bold" />
+
                         </LinearLayout>
+
                     </LinearLayout>
+
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:layout_marginVertical="4dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
                         android:background="@color/colorDivider" />
 
-                    <!-- Wake Time -->
+
+                    <!-- WAKE TIME -->
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
+                        android:minHeight="60dp"
                         android:orientation="horizontal"
-                        android:paddingVertical="8dp">
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp">
 
                         <ImageView
                             android:layout_width="28dp"
                             android:layout_height="28dp"
+                            android:contentDescription="@string/wake_time"
                             android:src="@drawable/ic_clock"
-                            app:tint="@color/colorTextPrimary"
-                            android:contentDescription="@string/wake_time" />
+                            app:tint="@color/colorTextPrimary" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -177,36 +235,49 @@
                             android:orientation="vertical">
 
                             <TextView
-                                android:layout_width="wrap_content"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
+                                android:maxLines="1"
                                 android:text="@string/wake_time"
                                 android:textColor="@color/colorTextSecondary"
                                 android:textSize="12sp" />
 
                             <TextView
                                 android:id="@+id/tvWakeTime"
-                                android:layout_width="wrap_content"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:maxLines="1"
                                 android:text="06:30 AM"
                                 android:textColor="@color/colorTextPrimary"
                                 android:textSize="18sp"
                                 android:textStyle="bold" />
+
                         </LinearLayout>
+
                     </LinearLayout>
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
-            <!-- Total Duration + Score Row -->
+
+            <!-- ================================================= -->
+            <!-- TOTAL DURATION + SCORE -->
+            <!-- ================================================= -->
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_md"
                 android:orientation="horizontal">
 
-                <!-- Total Sleep Duration -->
+
+                <!-- TOTAL SLEEP -->
+
                 <androidx.cardview.widget.CardView
                     android:layout_width="0dp"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="2dp"
@@ -215,42 +286,50 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:minHeight="130dp"
+                        android:gravity="center_vertical"
                         android:orientation="vertical"
-                        android:padding="@dimen/spacing_md">
+                        android:padding="14dp">
 
                         <ImageView
                             android:layout_width="24dp"
                             android:layout_height="24dp"
+                            android:contentDescription="@string/total_sleep_duration"
                             android:src="@drawable/ic_clock"
-                            app:tint="@color/colorTextPrimary"
-                            android:contentDescription="@string/total_sleep_duration" />
+                            app:tint="@color/colorTextPrimary" />
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
+                            android:maxLines="2"
                             android:text="@string/total_sleep_duration"
                             android:textColor="@color/colorTextSecondary"
                             android:textSize="12sp" />
 
                         <TextView
                             android:id="@+id/tvTotalDuration"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
+                            android:maxLines="1"
                             android:text="0h 00m"
                             android:textColor="@color/colorTextPrimary"
                             android:textSize="20sp"
                             android:textStyle="bold" />
+
                     </LinearLayout>
+
                 </androidx.cardview.widget.CardView>
 
-                <!-- Sleep Quality Score -->
+
+                <!-- SCORE -->
+
                 <androidx.cardview.widget.CardView
                     android:layout_width="0dp"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="@dimen/spacing_md"
+                    android:layout_marginStart="@dimen/spacing_sm"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="2dp"
                     app:cardBackgroundColor="@color/colorCard">
@@ -258,42 +337,54 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:minHeight="130dp"
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:padding="@dimen/spacing_md">
+                        android:padding="14dp">
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:maxLines="2"
+                            android:gravity="center"
                             android:text="@string/sleep_quality_score"
                             android:textColor="@color/colorTextSecondary"
                             android:textSize="12sp" />
 
                         <TextView
                             android:id="@+id/tvScoreValue"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
+                            android:layout_marginTop="6dp"
                             android:gravity="center"
+                            android:maxLines="2"
                             android:text="0\n/100"
                             android:textColor="@color/colorSuccess"
-                            android:textSize="22sp"
+                            android:textSize="21sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/tvQualityLabel"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:gravity="center"
+                            android:maxLines="2"
                             android:text="—"
                             android:textColor="@color/colorSuccess"
                             android:textSize="12sp" />
+
                     </LinearLayout>
+
                 </androidx.cardview.widget.CardView>
+
             </LinearLayout>
 
-            <!-- Sleep Stages Donut -->
+
+            <!-- ================================================= -->
+            <!-- SLEEP STAGES -->
+            <!-- ================================================= -->
+
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -309,7 +400,7 @@
                     android:padding="@dimen/spacing_md">
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/sleep_stages"
                         android:textColor="@color/colorTextPrimary"
@@ -321,10 +412,16 @@
                         android:layout_width="match_parent"
                         android:layout_height="220dp"
                         android:layout_marginTop="@dimen/spacing_sm" />
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
-            <!-- Sleep Status -->
+
+            <!-- ================================================= -->
+            <!-- SLEEP STATUS -->
+            <!-- ================================================= -->
+
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -340,7 +437,7 @@
                     android:padding="@dimen/spacing_md">
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/sleep_status"
                         android:textColor="@color/colorTextSecondary"
@@ -348,9 +445,10 @@
 
                     <TextView
                         android:id="@+id/tvStatusLabel"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
+                        android:maxLines="2"
                         android:text="—"
                         android:textColor="@color/colorSuccess"
                         android:textSize="16sp"
@@ -358,16 +456,23 @@
 
                     <TextView
                         android:id="@+id/tvStatusMessage"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
+                        android:lineSpacingExtra="2dp"
                         android:text="—"
                         android:textColor="@color/colorTextSecondary"
                         android:textSize="13sp" />
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
-            <!-- Sleep Tip -->
+
+            <!-- ================================================= -->
+            <!-- SLEEP TIP -->
+            <!-- ================================================= -->
+
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -383,7 +488,7 @@
                     android:padding="@dimen/spacing_md">
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/sleep_tip"
                         android:textColor="@color/colorTextSecondary"
@@ -393,46 +498,64 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
+                        android:lineSpacingExtra="2dp"
                         android:text="@string/sleep_tip_text"
                         android:textColor="@color/colorTextPrimary"
                         android:textSize="13sp" />
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
-            <!-- Calculate Button -->
+
+            <!-- ================================================= -->
+            <!-- CALCULATE BUTTON -->
+            <!-- ================================================= -->
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCalculate"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="wrap_content"
+                android:minHeight="54dp"
                 android:layout_marginTop="@dimen/spacing_lg"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
                 android:text="@string/btn_calculate_sleep"
                 android:textAllCaps="false"
+                android:textColor="@color/colorTextWhite"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 android:backgroundTint="@color/colorPrimary"
-                android:textColor="@color/colorTextWhite"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 app:cornerRadius="12dp" />
 
-            <!-- Save Button -->
+
+            <!-- ================================================= -->
+            <!-- SAVE BUTTON -->
+            <!-- ================================================= -->
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSave"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="wrap_content"
+                android:minHeight="54dp"
                 android:layout_marginTop="@dimen/spacing_sm"
                 android:layout_marginBottom="@dimen/spacing_md"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
                 android:text="@string/btn_save_record"
                 android:textAllCaps="false"
-                android:textSize="16sp"
                 android:textColor="@color/colorTextWhite"
-                app:strokeColor="@color/colorPrimary"
-                app:cornerRadius="12dp"
+                android:textSize="16sp"
+                android:textStyle="bold"
                 android:insetTop="0dp"
-                android:insetBottom="0dp" />
+                android:insetBottom="0dp"
+                app:strokeColor="@color/colorPrimary"
+                app:cornerRadius="12dp" />
 
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
 
 </LinearLayout>

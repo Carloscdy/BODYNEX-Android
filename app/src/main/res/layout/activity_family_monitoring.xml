@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/colorBackground"
     tools:context=".activities.FamilyMonitoringActivity">
+
+    <!-- ==================== TOP APP BAR ==================== -->
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
@@ -17,6 +20,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
+            android:background="@color/colorBackground"
             app:navigationIcon="@drawable/ic_arrow_left"
             app:navigationIconTint="@color/colorTextPrimary">
 
@@ -39,6 +43,7 @@
                     android:id="@+id/ivNotification"
                     android:layout_width="24dp"
                     android:layout_height="24dp"
+                    android:contentDescription="Notifications"
                     android:src="@drawable/outline_notifications_24"
                     app:tint="@color/colorTextPrimary" />
 
@@ -49,14 +54,20 @@
                     android:layout_alignEnd="@id/ivNotification"
                     android:background="@drawable/bg_circle_green"
                     android:backgroundTint="@color/colorDanger" />
+
             </RelativeLayout>
+
         </com.google.android.material.appbar.MaterialToolbar>
 
     </com.google.android.material.appbar.AppBarLayout>
 
+
+    <!-- ==================== SCROLL CONTENT ==================== -->
+
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:fillViewport="true"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
@@ -65,13 +76,15 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- OVERVIEW CARD -->
+
+            <!-- ==================== FAMILY OVERVIEW ==================== -->
+
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/colorCard"
                 app:cardCornerRadius="20dp"
-                app:cardElevation="4dp"
-                app:cardBackgroundColor="@color/colorCard">
+                app:cardElevation="4dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -79,31 +92,44 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
+                    <!-- Section title -->
+
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
                         android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:layout_marginBottom="16dp">
+                        android:orientation="horizontal">
+
                         <ImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
+                            android:contentDescription="Family"
                             android:src="@drawable/family"
                             app:tint="@color/colorPrimary" />
+
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
                             android:text="@string/family_overview"
-                            android:textStyle="bold"
-                            android:textColor="@color/colorTextPrimary" />
+                            android:textColor="@color/colorTextPrimary"
+                            android:textStyle="bold" />
+
                     </LinearLayout>
+
+
+                    <!-- Overview statistics -->
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:baselineAligned="false">
+                        android:baselineAligned="false"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+
+                        <!-- TOTAL MEMBERS -->
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -111,29 +137,38 @@
                             android:layout_weight="1"
                             android:gravity="center"
                             android:orientation="vertical">
+
                             <ImageView
                                 android:layout_width="24dp"
                                 android:layout_height="24dp"
-                                android:src="@drawable/outline_person_24"
-                                app:tint="@color/colorSuccess"
                                 android:background="@drawable/bg_circle_green"
                                 android:backgroundTint="@color/colorSuccessLight"
-                                android:padding="4dp" />
+                                android:contentDescription="Members"
+                                android:padding="4dp"
+                                android:src="@drawable/outline_person_24"
+                                app:tint="@color/colorSuccess" />
+
                             <TextView
                                 android:id="@+id/tvTotalMembers"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
                                 android:text="0"
-                                android:textStyle="bold"
-                                android:textSize="16sp" />
+                                android:textColor="@color/colorTextPrimary"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Total Members"
-                                android:textSize="10sp"
-                                android:textColor="@color/colorTextSecondary" />
+                                android:textColor="@color/colorTextSecondary"
+                                android:textSize="10sp" />
+
                         </LinearLayout>
+
+
+                        <!-- HEALTHY -->
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -141,29 +176,38 @@
                             android:layout_weight="1"
                             android:gravity="center"
                             android:orientation="vertical">
+
                             <ImageView
                                 android:layout_width="24dp"
                                 android:layout_height="24dp"
-                                android:src="@drawable/ic_heart_filled"
-                                app:tint="@color/colorSuccess"
                                 android:background="@drawable/bg_circle_green"
                                 android:backgroundTint="@color/colorSuccessLight"
-                                android:padding="4dp" />
+                                android:contentDescription="Healthy"
+                                android:padding="4dp"
+                                android:src="@drawable/ic_heart_filled"
+                                app:tint="@color/colorSuccess" />
+
                             <TextView
                                 android:id="@+id/tvHealthyCount"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
                                 android:text="0"
-                                android:textStyle="bold"
-                                android:textSize="16sp" />
+                                android:textColor="@color/colorTextPrimary"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Healthy"
-                                android:textSize="10sp"
-                                android:textColor="@color/colorTextSecondary" />
+                                android:textColor="@color/colorTextSecondary"
+                                android:textSize="10sp" />
+
                         </LinearLayout>
+
+
+                        <!-- ATTENTION -->
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -171,42 +215,54 @@
                             android:layout_weight="1"
                             android:gravity="center"
                             android:orientation="vertical">
+
                             <ImageView
                                 android:layout_width="24dp"
                                 android:layout_height="24dp"
-                                android:src="@drawable/ic_lightbulb"
-                                app:tint="@color/colorWarning"
                                 android:background="@drawable/bg_circle_green"
                                 android:backgroundTint="@color/colorWarningLight"
-                                android:padding="4dp" />
+                                android:contentDescription="Attention"
+                                android:padding="4dp"
+                                android:src="@drawable/ic_lightbulb"
+                                app:tint="@color/colorWarning" />
+
                             <TextView
                                 android:id="@+id/tvAttentionCount"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
                                 android:text="0"
-                                android:textStyle="bold"
-                                android:textSize="16sp" />
+                                android:textColor="@color/colorTextPrimary"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Attention"
-                                android:textSize="10sp"
-                                android:textColor="@color/colorTextSecondary" />
+                                android:textColor="@color/colorTextSecondary"
+                                android:textSize="10sp" />
+
                         </LinearLayout>
+
+
+                        <!-- DIVIDER -->
 
                         <View
                             android:layout_width="1dp"
                             android:layout_height="40dp"
-                            android:layout_gravity="center_vertical"
-                            android:background="@color/colorDivider"
-                            android:layout_marginHorizontal="8dp" />
+                            android:layout_marginHorizontal="8dp"
+                            android:background="@color/colorDivider" />
+
+
+                        <!-- FAMILY SCORE -->
 
                         <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:gravity="center"
                             android:orientation="vertical">
+
                             <com.mikhaellopez.circularprogressbar.CircularProgressBar
                                 android:id="@+id/cpbFamilyScore"
                                 android:layout_width="50dp"
@@ -217,41 +273,54 @@
                                 app:cpb_progress_max="100"
                                 app:cpb_progressbar_color="@color/colorSuccess"
                                 app:cpb_progressbar_width="4dp" />
+
                             <TextView
                                 android:id="@+id/tvFamilyScore"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="0%"
                                 android:layout_marginTop="-35dp"
-                                android:textStyle="bold"
-                                android:textSize="12sp" />
+                                android:text="0%"
+                                android:textColor="@color/colorTextPrimary"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="16dp"
                                 android:text="@string/family_score_label"
-                                android:textSize="10sp"
-                                android:textColor="@color/colorTextSecondary" />
+                                android:textColor="@color/colorTextSecondary"
+                                android:textSize="10sp" />
+
                         </LinearLayout>
 
                     </LinearLayout>
 
+
+                    <!-- DIVIDER -->
+
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="@color/colorDivider"
-                        android:layout_marginVertical="16dp" />
+                        android:layout_marginVertical="16dp"
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- FAMILY SUMMARY -->
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:orientation="horizontal">
+
                         <ImageView
                             android:layout_width="16dp"
                             android:layout_height="16dp"
+                            android:contentDescription="Information"
                             android:src="@drawable/ic_lightbulb"
                             app:tint="@color/colorSuccess" />
+
                         <TextView
                             android:id="@+id/tvFamilySummary"
                             android:layout_width="wrap_content"
@@ -261,48 +330,45 @@
                             android:textColor="@color/colorSuccess"
                             android:textSize="12sp"
                             android:textStyle="bold" />
+
                     </LinearLayout>
 
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
-            <!-- SEARCH BAR -->
-            <LinearLayout
+
+            <!-- ==================== SEARCH BAR ==================== -->
+
+            <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                app:boxBackgroundColor="@color/colorCard"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxStrokeWidth="0dp"
+                app:boxStrokeWidthFocused="0dp"
+                app:hintEnabled="false"
+                app:startIconDrawable="@android:drawable/ic_menu_search">
 
-                <!-- SEARCH BAR -->
-                <com.google.android.material.textfield.TextInputLayout
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etSearchFamily"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    app:hintEnabled="false"
-                    app:startIconDrawable="@android:drawable/ic_menu_search"
-                    app:boxBackgroundColor="@color/colorCard"
-                    app:boxCornerRadiusTopStart="12dp"
-                    app:boxCornerRadiusTopEnd="12dp"
-                    app:boxCornerRadiusBottomStart="12dp"
-                    app:boxCornerRadiusBottomEnd="12dp"
-                    app:boxStrokeWidth="0dp"
-                    app:boxStrokeWidthFocused="0dp">
+                    android:hint="@string/search_hint"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:paddingVertical="14dp"
+                    android:textSize="14sp" />
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etSearchFamily"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:hint="@string/search_hint"
-                        android:textSize="14sp"
-                        android:paddingVertical="14dp" />
-
-                </com.google.android.material.textfield.TextInputLayout>
+            </com.google.android.material.textfield.TextInputLayout>
 
 
-            </LinearLayout>
+            <!-- ==================== FAMILY MEMBERS ==================== -->
 
-            <!-- FAMILY MEMBERS LIST -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvFamilyMembers"
                 android:layout_width="match_parent"
@@ -311,12 +377,19 @@
                 android:nestedScrollingEnabled="false"
                 tools:listitem="@layout/item_family_member" />
 
+
+            <!-- Bottom spacing -->
+
             <View
                 android:layout_width="match_parent"
-                android:layout_height="32dp" />
+                android:layout_height="100dp" />
 
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
+
+
+    <!-- ==================== ADD MEMBER BUTTON ==================== -->
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fabAddMember"
@@ -326,8 +399,8 @@
         android:layout_margin="16dp"
         android:text="Add Member"
         android:textColor="@color/colorTextWhite"
+        app:backgroundTint="@color/colorSuccess"
         app:icon="@android:drawable/ic_input_add"
-        app:iconTint="@color/colorTextWhite"
-        app:backgroundTint="@color/colorSuccess" />
+        app:iconTint="@color/colorTextWhite" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

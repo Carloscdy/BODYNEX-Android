@@ -2,8 +2,11 @@ package com.healthapp.bodynex.activities;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.text.InputType;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -215,8 +218,10 @@ public class SettingsActivity extends AppCompatActivity {
     // ---------- DELETE ACCOUNT ----------
     private void confirmDeleteAccount() {
         EditText input = new EditText(this);
+
         input.setHint("Type DELETE");
         input.setInputType(InputType.TYPE_CLASS_TEXT);
+
         int pad = (int) (20 * getResources().getDisplayMetrics().density);
         input.setPadding(pad, pad, pad, pad);
 
@@ -224,22 +229,57 @@ public class SettingsActivity extends AppCompatActivity {
                 .setTitle("Delete Account")
                 .setMessage("All your health records will be permanently deleted. Type DELETE to confirm.")
                 .setView(input)
-                .setPositiveButton("Delete Forever", null)
+                .setPositiveButton("Delete", null)
                 .setNegativeButton("Cancel", null)
                 .create();
 
         d.setOnShowListener(x -> {
-            d.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(ContextCompat.getColor(this, R.color.colorDanger));
-            d.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(ContextCompat.getColor(this, R.color.colorTextSecondary));
-            d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-                if (!"DELETE".contentEquals(input.getText().toString().trim())) {
+
+            // -----------------------------
+            // DELETE FOREVER BUTTON
+            // -----------------------------
+            Button deleteButton = d.getButton(AlertDialog.BUTTON_POSITIVE);
+
+            // Red background
+            deleteButton.setBackgroundTintList(
+                    ColorStateList.valueOf(
+                            ContextCompat.getColor(this, R.color.colorDanger)
+                    )
+            );
+
+            // White text
+            deleteButton.setTextColor(Color.WHITE);
+
+            // -----------------------------
+            // CANCEL BUTTON
+            // -----------------------------
+            Button cancelButton = d.getButton(AlertDialog.BUTTON_NEGATIVE);
+
+            cancelButton.setBackgroundTintList(
+                    ColorStateList.valueOf(
+                            ContextCompat.getColor(this, R.color.colorPrimary)
+                    )
+            );
+
+            cancelButton.setTextColor(Color.WHITE);
+
+            // -----------------------------
+            // DELETE CLICK
+            // -----------------------------
+            deleteButton.setOnClickListener(v -> {
+
+                String typedText = input.getText().toString().trim();
+
+                if (!"DELETE".equals(typedText)) {
                     input.setError("Type DELETE exactly");
                     return;
                 }
+
                 d.dismiss();
                 deleteAccount();
             });
         });
+
         d.show();
     }
 

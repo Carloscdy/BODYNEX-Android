@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="4dp"
-    android:layout_marginVertical="8dp"
+    android:layout_marginStart="4dp"
+    android:layout_marginEnd="4dp"
+    android:layout_marginTop="6dp"
+    android:layout_marginBottom="6dp"
     app:cardCornerRadius="20dp"
     app:cardElevation="2dp"
     app:cardBackgroundColor="@color/colorCard">
@@ -14,16 +17,21 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="12dp"
-        android:gravity="center_vertical">
+        android:gravity="center_vertical"
+        android:padding="12dp">
 
-        <!-- Profile Image -->
+        <!-- ========================================================= -->
+        <!-- PROFILE IMAGE -->
+        <!-- ========================================================= -->
+
         <androidx.cardview.widget.CardView
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            app:cardCornerRadius="30dp"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="center_vertical"
+            app:cardCornerRadius="28dp"
             app:cardElevation="0dp"
             app:cardBackgroundColor="#F0F0F0">
+
             <ImageView
                 android:id="@+id/ivProfile"
                 android:layout_width="match_parent"
@@ -31,148 +39,236 @@
                 android:scaleType="centerCrop"
                 android:src="@drawable/outline_person_24"
                 android:contentDescription="Profile Picture" />
+
         </androidx.cardview.widget.CardView>
 
-        <!-- Member Info -->
+
+        <!-- ========================================================= -->
+        <!-- MEMBER INFORMATION -->
+        <!-- ========================================================= -->
+
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginStart="12dp"
-            android:orientation="vertical">
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="6dp"
+            android:orientation="vertical"
+            android:minWidth="0dp">
+
+            <!-- Name -->
 
             <TextView
                 android:id="@+id/tvName"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:ellipsize="end"
                 android:text="Father"
                 android:textStyle="bold"
                 android:textSize="16sp"
                 android:textColor="@color/colorTextPrimary" />
+
+
+            <!-- Relationship -->
 
             <TextView
                 android:id="@+id/tvRelationTag"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="Brother"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="Father"
                 android:textColor="@color/colorSuccess"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
+
+            <!-- Age / Gender -->
+
             <TextView
                 android:id="@+id/tvAgeGender"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:ellipsize="end"
                 android:text="52 Years • Male"
                 android:textColor="@color/colorTextSecondary"
                 android:textSize="12sp" />
 
-            <!-- Metrics Grid -->
-            <GridLayout
+
+            <!-- ===================================================== -->
+            <!-- HEALTH METRICS -->
+            <!-- ===================================================== -->
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:columnCount="2">
+                android:layout_marginTop="7dp"
+                android:orientation="vertical">
+
+                <!-- Row 1 -->
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
                     android:orientation="horizontal">
-                    <ImageView
-                        android:layout_width="12dp"
-                        android:layout_height="12dp"
-                        android:src="@drawable/bmi"
-                        app:tint="@color/colorBMI" />
-                    <TextView
-                        android:id="@+id/tvBMI"
-                        android:layout_width="wrap_content"
+
+                    <!-- BMI -->
+
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="4dp"
-                        android:text="BMI 23.5"
-                        android:textSize="10sp"
-                        android:textColor="@color/colorTextSecondary" />
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:src="@drawable/bmi"
+                            app:tint="@color/colorBMI"
+                            android:contentDescription="BMI" />
+
+                        <TextView
+                            android:id="@+id/tvBMI"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="4dp"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:text="BMI 23.5"
+                            android:textSize="10sp"
+                            android:textColor="@color/colorTextSecondary" />
+
+                    </LinearLayout>
+
+
+                    <!-- Sleep -->
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:src="@drawable/dream"
+                            app:tint="@color/colorSleep"
+                            android:contentDescription="Sleep" />
+
+                        <TextView
+                            android:id="@+id/tvSleep"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="4dp"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:text="Sleep 8.0 hrs"
+                            android:textSize="10sp"
+                            android:textColor="@color/colorTextSecondary" />
+
+                    </LinearLayout>
+
                 </LinearLayout>
+
+
+                <!-- Row 2 -->
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:gravity="center_vertical"
+                    android:layout_marginTop="3dp"
                     android:orientation="horizontal">
-                    <ImageView
-                        android:layout_width="12dp"
-                        android:layout_height="12dp"
-                        android:src="@drawable/dream"
-                        app:tint="@color/colorSleep" />
-                    <TextView
-                        android:id="@+id/tvSleep"
-                        android:layout_width="wrap_content"
+
+                    <!-- Water -->
+
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="4dp"
-                        android:text="Sleep 8.0 hrs"
-                        android:textSize="10sp"
-                        android:textColor="@color/colorTextSecondary" />
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:src="@drawable/ic_water_drop"
+                            app:tint="@color/colorWater"
+                            android:contentDescription="Water" />
+
+                        <TextView
+                            android:id="@+id/tvWater"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="4dp"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:text="Water 7/8"
+                            android:textSize="10sp"
+                            android:textColor="@color/colorTextSecondary" />
+
+                    </LinearLayout>
+
+
+                    <!-- Steps -->
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:src="@drawable/footstep"
+                            app:tint="@color/colorSteps"
+                            android:contentDescription="Steps" />
+
+                        <TextView
+                            android:id="@+id/tvSteps"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="4dp"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:text="Steps 6,245"
+                            android:textSize="10sp"
+                            android:textColor="@color/colorTextSecondary" />
+
+                    </LinearLayout>
+
                 </LinearLayout>
 
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-                    <ImageView
-                        android:layout_width="12dp"
-                        android:layout_height="12dp"
-                        android:src="@drawable/ic_water_drop"
-                        app:tint="@color/colorWater" />
-                    <TextView
-                        android:id="@+id/tvWater"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="4dp"
-                        android:text="Water 7/8 glasses"
-                        android:textSize="10sp"
-                        android:textColor="@color/colorTextSecondary" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginTop="2dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-                    <ImageView
-                        android:layout_width="12dp"
-                        android:layout_height="12dp"
-                        android:src="@drawable/footstep"
-                        app:tint="@color/colorSteps" />
-                    <TextView
-                        android:id="@+id/tvSteps"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="4dp"
-                        android:text="Steps 6,245"
-                        android:textSize="10sp"
-                        android:textColor="@color/colorTextSecondary" />
-                </LinearLayout>
-
-            </GridLayout>
+            </LinearLayout>
 
         </LinearLayout>
 
-        <!-- Health Score Indicator -->
+
+        <!-- ========================================================= -->
+        <!-- HEALTH SCORE -->
+        <!-- ========================================================= -->
+
         <LinearLayout
-            android:layout_width="60dp"
+            android:layout_width="52dp"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:orientation="vertical">
 
             <RelativeLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
+                android:layout_width="45dp"
+                android:layout_height="45dp">
+
                 <com.mikhaellopez.circularprogressbar.CircularProgressBar
                     android:id="@+id/scoreProgress"
                     android:layout_width="45dp"
@@ -182,6 +278,7 @@
                     app:cpb_progress="92"
                     app:cpb_progressbar_color="@color/colorSuccess"
                     app:cpb_progressbar_width="3dp" />
+
                 <TextView
                     android:id="@+id/tvScoreValue"
                     android:layout_width="wrap_content"
@@ -189,29 +286,40 @@
                     android:layout_centerInParent="true"
                     android:text="92"
                     android:textStyle="bold"
-                    android:textSize="12sp" />
+                    android:textSize="12sp"
+                    android:textColor="@color/colorTextPrimary" />
+
             </RelativeLayout>
+
 
             <TextView
                 android:id="@+id/tvStatusLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="3dp"
+                android:maxLines="1"
                 android:text="Healthy"
                 android:textColor="@color/colorSuccess"
-                android:textSize="10sp"
+                android:textSize="9sp"
                 android:textStyle="bold" />
 
         </LinearLayout>
+
+
+        <!-- ========================================================= -->
+        <!-- DETAILS ARROW -->
+        <!-- ========================================================= -->
 
         <ImageView
             android:id="@+id/btnDetails"
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="4dp"
             android:src="@drawable/ic_arrow_right"
             app:tint="@color/colorTextSecondary"
-            android:contentDescription="Details" />
+            android:contentDescription="Details"
+            android:clickable="true"
+            android:focusable="true" />
 
     </LinearLayout>
 

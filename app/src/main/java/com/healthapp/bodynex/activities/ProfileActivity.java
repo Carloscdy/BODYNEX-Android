@@ -3,6 +3,7 @@ package com.healthapp.bodynex.activities;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.ImageDecoder;
 import android.net.Uri;
@@ -10,6 +11,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -318,16 +320,36 @@ public class ProfileActivity extends AppCompatActivity {
                 .setPositiveButton("Remove", null)
                 .setNegativeButton("Cancel", null)
                 .create();
+
         dialog.setOnShowListener(d -> {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-                    .setTextColor(ContextCompat.getColor(this, R.color.colorDanger));
-            dialog.getButton(AlertDialog.BUTTON_NEGATIVE)
-                    .setTextColor(ContextCompat.getColor(this, R.color.colorTextSecondary));
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+
+            // Remove button - RED background + WHITE text
+            Button removeButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+
+            removeButton.setTextColor(
+                    ContextCompat.getColor(this, R.color.colorTextWhite)
+            );
+
+            removeButton.setBackgroundTintList(
+                    ColorStateList.valueOf(
+                            ContextCompat.getColor(this, R.color.colorDanger)
+                    )
+            );
+
+            // Cancel button
+            Button cancelButton = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
+
+            cancelButton.setTextColor(
+                    ContextCompat.getColor(this, R.color.colorTextWhite)
+            );
+
+            // Remove photo action
+            removeButton.setOnClickListener(v -> {
                 removePhoto();
                 dialog.dismiss();
             });
         });
+
         dialog.show();
     }
 
@@ -357,19 +379,44 @@ public class ProfileActivity extends AppCompatActivity {
                 .setPositiveButton("Logout", null)
                 .setNegativeButton("Cancel", null)
                 .create();
+
         dialog.setOnShowListener(d -> {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-                    .setTextColor(ContextCompat.getColor(this, R.color.colorDanger));
-            dialog.getButton(AlertDialog.BUTTON_NEGATIVE)
-                    .setTextColor(ContextCompat.getColor(this, R.color.colorTextSecondary));
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+
+            // Logout button
+            Button logoutButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+
+            logoutButton.setTextColor(
+                    ContextCompat.getColor(this, R.color.colorTextWhite)
+            );
+
+            logoutButton.setBackgroundTintList(
+                    ColorStateList.valueOf(
+                            ContextCompat.getColor(this, R.color.colorDanger)
+                    )
+            );
+
+            // Cancel button
+            Button cancelButton = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
+
+            cancelButton.setTextColor(
+                    ContextCompat.getColor(this, R.color.colorTextWhite)
+            );
+
+            // Logout action
+            logoutButton.setOnClickListener(v -> {
                 session.logout();
+
                 Intent i = new Intent(this, LoginActivity.class);
-                i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                i.setFlags(
+                        Intent.FLAG_ACTIVITY_NEW_TASK |
+                                Intent.FLAG_ACTIVITY_CLEAR_TASK
+                );
+
                 startActivity(i);
                 finish();
             });
         });
+
         dialog.show();
     }
 

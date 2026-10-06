@@ -12,46 +12,50 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingHorizontal="24dp"
-        android:paddingVertical="24dp">
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="24dp">
 
-        <!-- Width-capped, centered column: full width on phones, max 480dp on tablets -->
+        <!-- Centered content with maximum width of 480dp -->
         <LinearLayout
+            android:id="@+id/loginContainer"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center_horizontal"
-            app:layout_constraintWidth_max="480dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_max="480dp">
 
             <!-- TITLE -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
                 android:text="@string/welcome_back"
-                android:textSize="24sp"
-                android:textStyle="bold"
                 android:textColor="@color/colorTextPrimary"
-                android:layout_marginTop="24dp"/>
+                android:textSize="24sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
                 android:text="@string/login_subtitle"
-                android:textColor="@color/colorTextSecondary"
-                android:layout_marginTop="4dp"/>
+                android:textColor="@color/colorTextSecondary" />
 
-            <!-- EMAIL -->
+            <!-- EMAIL LABEL -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
                 android:text="@string/email"
-                android:textStyle="bold"
                 android:textColor="@color/colorTextPrimary"
-                android:layout_marginTop="24dp"/>
+                android:textStyle="bold" />
 
+            <!-- EMAIL -->
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -66,18 +70,21 @@
                     android:id="@+id/etEmail"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textEmailAddress"/>
+                    android:inputType="textEmailAddress"
+                    android:maxLines="1" />
+
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- PASSWORD -->
+            <!-- PASSWORD LABEL -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
                 android:text="@string/password"
-                android:textStyle="bold"
                 android:textColor="@color/colorTextPrimary"
-                android:layout_marginTop="16dp"/>
+                android:textStyle="bold" />
 
+            <!-- PASSWORD -->
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -94,38 +101,40 @@
                     android:id="@+id/etPassword"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textPassword"/>
+                    android:inputType="textPassword"
+                    android:maxLines="1" />
+
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- FORGOT -->
+            <!-- FORGOT PASSWORD -->
             <TextView
                 android:id="@+id/tvForgotPassword"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/forgot_password"
-                android:textColor="@color/colorTextSecondary"
                 android:layout_gravity="end"
-                android:layout_marginTop="8dp"/>
+                android:layout_marginTop="8dp"
+                android:text="@string/forgot_password"
+                android:textColor="@color/colorTextSecondary" />
 
             <!-- LOGIN BUTTON -->
             <Button
                 android:id="@+id/btnLogin"
                 android:layout_width="match_parent"
                 android:layout_height="60dp"
+                android:layout_marginTop="24dp"
                 android:padding="12dp"
-                android:text="@string/btn_login"
                 android:backgroundTint="@color/colorPrimary"
+                android:text="@string/btn_login"
                 android:textColor="@color/colorCard"
-                android:textSize="16sp"
-                android:layout_marginTop="24dp"/>
+                android:textSize="16sp" />
 
             <!-- OR -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
                 android:text="@string/or_continue_with"
-                android:textColor="@color/colorTextSecondary"
-                android:layout_marginTop="16dp"/>
+                android:textColor="@color/colorTextSecondary" />
 
             <!-- GOOGLE BUTTON -->
             <com.google.android.material.button.MaterialButton
@@ -133,41 +142,44 @@
                 android:layout_width="match_parent"
                 android:layout_height="64dp"
                 android:layout_marginTop="12dp"
+                android:backgroundTint="@color/colorBackground"
                 android:text="@string/btn_google"
                 android:textAllCaps="false"
-                android:textSize="16sp"
                 android:textColor="@color/colorTextPrimary"
-                android:backgroundTint="@color/colorBackground"
+                android:textSize="16sp"
                 app:cornerRadius="16dp"
                 app:icon="@drawable/google"
                 app:iconGravity="textStart"
-                app:iconSize="22dp"
                 app:iconPadding="10dp"
-                app:iconTint="@null"/>
+                app:iconSize="22dp"
+                app:iconTint="@null" />
 
             <!-- SIGN UP -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
                 android:layout_marginTop="24dp"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="16dp"
+                android:orientation="horizontal">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/no_account"/>
+                    android:text="@string/no_account" />
 
                 <TextView
                     android:id="@+id/tvSignUp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="18dp"
                     android:text="@string/sign_up"
                     android:textColor="@color/colorTextGreen"
-                    android:textStyle="bold"
-                    android:layout_marginStart="18dp"/>
+                    android:textStyle="bold" />
+
             </LinearLayout>
 
         </LinearLayout>
+
     </androidx.constraintlayout.widget.ConstraintLayout>
+
 </ScrollView>

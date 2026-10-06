@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/colorBackground"
     tools:context=".activities.ReportsActivity">
+
+    <!-- ==================== APP BAR ==================== -->
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
@@ -25,6 +29,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:maxWidth="260dp"
+                android:maxLines="1"
+                android:ellipsize="end"
                 android:text="@string/full_risk_report"
                 android:textColor="@color/colorTextPrimary"
                 android:textSize="18sp"
@@ -34,11 +41,16 @@
 
     </com.google.android.material.appbar.AppBarLayout>
 
+
+    <!-- ==================== SCROLLABLE CONTENT ==================== -->
+
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"
         android:fillViewport="true"
+        android:scrollbars="none"
+        android:paddingBottom="8dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
@@ -46,13 +58,19 @@
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="24dp">
 
-            <!-- Circular Score Gauge -->
+
+            <!-- ==================== SCORE GAUGE ==================== -->
+
             <FrameLayout
-                android:layout_width="200dp"
-                android:layout_height="200dp"
-                android:layout_marginTop="24dp">
+                android:layout_width="min(200dp, 70vw)"
+                android:layout_height="min(200dp, 70vw)"
+                android:layout_marginTop="12dp"
+                android:layout_gravity="center">
 
                 <com.mikhaellopez.circularprogressbar.CircularProgressBar
                     android:id="@+id/reportProgress"
@@ -76,8 +94,8 @@
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="bottom">
+                        android:gravity="bottom"
+                        android:orientation="horizontal">
 
                         <TextView
                             android:id="@+id/tvReportScore"
@@ -85,44 +103,50 @@
                             android:layout_height="wrap_content"
                             android:text="0"
                             android:textColor="@color/colorTextPrimary"
-                            android:textSize="56sp"
+                            android:textSize="clamp(42sp, 14vw, 56sp)"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginBottom="12dp"
                             android:layout_marginStart="4dp"
+                            android:layout_marginBottom="10dp"
                             android:text="/100"
                             android:textColor="@color/colorTextSecondary"
-                            android:textSize="20sp" />
+                            android:textSize="18sp" />
+
                     </LinearLayout>
 
                     <TextView
                         android:id="@+id/tvReportLevel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:maxLines="1"
                         android:text="@string/low_risk_title"
                         android:textColor="@color/colorSuccess"
-                        android:textSize="18sp"
+                        android:textSize="17sp"
                         android:textStyle="bold" />
+
                 </LinearLayout>
+
             </FrameLayout>
 
-            <!-- Overall Summary Card -->
+
+            <!-- ==================== OVERALL SUMMARY ==================== -->
+
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="32dp"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="2dp"
-                app:cardBackgroundColor="@color/colorCard">
+                android:layout_marginTop="24dp"
+                app:cardBackgroundColor="@color/colorCard"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="24dp">
+                    android:padding="20dp">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -136,107 +160,308 @@
                         android:id="@+id/tvReportSummary"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="10dp"
+                        android:lineSpacingExtra="5dp"
                         android:text="Your overall health risk is low. Keep maintaining your healthy habits and regular check-ups."
                         android:textColor="@color/colorTextSecondary"
-                        android:textSize="14sp"
-                        android:lineSpacingExtra="6dp" />
+                        android:textSize="14sp" />
 
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
-            <!-- Data Table Card -->
+
+            <!-- ==================== DATA TABLE ==================== -->
+
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="2dp"
-                app:cardBackgroundColor="@color/colorCard">
+                android:layout_marginTop="14dp"
+                app:cardBackgroundColor="@color/colorCard"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
 
-                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_age" android:textColor="@color/colorTextSecondary" />
-                        <TextView android:id="@+id/tvValAge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="—" android:textStyle="bold" android:textColor="@color/colorTextPrimary" />
-                    </RelativeLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/colorDivider" />
 
-                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_gender" android:textColor="@color/colorTextSecondary" />
-                        <TextView android:id="@+id/tvValGender" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="—" android:textStyle="bold" android:textColor="@color/colorTextPrimary" />
-                    </RelativeLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/colorDivider" />
+                    <!-- AGE -->
 
-                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_bmi" android:textColor="@color/colorTextSecondary" />
-                        <TextView android:id="@+id/tvValBmi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="—" android:textStyle="bold" android:textColor="@color/colorTextPrimary" />
-                    </RelativeLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/colorDivider" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="48dp"
+                        android:orientation="horizontal">
 
-                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_blood_pressure" android:textColor="@color/colorTextSecondary" />
-                        <TextView android:id="@+id/tvValBp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="—" android:textStyle="bold" android:textColor="@color/colorTextPrimary" />
-                    </RelativeLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/colorDivider" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:text="@string/label_age"
+                            android:textColor="@color/colorTextSecondary"
+                            android:textSize="14sp" />
 
-                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_blood_sugar" android:textColor="@color/colorTextSecondary" />
-                        <TextView android:id="@+id/tvValSugar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="—" android:textStyle="bold" android:textColor="@color/colorTextPrimary" />
-                    </RelativeLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/colorDivider" />
+                        <TextView
+                            android:id="@+id/tvValAge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="—"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
 
-                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_sleep" android:textColor="@color/colorTextSecondary" />
-                        <TextView android:id="@+id/tvValSleep" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="—" android:textStyle="bold" android:textColor="@color/colorTextPrimary" />
-                    </RelativeLayout>
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- GENDER -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="48dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:text="@string/label_gender"
+                            android:textColor="@color/colorTextSecondary"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tvValGender"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="—"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- BMI -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="48dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:text="@string/label_bmi"
+                            android:textColor="@color/colorTextSecondary"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tvValBmi"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="—"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- BLOOD PRESSURE -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="48dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:maxLines="2"
+                            android:ellipsize="end"
+                            android:text="@string/label_blood_pressure"
+                            android:textColor="@color/colorTextSecondary"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tvValBp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="—"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- BLOOD SUGAR -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="48dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:maxLines="2"
+                            android:ellipsize="end"
+                            android:text="@string/label_blood_sugar"
+                            android:textColor="@color/colorTextSecondary"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tvValSugar"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="—"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- SLEEP -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="48dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:text="@string/label_sleep"
+                            android:textColor="@color/colorTextSecondary"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tvValSleep"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="—"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
 
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
-            <!-- Buttons -->
+
+            <!-- ==================== DOWNLOAD BUTTON ==================== -->
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDownloadPDF"
                 android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:layout_marginTop="32dp"
+                android:layout_height="wrap_content"
+                android:minHeight="54dp"
+                android:layout_marginTop="26dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
                 android:text="Download PDF"
                 android:textAllCaps="false"
                 android:textColor="@color/colorTextWhite"
-                android:textSize="18sp"
+                android:textSize="16sp"
                 android:textStyle="bold"
                 app:backgroundTint="@color/colorSuccess"
-                app:cornerRadius="16dp"
+                app:cornerRadius="14dp"
                 app:icon="@drawable/medicalreport"
-                app:iconSize="24dp"
                 app:iconGravity="textStart"
-                app:iconPadding="12dp"
+                app:iconPadding="10dp"
+                app:iconSize="22dp"
                 app:iconTint="@color/colorTextWhite" />
+
+
+            <!-- ==================== SHARE BUTTON ==================== -->
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnShareReport"
                 android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="40dp"
+                android:layout_height="wrap_content"
+                android:minHeight="54dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
                 android:text="Share Report"
                 android:textAllCaps="false"
                 android:textColor="@color/colorTextWhite"
-                android:textSize="18sp"
+                android:textSize="16sp"
                 android:textStyle="bold"
                 app:backgroundTint="@color/colorSuccess"
-                app:cornerRadius="16dp"
+                app:cornerRadius="14dp"
                 app:icon="@android:drawable/ic_menu_share"
-                app:iconSize="24dp"
                 app:iconGravity="textStart"
-                app:iconPadding="12dp"
+                app:iconPadding="10dp"
+                app:iconSize="22dp"
                 app:iconTint="@color/colorTextWhite" />
 
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

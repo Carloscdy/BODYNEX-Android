@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/colorBackground"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="@color/colorBackground">
+
+    <!-- ========================================================= -->
+    <!-- TOOLBAR -->
+    <!-- ========================================================= -->
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
@@ -13,57 +18,97 @@
         android:background="@color/colorBackground"
         app:navigationIcon="@drawable/ic_arrow_left"
         app:navigationIconTint="@color/colorTextPrimary">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_gravity="center" android:text="About"
-            android:textColor="@color/colorTextPrimary" android:textSize="18sp" android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="About"
+            android:textColor="@color/colorTextPrimary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
     </com.google.android.material.appbar.MaterialToolbar>
+
+
+    <!-- ========================================================= -->
+    <!-- SCROLLABLE CONTENT -->
+    <!-- ========================================================= -->
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:overScrollMode="ifContentScrolls">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingStart="16dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="24dp">
+
+
+            <!-- ================================================= -->
+            <!-- APP INFORMATION CARD -->
+            <!-- ================================================= -->
 
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/colorCard"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="3dp"
-                app:cardBackgroundColor="@color/colorCard">
+                app:cardUseCompatPadding="false">
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:orientation="vertical"
                     android:padding="24dp">
+
+                    <!-- App Icon -->
+
                     <ImageView
                         android:layout_width="72dp"
                         android:layout_height="72dp"
-                        android:padding="16dp"
                         android:background="@drawable/bg_circle_green"
                         android:backgroundTint="@color/colorSuccessLight"
+                        android:contentDescription="BODYNEX logo"
+                        android:padding="16dp"
                         android:src="@drawable/ic_heart_filled"
-                        app:tint="@color/colorSuccess"
-                        android:contentDescription="logo" />
+                        app:tint="@color/colorSuccess" />
+
+                    <!-- App Name -->
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
+                        android:gravity="center"
                         android:text="BODYNEX"
                         android:textColor="@color/colorPrimary"
                         android:textSize="24sp"
                         android:textStyle="bold" />
+
+                    <!-- App Description -->
+
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:gravity="center"
                         android:text="Smart Health Monitoring System"
                         android:textColor="@color/colorTextSecondary"
                         android:textSize="13sp" />
+
+                    <!-- Version -->
+
                     <TextView
                         android:id="@+id/tvVersion"
                         android:layout_width="wrap_content"
@@ -71,80 +116,224 @@
                         android:layout_marginTop="10dp"
                         android:background="@drawable/bg_circle_green"
                         android:backgroundTint="@color/colorSuccessLight"
-                        android:paddingHorizontal="14dp"
-                        android:paddingVertical="5dp"
+                        android:paddingStart="14dp"
+                        android:paddingTop="5dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="5dp"
                         android:text="Version 1.0"
                         android:textColor="@color/colorSuccess"
                         android:textSize="12sp"
                         android:textStyle="bold" />
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
+
+
+            <!-- ================================================= -->
+            <!-- WHAT BODYNEX DOES CARD -->
+            <!-- ================================================= -->
 
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/colorCard"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="2dp"
-                app:cardBackgroundColor="@color/colorCard">
+                app:cardUseCompatPadding="false">
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="18dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="What BODYNEX does" android:textColor="@color/colorTextPrimary" android:textStyle="bold" android:textSize="15sp" />
+
+                    <!-- Heading -->
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="What BODYNEX does"
+                        android:textColor="@color/colorTextPrimary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <!-- Description -->
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:lineSpacingExtra="3dp"
-                        android:text="BODYNEX helps you track your daily health in one place — BMI, blood pressure, blood sugar, sleep quality, water and meal tracking, walking with live GPS, health risk prediction, smart reminders, and family health monitoring.\n\nYour data is stored securely and only you decide which family members can view it."
+                        android:text="BODYNEX helps you track your daily health in one place — BMI, blood pressure, blood sugar, sleep quality, water and meal tracking, walking with live GPS, health risk prediction, smart reminders, and family health monitoring.&#10;&#10;Your data is stored securely and only you decide which family members can view it."
                         android:textColor="@color/colorTextSecondary"
                         android:textSize="14sp" />
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
+
+
+            <!-- ================================================= -->
+            <!-- PROJECT INFORMATION CARD -->
+            <!-- ================================================= -->
 
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/colorCard"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="2dp"
-                app:cardBackgroundColor="@color/colorCard">
+                app:cardUseCompatPadding="false">
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="8dp">
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="14dp">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Developed by" android:textColor="@color/colorTextSecondary" android:textSize="13sp" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Nitesh Mahato" android:textColor="@color/colorTextPrimary" android:textStyle="bold" android:textSize="14sp" />
-                    </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/colorDivider" android:layout_marginHorizontal="14dp" />
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="14dp">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Project" android:textColor="@color/colorTextSecondary" android:textSize="13sp" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Final Year BCA" android:textColor="@color/colorTextPrimary" android:textStyle="bold" android:textSize="14sp" />
-                    </LinearLayout>
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/colorDivider" android:layout_marginHorizontal="14dp" />
+                    <!-- ================================================= -->
+                    <!-- DEVELOPED BY -->
+                    <!-- ================================================= -->
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="14dp">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Built with" android:textColor="@color/colorTextSecondary" android:textSize="13sp" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Android • Spring Boot • MySQL" android:textColor="@color/colorTextPrimary" android:textStyle="bold" android:textSize="12sp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="14dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Developed by"
+                            android:textColor="@color/colorTextSecondary"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:maxLines="1"
+                            android:text="Nitesh Mahato"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
                     </LinearLayout>
+
+
+                    <!-- Divider -->
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="14dp"
+                        android:layout_marginEnd="14dp"
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- ================================================= -->
+                    <!-- PROJECT -->
+                    <!-- ================================================= -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="14dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Project"
+                            android:textColor="@color/colorTextSecondary"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:maxLines="1"
+                            android:text="Final Year BCA"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+
+                    <!-- Divider -->
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="14dp"
+                        android:layout_marginEnd="14dp"
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- ================================================= -->
+                    <!-- BUILT WITH -->
+                    <!-- ================================================= -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="14dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.7"
+                            android:text="Built with"
+                            android:textColor="@color/colorTextSecondary"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1.3"
+                            android:gravity="end"
+                            android:lineSpacingExtra="2dp"
+                            android:text="Android • Spring Boot • MySQL"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
+
+
+            <!-- ================================================= -->
+            <!-- DISCLAIMER -->
+            <!-- ================================================= -->
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:layout_marginBottom="32dp"
+                android:layout_marginBottom="8dp"
                 android:gravity="center"
+                android:lineSpacingExtra="2dp"
                 android:text="BODYNEX is a health tracking tool and does not replace professional medical advice."
                 android:textColor="@color/colorTextSecondary"
                 android:textSize="11sp" />
+
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
+
 </LinearLayout>

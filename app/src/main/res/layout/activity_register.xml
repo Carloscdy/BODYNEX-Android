@@ -1,188 +1,409 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:id="@+id/main"
+
     android:fillViewport="true"
-    android:background="@color/colorCard">
+    android:background="@color/colorCard"
+
+    android:clipToPadding="false"
+    android:scrollbars="vertical">
 
     <androidx.constraintlayout.widget.ConstraintLayout
+
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="24dp">
+
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="24dp">
+
+
+        <!-- =====================================================
+             RESPONSIVE FORM CONTAINER
+             ===================================================== -->
 
         <LinearLayout
+
+            android:id="@+id/registerContainer"
+
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+
             android:orientation="vertical"
             android:gravity="center_horizontal"
+
             app:layout_constraintWidth_max="480dp"
+
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
 
-            <!-- TITLE -->
+            <!-- =================================================
+                 TITLE
+                 ================================================= -->
+
             <TextView
-                android:layout_width="wrap_content"
+
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+
+                android:layout_marginTop="16dp"
+
+                android:gravity="center"
+
+                android:maxLines="2"
+
                 android:text="@string/create_account"
+
+                android:textColor="@color/colorTextPrimary"
+
                 android:textSize="24sp"
-                android:textStyle="bold"
-                android:textColor="@color/colorTextPrimary"
-                android:layout_marginTop="24dp"
-                android:gravity="center"/>
+                android:textStyle="bold" />
+
+
+            <!-- =================================================
+                 SUBTITLE
+                 ================================================= -->
 
             <TextView
-                android:layout_width="wrap_content"
+
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+
+                android:layout_marginTop="6dp"
+
+                android:gravity="center"
+
+                android:maxLines="3"
+
                 android:text="@string/register_subtitle"
+
                 android:textColor="@color/colorTextSecondary"
-                android:layout_marginTop="4dp"
-                android:gravity="center"/>
 
-            <!-- FULL NAME -->
+                android:textSize="14sp" />
+
+
+            <!-- =================================================
+                 FULL NAME LABEL
+                 ================================================= -->
+
             <TextView
+
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+
+                android:layout_marginTop="24dp"
+
                 android:text="@string/full_name"
-                android:textStyle="bold"
+
                 android:textColor="@color/colorTextPrimary"
-                android:layout_marginTop="24dp"/>
+
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+
+            <!-- FULL NAME FIELD -->
 
             <com.google.android.material.textfield.TextInputLayout
+
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+
+                android:layout_marginTop="6dp"
+
                 android:hint="@string/hint_full_name"
+
                 app:boxBackgroundMode="outline"
+
                 app:boxCornerRadiusTopStart="16dp"
                 app:boxCornerRadiusTopEnd="16dp"
                 app:boxCornerRadiusBottomStart="16dp"
                 app:boxCornerRadiusBottomEnd="16dp">
 
                 <com.google.android.material.textfield.TextInputEditText
+
                     android:id="@+id/etFullName"
+
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textPersonName"/>
+
+                    android:minHeight="54dp"
+
+                    android:maxLines="1"
+
+                    android:inputType="textPersonName"
+                    android:imeOptions="actionNext" />
+
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- EMAIL -->
+
+            <!-- =================================================
+                 EMAIL LABEL
+                 ================================================= -->
+
             <TextView
+
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+
+                android:layout_marginTop="16dp"
+
                 android:text="@string/email"
-                android:textStyle="bold"
+
                 android:textColor="@color/colorTextPrimary"
-                android:layout_marginTop="16dp"/>
+
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+
+            <!-- EMAIL FIELD -->
 
             <com.google.android.material.textfield.TextInputLayout
+
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+
+                android:layout_marginTop="6dp"
+
                 android:hint="@string/hint_email"
+
                 app:boxBackgroundMode="outline"
+
                 app:boxCornerRadiusTopStart="16dp"
                 app:boxCornerRadiusTopEnd="16dp"
                 app:boxCornerRadiusBottomStart="16dp"
                 app:boxCornerRadiusBottomEnd="16dp">
 
                 <com.google.android.material.textfield.TextInputEditText
+
                     android:id="@+id/etEmail"
+
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textEmailAddress"/>
+
+                    android:minHeight="54dp"
+
+                    android:maxLines="1"
+
+                    android:inputType="textEmailAddress"
+
+                    android:imeOptions="actionNext" />
+
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- PASSWORD -->
+
+            <!-- =================================================
+                 PASSWORD LABEL
+                 ================================================= -->
+
             <TextView
+
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+
+                android:layout_marginTop="16dp"
+
                 android:text="@string/password"
-                android:textStyle="bold"
+
                 android:textColor="@color/colorTextPrimary"
-                android:layout_marginTop="16dp"/>
+
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+
+            <!-- PASSWORD FIELD -->
 
             <com.google.android.material.textfield.TextInputLayout
+
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+
+                android:layout_marginTop="6dp"
+
                 android:hint="@string/hint_password"
+
                 app:endIconMode="password_toggle"
                 app:endIconDrawable="@drawable/selector_password_visibility"
+
                 app:boxBackgroundMode="outline"
+
                 app:boxCornerRadiusTopStart="16dp"
                 app:boxCornerRadiusTopEnd="16dp"
                 app:boxCornerRadiusBottomStart="16dp"
                 app:boxCornerRadiusBottomEnd="16dp">
 
                 <com.google.android.material.textfield.TextInputEditText
+
                     android:id="@+id/etPassword"
+
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textPassword"/>
+
+                    android:minHeight="54dp"
+
+                    android:maxLines="1"
+
+                    android:inputType="textPassword"
+
+                    android:imeOptions="actionNext" />
+
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- CONFIRM PASSWORD -->
+
+            <!-- =================================================
+                 CONFIRM PASSWORD LABEL
+                 ================================================= -->
+
             <TextView
+
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+
+                android:layout_marginTop="16dp"
+
                 android:text="@string/confirm_password"
-                android:textStyle="bold"
+
                 android:textColor="@color/colorTextPrimary"
-                android:layout_marginTop="16dp"/>
+
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+
+            <!-- CONFIRM PASSWORD FIELD -->
 
             <com.google.android.material.textfield.TextInputLayout
+
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+
+                android:layout_marginTop="6dp"
+
                 android:hint="@string/hint_confirm_password"
+
                 app:endIconMode="password_toggle"
                 app:endIconDrawable="@drawable/selector_password_visibility"
+
                 app:boxBackgroundMode="outline"
+
                 app:boxCornerRadiusTopStart="16dp"
                 app:boxCornerRadiusTopEnd="16dp"
                 app:boxCornerRadiusBottomStart="16dp"
                 app:boxCornerRadiusBottomEnd="16dp">
 
                 <com.google.android.material.textfield.TextInputEditText
+
                     android:id="@+id/etConfirmPassword"
+
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textPassword"/>
+
+                    android:minHeight="54dp"
+
+                    android:maxLines="1"
+
+                    android:inputType="textPassword"
+
+                    android:imeOptions="actionDone" />
+
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- REGISTER BUTTON -->
-            <Button
+
+            <!-- =================================================
+                 REGISTER BUTTON
+                 ================================================= -->
+
+            <com.google.android.material.button.MaterialButton
+
                 android:id="@+id/btnRegister"
+
                 android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:layout_marginTop="24dp"
-                android:text="@string/btn_register"
-                android:textColor="@color/colorCard"
-                android:backgroundTint="@color/colorPrimary"/>
-
-            <!-- LOGIN TEXT -->
-            <LinearLayout
-                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_gravity="center_horizontal"
+
+                android:minHeight="54dp"
+
                 android:layout_marginTop="24dp"
-                android:layout_marginBottom="16dp">
+
+                android:text="@string/btn_register"
+
+                android:textColor="@color/colorCard"
+
+                android:textSize="15sp"
+                android:textStyle="bold"
+
+                android:textAllCaps="false"
+
+                app:backgroundTint="@color/colorPrimary"
+
+                app:cornerRadius="14dp" />
+
+
+            <!-- =================================================
+                 LOGIN SECTION
+                 ================================================= -->
+
+            <LinearLayout
+
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+
+                android:orientation="horizontal"
+
+                android:gravity="center"
+
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp">
+
 
                 <TextView
+
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/already_account"/>
+
+                    android:text="@string/already_account"
+
+                    android:textColor="@color/colorTextSecondary"
+
+                    android:textSize="14sp" />
+
 
                 <TextView
+
                     android:id="@+id/tvLogin"
+
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+
+                    android:layout_marginStart="8dp"
+
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+
                     android:text="@string/btn_login"
-                    android:layout_marginStart="18dp"
+
+                    android:textColor="@color/colorTextGreen"
+
+                    android:textSize="14sp"
                     android:textStyle="bold"
-                    android:textColor="@color/colorTextGreen"/>
+
+                    android:clickable="true"
+                    android:focusable="true"
+
+                    android:background="?attr/selectableItemBackground" />
+
             </LinearLayout>
 
         </LinearLayout>
+
     </androidx.constraintlayout.widget.ConstraintLayout>
+
 </ScrollView>

@@ -1,290 +1,925 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/colorBackground"
-    android:orientation="vertical">
+
+    android:orientation="vertical"
+    android:background="@color/colorBackground">
+
+    <!-- =========================================================
+         TOOLBAR
+         ========================================================= -->
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
+
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
+
         android:background="@color/colorBackground"
+
         app:navigationIcon="@drawable/ic_arrow_left"
         app:navigationIconTint="@color/colorTextPrimary">
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+
             android:layout_gravity="center"
+
+            android:maxLines="1"
+            android:ellipsize="end"
+
             android:text="Profile"
             android:textColor="@color/colorTextPrimary"
             android:textSize="18sp"
             android:textStyle="bold" />
+
     </com.google.android.material.appbar.MaterialToolbar>
 
+
+    <!-- =========================================================
+         SCROLLABLE CONTENT
+         ========================================================= -->
+
     <androidx.core.widget.NestedScrollView
+
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+
+        android:fillViewport="true"
+
+        android:clipToPadding="false">
 
         <LinearLayout
+
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
 
-            <!-- AVATAR CARD -->
+            android:orientation="vertical"
+
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="32dp">
+
+
+            <!-- =================================================
+                 PROFILE / AVATAR CARD
+                 ================================================= -->
+
             <androidx.cardview.widget.CardView
+
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+
                 app:cardCornerRadius="20dp"
                 app:cardElevation="4dp"
                 app:cardBackgroundColor="@color/colorCard">
 
                 <LinearLayout
+
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="24dp">
 
-                    <RelativeLayout
+                    android:padding="20dp">
+
+
+                    <!-- Avatar -->
+
+                    <FrameLayout
+
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content">
 
                         <androidx.cardview.widget.CardView
+
                             android:id="@+id/cardAvatar"
-                            android:layout_width="110dp"
-                            android:layout_height="110dp"
-                            app:cardCornerRadius="55dp"
+
+                            android:layout_width="104dp"
+                            android:layout_height="104dp"
+
+                            app:cardCornerRadius="52dp"
                             app:cardElevation="0dp"
                             app:cardBackgroundColor="#F0F0F0">
+
                             <ImageView
+
                                 android:id="@+id/ivAvatar"
+
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
+
                                 android:scaleType="centerCrop"
+
                                 android:src="@drawable/outline_person_24"
+
                                 app:tint="@color/colorTextSecondary"
+
                                 android:contentDescription="Profile photo" />
+
                         </androidx.cardview.widget.CardView>
 
+
+                        <!-- Edit Photo Button -->
+
                         <ImageView
+
                             android:id="@+id/btnEditPhoto"
-                            android:layout_width="36dp"
-                            android:layout_height="36dp"
-                            android:layout_alignBottom="@id/cardAvatar"
-                            android:layout_alignEnd="@id/cardAvatar"
+
+                            android:layout_width="34dp"
+                            android:layout_height="34dp"
+
+                            android:layout_gravity="bottom|end"
+
                             android:background="@drawable/bg_circle_green"
+
                             android:backgroundTint="@color/colorSuccess"
-                            android:padding="8dp"
+
+                            android:padding="7dp"
+
                             android:src="@android:drawable/ic_menu_camera"
+
                             app:tint="@color/colorTextWhite"
+
                             android:contentDescription="Change photo" />
-                    </RelativeLayout>
+
+                    </FrameLayout>
+
+
+                    <!-- Loading -->
 
                     <ProgressBar
+
                         android:id="@+id/pbAvatar"
+
                         android:layout_width="24dp"
                         android:layout_height="24dp"
+
                         android:layout_marginTop="8dp"
+
                         android:visibility="gone" />
 
+
+                    <!-- Name -->
+
                     <TextView
+
                         android:id="@+id/tvProfileName"
-                        android:layout_width="wrap_content"
+
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+
                         android:layout_marginTop="14dp"
+
+                        android:gravity="center"
+
+                        android:maxLines="2"
+                        android:ellipsize="end"
+
                         android:text="—"
+
                         android:textColor="@color/colorTextPrimary"
+
                         android:textSize="20sp"
                         android:textStyle="bold" />
 
+
+                    <!-- Email -->
+
                     <TextView
+
                         android:id="@+id/tvProfileEmail"
-                        android:layout_width="wrap_content"
+
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+
+                        android:layout_marginTop="3dp"
+
+                        android:gravity="center"
+
+                        android:maxLines="2"
+                        android:ellipsize="end"
+
                         android:text="—"
+
                         android:textColor="@color/colorTextSecondary"
+
                         android:textSize="13sp" />
 
-
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
-            <!-- ACCOUNT -->
+
+            <!-- =================================================
+                 ACCOUNT TITLE
+                 ================================================= -->
+
             <TextView
+
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+
                 android:layout_marginTop="20dp"
                 android:layout_marginBottom="8dp"
+
                 android:text="Account"
+
                 android:textColor="@color/colorTextPrimary"
+
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
+
+            <!-- =================================================
+                 ACCOUNT CARD
+                 ================================================= -->
+
             <androidx.cardview.widget.CardView
+
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+
                 app:cardCornerRadius="18dp"
                 app:cardElevation="2dp"
                 app:cardBackgroundColor="@color/colorCard">
+
                 <LinearLayout
+
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+
                     android:orientation="vertical"
+
                     android:padding="4dp">
 
-                    <LinearLayout android:id="@+id/rowEditProfile"
-                        android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical"
-                        android:padding="14dp" android:background="?attr/selectableItemBackground"
-                        android:clickable="true" android:focusable="true">
-                        <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/outline_person_24" app:tint="@color/colorPrimary" android:contentDescription="edit" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:text="Edit Profile" android:textColor="@color/colorTextPrimary" android:textSize="14sp" />
-                        <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_arrow_right" app:tint="@color/colorTextSecondary" android:contentDescription="" />
-                    </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/colorDivider" android:layout_marginHorizontal="14dp" />
-
-                    <LinearLayout android:id="@+id/rowPersonalInfo"
-                        android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical"
-                        android:padding="14dp" android:background="?attr/selectableItemBackground"
-                        android:clickable="true" android:focusable="true">
-                        <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_personal_info" app:tint="@color/colorInfo" android:contentDescription="info" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:text="Personal Information" android:textColor="@color/colorTextPrimary" android:textSize="14sp" />
-                        <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_arrow_right" app:tint="@color/colorTextSecondary" android:contentDescription="" />
-                    </LinearLayout>
-
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/colorDivider" android:layout_marginHorizontal="14dp" />
-
-                    <LinearLayout android:id="@+id/rowChangePassword"
-                        android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical"
-                        android:padding="14dp" android:background="?attr/selectableItemBackground"
-                        android:clickable="true" android:focusable="true">
-                        <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_risk_shield" app:tint="@color/colorWarning" android:contentDescription="password" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:text="Change Password" android:textColor="@color/colorTextPrimary" android:textSize="14sp" />
-                        <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_arrow_right" app:tint="@color/colorTextSecondary" android:contentDescription="" />
-                    </LinearLayout>
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-
-            <!-- PREFERENCES -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:layout_marginBottom="8dp"
-                android:text="Preferences"
-                android:textColor="@color/colorTextPrimary"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardCornerRadius="18dp"
-                app:cardElevation="2dp"
-                app:cardBackgroundColor="@color/colorCard">
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="4dp">
-
-                    <LinearLayout android:id="@+id/rowNotifSettings"
-                        android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical"
-                        android:padding="14dp" android:background="?attr/selectableItemBackground"
-                        android:clickable="true" android:focusable="true">
-                        <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/outline_notifications_24" app:tint="@color/colorPrimary" android:contentDescription="notifications" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:text="Notification Settings" android:textColor="@color/colorTextPrimary" android:textSize="14sp" />
-                        <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_arrow_right" app:tint="@color/colorTextSecondary" android:contentDescription="" />
-                    </LinearLayout>
-
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/colorDivider" android:layout_marginHorizontal="14dp" />
+                    <!-- Edit Profile -->
 
                     <LinearLayout
-                        android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical"
-                        android:padding="14dp">
-                        <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_lightbulb" app:tint="@color/colorWarning" android:contentDescription="theme" />
-                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dark Theme" android:textColor="@color/colorTextPrimary" android:textSize="14sp" />
-                            <TextView android:id="@+id/tvThemeState" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Off" android:textColor="@color/colorTextSecondary" android:textSize="11sp" />
-                        </LinearLayout>
-                        <androidx.appcompat.widget.SwitchCompat
-                            android:id="@+id/switchTheme"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
+
+                        android:id="@+id/rowEditProfile"
+
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+
+                        android:minHeight="58dp"
+
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+
+                        android:paddingStart="14dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp"
+
+                        android:background="?attr/selectableItemBackground"
+
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+
+                            android:src="@drawable/outline_person_24"
+
+                            app:tint="@color/colorPrimary"
+
+                            android:contentDescription="Edit profile" />
+
+
+                        <TextView
+
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+
+                            android:layout_weight="1"
+
+                            android:layout_marginStart="14dp"
+                            android:layout_marginEnd="8dp"
+
+                            android:text="Edit Profile"
+
+                            android:textColor="@color/colorTextPrimary"
+
+                            android:textSize="14sp" />
+
+
+                        <ImageView
+
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+
+                            android:src="@drawable/ic_arrow_right"
+
+                            app:tint="@color/colorTextSecondary"
+
+                            android:contentDescription="" />
+
                     </LinearLayout>
+
+
+                    <View
+
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+
+                        android:layout_marginStart="14dp"
+                        android:layout_marginEnd="14dp"
+
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- Personal Information -->
+
+                    <LinearLayout
+
+                        android:id="@+id/rowPersonalInfo"
+
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+
+                        android:minHeight="58dp"
+
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+
+                        android:paddingStart="14dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp"
+
+                        android:background="?attr/selectableItemBackground"
+
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+
+                            android:src="@drawable/ic_personal_info"
+
+                            app:tint="@color/colorInfo"
+
+                            android:contentDescription="Personal information" />
+
+
+                        <TextView
+
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+
+                            android:layout_weight="1"
+
+                            android:layout_marginStart="14dp"
+                            android:layout_marginEnd="8dp"
+
+                            android:text="Personal Information"
+
+                            android:textColor="@color/colorTextPrimary"
+
+                            android:textSize="14sp" />
+
+
+                        <ImageView
+
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+
+                            android:src="@drawable/ic_arrow_right"
+
+                            app:tint="@color/colorTextSecondary"
+
+                            android:contentDescription="" />
+
+                    </LinearLayout>
+
+
+                    <View
+
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+
+                        android:layout_marginStart="14dp"
+                        android:layout_marginEnd="14dp"
+
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- Change Password -->
+
+                    <LinearLayout
+
+                        android:id="@+id/rowChangePassword"
+
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+
+                        android:minHeight="58dp"
+
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+
+                        android:paddingStart="14dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp"
+
+                        android:background="?attr/selectableItemBackground"
+
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+
+                            android:src="@drawable/ic_risk_shield"
+
+                            app:tint="@color/colorWarning"
+
+                            android:contentDescription="Change password" />
+
+
+                        <TextView
+
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+
+                            android:layout_weight="1"
+
+                            android:layout_marginStart="14dp"
+                            android:layout_marginEnd="8dp"
+
+                            android:text="Change Password"
+
+                            android:textColor="@color/colorTextPrimary"
+
+                            android:textSize="14sp" />
+
+
+                        <ImageView
+
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+
+                            android:src="@drawable/ic_arrow_right"
+
+                            app:tint="@color/colorTextSecondary"
+
+                            android:contentDescription="" />
+
+                    </LinearLayout>
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
-            <!-- ABOUT -->
+
+            <!-- =================================================
+                 PREFERENCES TITLE
+                 ================================================= -->
+
             <TextView
+
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+
                 android:layout_marginTop="20dp"
                 android:layout_marginBottom="8dp"
-                android:text="About"
+
+                android:text="Preferences"
+
                 android:textColor="@color/colorTextPrimary"
+
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
+
+            <!-- =================================================
+                 PREFERENCES CARD
+                 ================================================= -->
+
             <androidx.cardview.widget.CardView
+
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+
                 app:cardCornerRadius="18dp"
                 app:cardElevation="2dp"
                 app:cardBackgroundColor="@color/colorCard">
+
                 <LinearLayout
+
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+
                     android:orientation="vertical"
+
                     android:padding="4dp">
 
-                    <LinearLayout android:id="@+id/rowTerms"
-                        android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical"
-                        android:padding="14dp" android:background="?attr/selectableItemBackground"
-                        android:clickable="true" android:focusable="true">
-                        <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/medicalreport" app:tint="@color/colorTextSecondary" android:contentDescription="terms" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:text="Terms &amp; Conditions" android:textColor="@color/colorTextPrimary" android:textSize="14sp" />
-                        <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_arrow_right" app:tint="@color/colorTextSecondary" android:contentDescription="" />
+
+                    <!-- Notification Settings -->
+
+                    <LinearLayout
+
+                        android:id="@+id/rowNotifSettings"
+
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+
+                        android:minHeight="58dp"
+
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+
+                        android:paddingStart="14dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp"
+
+                        android:background="?attr/selectableItemBackground"
+
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+
+                            android:src="@drawable/outline_notifications_24"
+
+                            app:tint="@color/colorPrimary"
+
+                            android:contentDescription="Notification settings" />
+
+
+                        <TextView
+
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+
+                            android:layout_weight="1"
+
+                            android:layout_marginStart="14dp"
+                            android:layout_marginEnd="8dp"
+
+                            android:text="Notification Settings"
+
+                            android:textColor="@color/colorTextPrimary"
+
+                            android:textSize="14sp" />
+
+
+                        <ImageView
+
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+
+                            android:src="@drawable/ic_arrow_right"
+
+                            app:tint="@color/colorTextSecondary"
+
+                            android:contentDescription="" />
+
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/colorDivider" android:layout_marginHorizontal="14dp" />
 
-                    <LinearLayout android:id="@+id/rowAbout"
-                        android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical"
-                        android:padding="14dp" android:background="?attr/selectableItemBackground"
-                        android:clickable="true" android:focusable="true">
-                        <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_lightbulb" app:tint="@color/colorPrimary" android:contentDescription="about" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:text="About BODYNEX" android:textColor="@color/colorTextPrimary" android:textSize="14sp" />
-                        <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_arrow_right" app:tint="@color/colorTextSecondary" android:contentDescription="" />
+                    <View
+
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+
+                        android:layout_marginStart="14dp"
+                        android:layout_marginEnd="14dp"
+
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- Dark Theme -->
+
+                    <LinearLayout
+
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+
+                        android:minHeight="64dp"
+
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+
+                        android:paddingStart="14dp"
+                        android:paddingEnd="10dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <ImageView
+
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+
+                            android:src="@drawable/ic_lightbulb"
+
+                            app:tint="@color/colorWarning"
+
+                            android:contentDescription="Theme" />
+
+
+                        <LinearLayout
+
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+
+                            android:layout_weight="1"
+
+                            android:layout_marginStart="14dp"
+                            android:layout_marginEnd="8dp"
+
+                            android:orientation="vertical">
+
+                            <TextView
+
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+
+                                android:maxLines="2"
+                                android:ellipsize="end"
+
+                                android:text="Dark Theme"
+
+                                android:textColor="@color/colorTextPrimary"
+
+                                android:textSize="14sp" />
+
+
+                            <TextView
+
+                                android:id="@+id/tvThemeState"
+
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+
+                                android:layout_marginTop="2dp"
+
+                                android:text="Off"
+
+                                android:textColor="@color/colorTextSecondary"
+
+                                android:textSize="11sp" />
+
+                        </LinearLayout>
+
+
+                        <androidx.appcompat.widget.SwitchCompat
+
+                            android:id="@+id/switchTheme"
+
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+
+                            android:padding="4dp" />
+
                     </LinearLayout>
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnLogout"
+
+            <!-- =================================================
+                 ABOUT TITLE
+                 ================================================= -->
+
+            <TextView
+
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp"
+
+                android:text="About"
+
+                android:textColor="@color/colorTextPrimary"
+
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+
+            <!-- =================================================
+                 ABOUT CARD
+                 ================================================= -->
+
+            <androidx.cardview.widget.CardView
+
                 android:layout_width="match_parent"
-                android:layout_height="60dp"
+                android:layout_height="wrap_content"
+
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/colorCard">
+
+                <LinearLayout
+
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+
+                    android:orientation="vertical"
+
+                    android:padding="4dp">
+
+
+                    <!-- Terms -->
+
+                    <LinearLayout
+
+                        android:id="@+id/rowTerms"
+
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+
+                        android:minHeight="58dp"
+
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+
+                        android:paddingStart="14dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp"
+
+                        android:background="?attr/selectableItemBackground"
+
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+
+                            android:src="@drawable/medicalreport"
+
+                            app:tint="@color/colorTextSecondary"
+
+                            android:contentDescription="Terms and conditions" />
+
+
+                        <TextView
+
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+
+                            android:layout_weight="1"
+
+                            android:layout_marginStart="14dp"
+                            android:layout_marginEnd="8dp"
+
+                            android:text="Terms &amp; Conditions"
+
+                            android:textColor="@color/colorTextPrimary"
+
+                            android:textSize="14sp" />
+
+
+                        <ImageView
+
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+
+                            android:src="@drawable/ic_arrow_right"
+
+                            app:tint="@color/colorTextSecondary"
+
+                            android:contentDescription="" />
+
+                    </LinearLayout>
+
+
+                    <View
+
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+
+                        android:layout_marginStart="14dp"
+                        android:layout_marginEnd="14dp"
+
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- About BODYNEX -->
+
+                    <LinearLayout
+
+                        android:id="@+id/rowAbout"
+
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+
+                        android:minHeight="58dp"
+
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+
+                        android:paddingStart="14dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp"
+
+                        android:background="?attr/selectableItemBackground"
+
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+
+                            android:src="@drawable/ic_lightbulb"
+
+                            app:tint="@color/colorPrimary"
+
+                            android:contentDescription="About BODYNEX" />
+
+
+                        <TextView
+
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+
+                            android:layout_weight="1"
+
+                            android:layout_marginStart="14dp"
+                            android:layout_marginEnd="8dp"
+
+                            android:text="About BODYNEX"
+
+                            android:textColor="@color/colorTextPrimary"
+
+                            android:textSize="14sp" />
+
+
+                        <ImageView
+
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+
+                            android:src="@drawable/ic_arrow_right"
+
+                            app:tint="@color/colorTextSecondary"
+
+                            android:contentDescription="" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+
+            <!-- =================================================
+                 LOGOUT
+                 ================================================= -->
+
+            <com.google.android.material.button.MaterialButton
+
+                android:id="@+id/btnLogout"
+
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+
+                android:minHeight="52dp"
+
                 android:layout_marginTop="24dp"
-                android:layout_marginBottom="32dp"
+
                 android:text="Logout"
                 android:textAllCaps="false"
+
                 android:textColor="@color/colorTextWhite"
+
+                android:textSize="15sp"
                 android:textStyle="bold"
+
                 app:backgroundTint="@color/colorDanger"
                 app:cornerRadius="14dp" />
 
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
+
 </LinearLayout>

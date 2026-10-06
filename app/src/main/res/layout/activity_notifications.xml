@@ -1,79 +1,179 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/colorBackground"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    tools:context=".activities.NotificationsActivity">
+
+
+    <!-- =========================================================
+         TOOLBAR
+         ========================================================= -->
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
+        android:minHeight="?attr/actionBarSize"
         android:background="@color/colorBackground"
         app:navigationIcon="@drawable/ic_arrow_left"
         app:navigationIconTint="@color/colorTextPrimary">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:text="Notifications" android:textColor="@color/colorTextPrimary" android:textSize="18sp" android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="Notifications"
+            android:textColor="@color/colorTextPrimary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
     </com.google.android.material.appbar.MaterialToolbar>
+
+
+    <!-- =========================================================
+         SCROLL AREA
+         ========================================================= -->
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">
 
+        <!-- Outer responsive container -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="12dp">
+            android:gravity="center_horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="32dp">
+
+
+            <!-- =================================================
+                 CONTENT COLUMN
+                 ================================================= -->
 
             <LinearLayout
-                android:id="@+id/invitesSection"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="gone">
-                <TextView
-                    android:id="@+id/tvInvitesHeader"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Family Invitations"
-                    android:textStyle="bold"
-                    android:textSize="16sp"
-                    android:textColor="@color/colorTextPrimary"
-                    android:layout_marginBottom="8dp" />
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rvInvitations"
+                android:maxWidth="600dp"
+                android:orientation="vertical">
+
+
+                <!-- =================================================
+                     FAMILY INVITATIONS
+                     ================================================= -->
+
+                <LinearLayout
+                    android:id="@+id/invitesSection"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:nestedScrollingEnabled="false" />
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/colorDivider" android:layout_marginVertical="12dp" />
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+
+                    <!-- Header -->
+
+                    <TextView
+                        android:id="@+id/tvInvitesHeader"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:text="Family Invitations"
+                        android:textColor="@color/colorTextPrimary"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+
+                    <!-- Invitations list -->
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvInvitations"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clipToPadding="false"
+                        android:nestedScrollingEnabled="false"
+                        android:overScrollMode="never" />
+
+
+                    <!-- Divider -->
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="12dp"
+                        android:background="@color/colorDivider" />
+
+                </LinearLayout>
+
+
+                <!-- =================================================
+                     RECENT HEADER
+                     ================================================= -->
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:text="Recent"
+                    android:textColor="@color/colorTextPrimary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+
+                <!-- =================================================
+                     NOTIFICATIONS LIST
+                     ================================================= -->
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvNotifications"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipToPadding="false"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never" />
+
+
+                <!-- =================================================
+                     EMPTY STATE
+                     ================================================= -->
+
+                <TextView
+                    android:id="@+id/tvEmptyNotif"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:paddingStart="24dp"
+                    android:paddingEnd="24dp"
+                    android:paddingTop="64dp"
+                    android:paddingBottom="64dp"
+                    android:text="No notifications yet"
+                    android:textColor="@color/colorTextSecondary"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+
             </LinearLayout>
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Recent"
-                android:textStyle="bold"
-                android:textSize="16sp"
-                android:textColor="@color/colorTextPrimary"
-                android:layout_marginBottom="8dp" />
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvNotifications"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:nestedScrollingEnabled="false" />
-
-            <TextView
-                android:id="@+id/tvEmptyNotif"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:paddingTop="80dp"
-                android:text="No notifications yet"
-                android:textColor="@color/colorTextSecondary"
-                android:visibility="gone" />
-
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
+
 </LinearLayout>

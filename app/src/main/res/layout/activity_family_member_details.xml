@@ -1,12 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/colorBackground">
+    android:background="@color/colorBackground"
+    tools:context=".activities.FamilyMemberDetailsActivity">
 
+    <!-- TOP APP BAR -->
     <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/colorBackground"
@@ -24,21 +29,25 @@
                 android:id="@+id/tvToolbarTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_gravity="center"
                 android:text="Family Member Details"
                 android:textColor="@color/colorTextPrimary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-
-
         </com.google.android.material.appbar.MaterialToolbar>
 
     </com.google.android.material.appbar.AppBarLayout>
 
+
+    <!-- SCROLL CONTENT -->
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingBottom="16dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
@@ -47,13 +56,17 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- PROFILE HEADER CARD -->
+
+            <!-- ================================================= -->
+            <!-- PROFILE HEADER -->
+            <!-- ================================================= -->
+
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/colorCard"
                 app:cardCornerRadius="20dp"
-                app:cardElevation="4dp"
-                app:cardBackgroundColor="@color/colorCard">
+                app:cardElevation="4dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -62,26 +75,34 @@
                     android:orientation="horizontal"
                     android:padding="20dp">
 
+                    <!-- PROFILE IMAGE -->
+
                     <androidx.cardview.widget.CardView
-                        android:layout_width="80dp"
-                        android:layout_height="80dp"
-                        app:cardCornerRadius="40dp"
-                        app:cardElevation="0dp"
-                        app:cardBackgroundColor="#F0F0F0">
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        app:cardBackgroundColor="#F0F0F0"
+                        app:cardCornerRadius="36dp"
+                        app:cardElevation="0dp">
+
                         <ImageView
                             android:id="@+id/ivMemberProfile"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
+                            android:contentDescription="Member profile"
                             android:scaleType="centerCrop"
                             android:src="@drawable/outline_person_24"
-                            app:tint="@color/colorTextSecondary" />
+                            app:tint="@null" />
+
                     </androidx.cardview.widget.CardView>
+
+
+                    <!-- MEMBER INFORMATION -->
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
                         android:layout_marginStart="16dp"
+                        android:layout_weight="1"
                         android:orientation="vertical">
 
                         <TextView
@@ -90,16 +111,19 @@
                             android:layout_height="wrap_content"
                             android:text="Name"
                             android:textColor="@color/colorTextPrimary"
-                            android:textSize="22sp"
+                            android:textSize="20sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/tvMemberInfo"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
                             android:text="Age | Gender"
                             android:textColor="@color/colorTextSecondary"
-                            android:textSize="14sp" />
+                            android:textSize="13sp" />
+
+                        <!-- STATUS -->
 
                         <LinearLayout
                             android:layout_width="wrap_content"
@@ -109,14 +133,18 @@
                             android:backgroundTint="@color/colorSuccessLight"
                             android:gravity="center_vertical"
                             android:orientation="horizontal"
-                            android:paddingHorizontal="12dp"
-                            android:paddingVertical="4dp">
+                            android:paddingStart="10dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="10dp"
+                            android:paddingBottom="4dp">
+
                             <View
                                 android:id="@+id/vStatusDot"
                                 android:layout_width="8dp"
                                 android:layout_height="8dp"
                                 android:background="@drawable/bg_circle_green"
                                 android:backgroundTint="@color/colorSuccess" />
+
                             <TextView
                                 android:id="@+id/tvMemberStatus"
                                 android:layout_width="wrap_content"
@@ -124,249 +152,517 @@
                                 android:layout_marginStart="6dp"
                                 android:text="Healthy"
                                 android:textColor="@color/colorSuccess"
-                                android:textSize="12sp"
+                                android:textSize="11sp"
                                 android:textStyle="bold" />
+
                         </LinearLayout>
+
                     </LinearLayout>
 
+
+                    <!-- HEALTH SCORE -->
+
                     <LinearLayout
-                        android:layout_width="wrap_content"
+                        android:layout_width="64dp"
                         android:layout_height="wrap_content"
-                        android:gravity="center"
+                        android:gravity="center_horizontal"
                         android:orientation="vertical">
-                        <com.mikhaellopez.circularprogressbar.CircularProgressBar
-                            android:id="@+id/cpbMemberScore"
+
+                        <FrameLayout
                             android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            app:cpb_background_progressbar_color="#E0E0E0"
-                            app:cpb_background_progressbar_width="4dp"
-                            app:cpb_progress="0"
-                            app:cpb_progress_max="100"
-                            app:cpb_progressbar_color="@color/colorSuccess"
-                            app:cpb_progressbar_width="4dp" />
+                            android:layout_height="60dp">
+
+                            <com.mikhaellopez.circularprogressbar.CircularProgressBar
+                                android:id="@+id/cpbMemberScore"
+                                android:layout_width="60dp"
+                                android:layout_height="60dp"
+                                app:cpb_background_progressbar_color="#E0E0E0"
+                                app:cpb_background_progressbar_width="4dp"
+                                app:cpb_progress="0"
+                                app:cpb_progress_max="100"
+                                app:cpb_progressbar_color="@color/colorSuccess"
+                                app:cpb_progressbar_width="4dp"
+                                app:cpb_round_border="true" />
+
+                            <TextView
+                                android:id="@+id/tvMemberScore"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:text="0"
+                                android:textColor="@color/colorTextPrimary"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                        </FrameLayout>
+
                         <TextView
-                            android:id="@+id/tvMemberScore"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="0"
-                            android:layout_marginTop="-42dp"
-                            android:textStyle="bold"
-                            android:textSize="14sp" />
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="20dp"
+                            android:layout_marginTop="4dp"
+                            android:gravity="center"
                             android:text="Health Score"
-                            android:textSize="10sp"
-                            android:textColor="@color/colorTextSecondary" />
+                            android:textColor="@color/colorTextSecondary"
+                            android:textSize="9sp" />
+
                     </LinearLayout>
 
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
-            <!-- HEALTH SUMMARY CARDS -->
+
+            <!-- ================================================= -->
+            <!-- HEALTH SUMMARY -->
+            <!-- ================================================= -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="10dp"
+                android:text="Health Summary"
+                android:textColor="@color/colorTextPrimary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+
             <GridLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:columnCount="2">
+                android:columnCount="2"
+                android:useDefaultMargins="false">
+
+
+                <!-- BMI -->
 
                 <androidx.cardview.widget.CardView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
+                    android:layout_margin="5dp"
+                    app:cardBackgroundColor="@color/colorCard"
                     app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:cardBackgroundColor="@color/colorCard">
+                    app:cardElevation="2dp">
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="12dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BMI" android:textSize="12sp" android:textColor="@color/colorTextSecondary" />
-                        <TextView android:id="@+id/tvMemberBMI" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/colorBMI" />
-                        <TextView android:id="@+id/tvMemberBMIStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="10sp" android:textColor="@color/colorSuccess" />
+                        android:padding="14dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="BMI"
+                            android:textColor="@color/colorTextSecondary"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tvMemberBMI"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="—"
+                            android:textColor="@color/colorBMI"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvMemberBMIStatus"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text=""
+                            android:textColor="@color/colorSuccess"
+                            android:textSize="10sp" />
+
                     </LinearLayout>
+
                 </androidx.cardview.widget.CardView>
 
-                <androidx.cardview.widget.CardView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:cardBackgroundColor="@color/colorCard">
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="12dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Weight" android:textSize="12sp" android:textColor="@color/colorTextSecondary" />
-                        <TextView android:id="@+id/tvMemberWeight" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/colorPrimary" />
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
+
+                <!-- WEIGHT -->
 
                 <androidx.cardview.widget.CardView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
+                    android:layout_margin="5dp"
+                    app:cardBackgroundColor="@color/colorCard"
                     app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:cardBackgroundColor="@color/colorCard">
+                    app:cardElevation="2dp">
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="12dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Height" android:textSize="12sp" android:textColor="@color/colorTextSecondary" />
-                        <TextView android:id="@+id/tvMemberHeight" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/colorInfo" />
+                        android:padding="14dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Weight"
+                            android:textColor="@color/colorTextSecondary"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tvMemberWeight"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="—"
+                            android:textColor="@color/colorPrimary"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
                     </LinearLayout>
+
                 </androidx.cardview.widget.CardView>
+
+
+                <!-- HEIGHT -->
 
                 <androidx.cardview.widget.CardView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
+                    android:layout_margin="5dp"
+                    app:cardBackgroundColor="@color/colorCard"
                     app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:cardBackgroundColor="@color/colorCard">
+                    app:cardElevation="2dp">
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="12dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Blood Group" android:textSize="12sp" android:textColor="@color/colorTextSecondary" />
-                        <TextView android:id="@+id/tvMemberBlood" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/colorDanger" />
+                        android:padding="14dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Height"
+                            android:textColor="@color/colorTextSecondary"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tvMemberHeight"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="—"
+                            android:textColor="@color/colorInfo"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
                     </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+
+                <!-- BLOOD GROUP -->
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    app:cardBackgroundColor="@color/colorCard"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Blood Group"
+                            android:textColor="@color/colorTextSecondary"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tvMemberBlood"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="—"
+                            android:textColor="@color/colorDanger"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
                 </androidx.cardview.widget.CardView>
 
             </GridLayout>
 
-            <!-- DAILY HEALTH SECTION -->
+
+            <!-- ================================================= -->
+            <!-- DAILY HEALTH -->
+            <!-- ================================================= -->
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:layout_marginBottom="12dp"
                 android:text="Daily Health"
-                android:textStyle="bold"
+                android:textColor="@color/colorTextPrimary"
                 android:textSize="18sp"
-                android:textColor="@color/colorTextPrimary" />
+                android:textStyle="bold" />
+
 
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/colorCard"
                 app:cardCornerRadius="20dp"
-                app:cardElevation="2dp"
-                app:cardBackgroundColor="@color/colorCard">
+                app:cardElevation="2dp">
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="8dp">
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:gravity="center_vertical">
-                        <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/ic_water_drop" app:tint="@color/colorWater" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="16dp" android:text="Water Intake" android:textColor="@color/colorTextPrimary" />
-                        <TextView android:id="@+id/tvMemberWater" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textStyle="bold" android:textColor="@color/colorWater" />
+
+                    <!-- WATER -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:padding="12dp">
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:contentDescription="Water"
+                            android:src="@drawable/ic_water_drop"
+                            app:tint="@color/colorWater" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:text="Water Intake"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tvMemberWater"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="—"
+                            android:textColor="@color/colorWater"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/colorDivider" android:layout_marginHorizontal="12dp" />
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:gravity="center_vertical">
-                        <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/dream" app:tint="@color/colorSleep" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="16dp" android:text="Sleep" android:textColor="@color/colorTextPrimary" />
-                        <TextView android:id="@+id/tvMemberSleep" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textStyle="bold" android:textColor="@color/colorSleep" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="12dp"
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- SLEEP -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:padding="12dp">
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:contentDescription="Sleep"
+                            android:src="@drawable/dream"
+                            app:tint="@color/colorSleep" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:text="Sleep"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tvMemberSleep"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="—"
+                            android:textColor="@color/colorSleep"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/colorDivider" android:layout_marginHorizontal="12dp" />
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:gravity="center_vertical">
-                        <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/bloodpressure" app:tint="@color/colorHeart" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="16dp" android:text="Blood Pressure" android:textColor="@color/colorTextPrimary" />
-                        <TextView android:id="@+id/tvMemberBp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textStyle="bold" android:textColor="@color/colorHeart" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="12dp"
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- BLOOD PRESSURE -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:padding="12dp">
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:contentDescription="Blood pressure"
+                            android:src="@drawable/bloodpressure"
+                            app:tint="@color/colorHeart" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:text="Blood Pressure"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tvMemberBp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="—"
+                            android:textColor="@color/colorHeart"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
                     </LinearLayout>
 
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
+
+            <!-- ================================================= -->
             <!-- PROGRESS ANALYTICS -->
+            <!-- ================================================= -->
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:layout_marginBottom="12dp"
                 android:text="Progress Analytics"
-                android:textStyle="bold"
+                android:textColor="@color/colorTextPrimary"
                 android:textSize="18sp"
-                android:textColor="@color/colorTextPrimary" />
+                android:textStyle="bold" />
+
+
+            <!-- WEIGHT CHART -->
 
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/colorCard"
                 app:cardCornerRadius="20dp"
-                app:cardElevation="2dp"
-                app:cardBackgroundColor="@color/colorCard">
+                app:cardElevation="2dp">
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="16dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Weight Progress" android:textStyle="bold" android:layout_marginBottom="8dp" android:textColor="@color/colorTextPrimary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:text="Weight Progress"
+                        android:textColor="@color/colorTextPrimary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
                     <com.github.mikephil.charting.charts.LineChart
                         android:id="@+id/chartWeight"
                         android:layout_width="match_parent"
-                        android:layout_height="200dp" />
+                        android:layout_height="220dp" />
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
+
+
+            <!-- BMI CHART -->
 
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/colorCard"
                 app:cardCornerRadius="20dp"
-                app:cardElevation="2dp"
-                app:cardBackgroundColor="@color/colorCard">
+                app:cardElevation="2dp">
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="16dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BMI Progress" android:textStyle="bold" android:layout_marginBottom="8dp" android:textColor="@color/colorTextPrimary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:text="BMI Progress"
+                        android:textColor="@color/colorTextPrimary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
                     <com.github.mikephil.charting.charts.LineChart
                         android:id="@+id/chartBMI"
                         android:layout_width="match_parent"
-                        android:layout_height="200dp" />
+                        android:layout_height="220dp" />
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
 
-
+            <!-- ================================================= -->
             <!-- SEND ALERT -->
-            <LinearLayout
+            <!-- ================================================= -->
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSendAlert"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="58dp"
+                android:layout_marginTop="4dp"
                 android:layout_marginBottom="32dp"
-                android:orientation="horizontal">
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnSendAlert"
-                    android:layout_width="match_parent"
-                    android:layout_height="60dp"
-                    android:text="Send Alert"
-                    android:textColor="@color/colorTextWhite"
-                    android:textAllCaps="false"
-                    app:icon="@drawable/ic_heart_filled"
-                    app:iconTint="@color/colorTextWhite"
-                    app:backgroundTint="@color/colorDanger"
-                    app:cornerRadius="12dp" />
-            </LinearLayout>
+                android:text="Send Alert"
+                android:textAllCaps="false"
+                android:textColor="@color/colorTextWhite"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/colorDanger"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/ic_heart_filled"
+                app:iconGravity="textStart"
+                app:iconTint="@color/colorTextWhite" />
 
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,16 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/colorBackground"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="@color/colorBackground">
+
+    <!-- ==================== TOOLBAR ==================== -->
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/colorBackground"
+        android:elevation="0dp"
         app:navigationIcon="@drawable/ic_arrow_left"
         app:navigationIconTint="@color/colorTextPrimary">
 
@@ -19,97 +23,178 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
             android:text="Add Reminder"
             android:textColor="@color/colorTextPrimary"
             android:textSize="20sp"
             android:textStyle="bold" />
+
     </com.google.android.material.appbar.MaterialToolbar>
+
+
+    <!-- ==================== MAIN CONTENT ==================== -->
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="24dp">
 
-            <!-- Type selector -->
+
+            <!-- ==================== REMINDER TYPE ==================== -->
+
             <TextView
                 android:id="@+id/lblType"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Select Reminder Type"
                 android:textColor="@color/colorTextPrimary"
-                android:textSize="20sp"
+                android:textSize="18sp"
                 android:textStyle="bold" />
 
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:scrollbars="none">
+                android:layout_marginTop="12dp"
+                android:fillViewport="false"
+                android:scrollbars="none"
+                android:overScrollMode="never">
 
                 <RadioGroup
                     android:id="@+id/rgType"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
 
-                    <RadioButton android:id="@+id/rbWater" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Water" android:layout_marginEnd="16dp" android:buttonTint="@color/colorPrimary" />
-                    <RadioButton android:id="@+id/rbMedicine" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Medicine" android:layout_marginEnd="16dp" android:buttonTint="@color/colorPrimary" />
-                    <RadioButton android:id="@+id/rbWalk" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Walk" android:layout_marginEnd="16dp" android:buttonTint="@color/colorPrimary" />
-                    <RadioButton android:id="@+id/rbScreen" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Screen Break" android:layout_marginEnd="16dp" android:buttonTint="@color/colorPrimary" />
-                    <RadioButton android:id="@+id/rbSleep" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sleep" android:buttonTint="@color/colorPrimary" />
+                    <RadioButton
+                        android:id="@+id/rbWater"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="12dp"
+                        android:text="Water"
+                        android:textColor="@color/colorTextPrimary"
+                        android:textSize="15sp"
+                        android:buttonTint="@color/colorPrimary" />
+
+                    <RadioButton
+                        android:id="@+id/rbMedicine"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="12dp"
+                        android:text="Medicine"
+                        android:textColor="@color/colorTextPrimary"
+                        android:textSize="15sp"
+                        android:buttonTint="@color/colorPrimary" />
+
+                    <RadioButton
+                        android:id="@+id/rbWalk"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="12dp"
+                        android:text="Walk"
+                        android:textColor="@color/colorTextPrimary"
+                        android:textSize="15sp"
+                        android:buttonTint="@color/colorPrimary" />
+
+                    <RadioButton
+                        android:id="@+id/rbScreen"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="12dp"
+                        android:text="Screen Break"
+                        android:textColor="@color/colorTextPrimary"
+                        android:textSize="15sp"
+                        android:buttonTint="@color/colorPrimary" />
+
+                    <RadioButton
+                        android:id="@+id/rbSleep"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="4dp"
+                        android:text="Sleep"
+                        android:textColor="@color/colorTextPrimary"
+                        android:textSize="15sp"
+                        android:buttonTint="@color/colorPrimary" />
+
                 </RadioGroup>
+
             </HorizontalScrollView>
 
-            <!-- Interval section (WATER, SCREEN_BREAK) -->
+
+            <!-- ==================== INTERVAL SECTION ==================== -->
+
             <LinearLayout
                 android:id="@+id/sectionInterval"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginTop="24dp">
+                android:layout_marginTop="20dp"
+                android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Set Interval"
                     android:textColor="@color/colorTextPrimary"
-                    android:textSize="20sp"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="12dp"
+                    app:cardBackgroundColor="#F3F3F3"
                     app:cardCornerRadius="12dp"
-                    app:cardElevation="0dp"
-                    app:cardBackgroundColor="#F3F3F3">
+                    app:cardElevation="0dp">
 
                     <TextView
                         android:id="@+id/tvInterval"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
-                        android:padding="20dp"
+                        android:minHeight="56dp"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="12dp"
                         android:text="1 HOURS"
                         android:textColor="@color/colorTextPrimary"
-                        android:textSize="18sp"
+                        android:textSize="17sp"
                         android:textStyle="bold" />
-                </com.google.android.material.card.MaterialCardView>
-            </LinearLayout>
 
-            <!-- Clock section (MEDICINE, WALK, SLEEP) -->
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+            <!-- ==================== CLOCK SECTION ==================== -->
+
             <LinearLayout
                 android:id="@+id/sectionClock"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
                 android:orientation="vertical"
-                android:layout_marginTop="24dp"
                 android:visibility="gone">
 
                 <TextView
@@ -117,89 +202,125 @@
                     android:layout_height="wrap_content"
                     android:text="Set Time"
                     android:textColor="@color/colorTextPrimary"
-                    android:textSize="20sp"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="12dp"
+                    app:cardBackgroundColor="#F3F3F3"
                     app:cardCornerRadius="12dp"
-                    app:cardElevation="0dp"
-                    app:cardBackgroundColor="#F3F3F3">
+                    app:cardElevation="0dp">
 
                     <TextView
                         android:id="@+id/tvClock"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
-                        android:padding="20dp"
+                        android:minHeight="56dp"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="12dp"
                         android:text="08:00 AM"
                         android:textColor="@color/colorTextPrimary"
-                        android:textSize="18sp"
+                        android:textSize="17sp"
                         android:textStyle="bold" />
+
                 </com.google.android.material.card.MaterialCardView>
+
             </LinearLayout>
 
-            <!-- Days -->
+
+            <!-- ==================== DAYS ==================== -->
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="20dp"
                 android:text="Select Days"
                 android:textColor="@color/colorTextPrimary"
-                android:textSize="20sp"
+                android:textSize="18sp"
                 android:textStyle="bold" />
 
+            <!--
+                Seven equally-sized columns.
+                Your Java code can continue adding the day views
+                inside this LinearLayout.
+            -->
             <LinearLayout
                 android:id="@+id/llDays"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
                 android:orientation="horizontal"
                 android:weightSum="7" />
 
-            <!-- Save (add mode) -->
+
+            <!-- ==================== SAVE BUTTON ==================== -->
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSave"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="32dp"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
+                android:layout_marginTop="28dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
                 android:text="SAVE REMINDER"
-                android:textSize="16sp"
+                android:textSize="15sp"
                 android:textStyle="bold"
                 android:textColor="@color/colorTextWhite"
+                android:maxLines="1"
+                android:ellipsize="end"
                 app:backgroundTint="@color/colorPrimary"
                 app:cornerRadius="12dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp" />
 
-            <!-- Update + Delete (edit mode) -->
+
+            <!-- ==================== UPDATE BUTTON ==================== -->
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnUpdate"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="32dp"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
+                android:layout_marginTop="28dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
                 android:text="UPDATE REMINDER"
-                android:textSize="16sp"
+                android:textSize="15sp"
                 android:textStyle="bold"
                 android:textColor="@color/colorTextWhite"
+                android:maxLines="1"
+                android:ellipsize="end"
                 app:backgroundTint="@color/colorPrimary"
                 app:cornerRadius="12dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 android:visibility="gone" />
 
+
+            <!-- ==================== DELETE BUTTON ==================== -->
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDelete"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="24dp"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="4dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
                 android:text="DELETE REMINDER"
-                android:textSize="16sp"
+                android:textSize="15sp"
                 android:textStyle="bold"
                 android:textColor="@color/colorTextWhite"
+                android:maxLines="1"
+                android:ellipsize="end"
                 app:backgroundTint="@color/colorDanger"
                 app:cornerRadius="12dp"
                 android:insetTop="0dp"
@@ -207,6 +328,7 @@
                 android:visibility="gone" />
 
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
 
 </LinearLayout>

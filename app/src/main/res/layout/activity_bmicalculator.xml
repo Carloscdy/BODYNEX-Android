@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@color/colorCard">
+
+    <!-- ========================================================= -->
+    <!-- TOOLBAR -->
+    <!-- ========================================================= -->
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
@@ -25,18 +30,33 @@
 
     </com.google.android.material.appbar.MaterialToolbar>
 
+
+    <!-- ========================================================= -->
+    <!-- SCROLLABLE CONTENT -->
+    <!-- ========================================================= -->
+
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:overScrollMode="ifContentScrolls">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="@dimen/spacing_md">
+            android:paddingStart="@dimen/spacing_md"
+            android:paddingTop="@dimen/spacing_md"
+            android:paddingEnd="@dimen/spacing_md"
+            android:paddingBottom="@dimen/spacing_xl">
 
-            <!-- Unit Toggle -->
+
+            <!-- ================================================= -->
+            <!-- UNIT TOGGLE -->
+            <!-- ================================================= -->
+
             <com.google.android.material.button.MaterialButtonToggleGroup
                 android:id="@+id/toggleUnit"
                 android:layout_width="match_parent"
@@ -52,12 +72,14 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:minHeight="48dp"
                     android:text="@string/label_metric"
                     android:textAllCaps="false"
                     android:textColor="@color/colorTextWhite"
+                    android:textSize="14sp"
+                    app:cornerRadius="8dp"
                     app:strokeColor="@color/colorDivider"
-                    app:strokeWidth="1dp"
-                    app:cornerRadius="8dp" />
+                    app:strokeWidth="1dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnUS"
@@ -65,48 +87,64 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:minHeight="48dp"
                     android:text="@string/label_us"
                     android:textAllCaps="false"
                     android:textColor="@color/colorTextPrimary"
+                    android:textSize="14sp"
+                    app:cornerRadius="8dp"
                     app:strokeColor="@color/colorDivider"
-                    app:strokeWidth="1dp"
-                    app:cornerRadius="8dp" />
+                    app:strokeWidth="1dp" />
 
             </com.google.android.material.button.MaterialButtonToggleGroup>
 
-            <!-- Height Section -->
+
+            <!-- ================================================= -->
+            <!-- HEIGHT SECTION -->
+            <!-- ================================================= -->
+
             <TextView
                 android:id="@+id/tvHeightLabel"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_lg"
                 android:text="Height (cm)"
                 android:textColor="@color/colorTextSecondary"
-                android:textSize="@dimen/text_body" />
+                android:textSize="@dimen/text_body"
+                android:textStyle="normal" />
 
-            <RelativeLayout
+
+            <!-- Height value + unit -->
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/spacing_xs">
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
                 <TextView
                     android:id="@+id/tvHeightValue"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_weight="1"
                     android:text="175"
                     android:textColor="@color/colorTextPrimary"
-                    android:textSize="28sp" />
+                    android:textSize="28sp"
+                    android:textStyle="normal" />
 
                 <TextView
                     android:id="@+id/tvHeightUnit"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
                     android:text="cm"
                     android:textColor="@color/colorTextSecondary"
                     android:textSize="@dimen/text_body" />
-            </RelativeLayout>
+
+            </LinearLayout>
+
+
+            <!-- Height slider -->
 
             <SeekBar
                 android:id="@+id/seekHeight"
@@ -114,47 +152,61 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_sm"
                 android:max="250"
+                android:paddingStart="0dp"
+                android:paddingEnd="0dp"
                 android:progress="175"
                 android:progressDrawable="@drawable/seekbar_track"
-                android:thumb="@drawable/seekbar_thumb"
                 android:splitTrack="false"
-                android:thumbTint="@color/colorPrimary"
-                android:paddingStart="0dp"
-                android:paddingEnd="0dp" />
+                android:thumb="@drawable/seekbar_thumb"
+                android:thumbTint="@color/colorPrimary" />
 
-            <!-- Weight Section -->
+
+            <!-- ================================================= -->
+            <!-- WEIGHT SECTION -->
+            <!-- ================================================= -->
+
             <TextView
                 android:id="@+id/tvWeightLabel"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_lg"
                 android:text="Weight (kg)"
                 android:textColor="@color/colorTextSecondary"
-                android:textSize="@dimen/text_body" />
+                android:textSize="@dimen/text_body"
+                android:textStyle="normal" />
 
-            <RelativeLayout
+
+            <!-- Weight value + unit -->
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/spacing_xs">
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
                 <TextView
                     android:id="@+id/tvWeightValue"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_weight="1"
                     android:text="68"
                     android:textColor="@color/colorTextPrimary"
-                    android:textSize="28sp" />
+                    android:textSize="28sp"
+                    android:textStyle="normal" />
 
                 <TextView
                     android:id="@+id/tvWeightUnit"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
                     android:text="kg"
                     android:textColor="@color/colorTextSecondary"
                     android:textSize="@dimen/text_body" />
-            </RelativeLayout>
+
+            </LinearLayout>
+
+
+            <!-- Weight slider -->
 
             <SeekBar
                 android:id="@+id/seekWeight"
@@ -162,91 +214,118 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_sm"
                 android:max="200"
+                android:paddingStart="0dp"
+                android:paddingEnd="0dp"
                 android:progress="68"
                 android:progressDrawable="@drawable/seekbar_track"
-                android:thumb="@drawable/seekbar_thumb"
                 android:splitTrack="false"
-                android:thumbTint="@color/colorPrimary"
-                android:paddingStart="0dp"
-                android:paddingEnd="0dp" />
+                android:thumb="@drawable/seekbar_thumb"
+                android:thumbTint="@color/colorPrimary" />
 
-            <!-- Calculate Button -->
+
+            <!-- ================================================= -->
+            <!-- CALCULATE BUTTON -->
+            <!-- ================================================= -->
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCalculateBMI"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="@dimen/spacing_xl"
-                android:text="@string/btn_calculate_bmi"
-                android:textAllCaps="false"
-                android:textSize="18sp"
-                android:textStyle="bold"
                 android:backgroundTint="@color/colorPrimary"
-                android:textColor="@color/colorTextWhite"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
+                android:text="@string/btn_calculate_bmi"
+                android:textAllCaps="false"
+                android:textColor="@color/colorTextWhite"
+                android:textSize="18sp"
+                android:textStyle="bold"
                 app:cornerRadius="12dp" />
 
-            <!-- Save Result -->
+
+            <!-- ================================================= -->
+            <!-- SAVE RESULT -->
+            <!-- ================================================= -->
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSaveBMI"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="@dimen/spacing_md"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:backgroundTint="@color/colorPrimary"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
                 android:text="@string/save_result"
                 android:textAllCaps="false"
-                android:textSize="18sp"
                 android:textColor="@color/colorTextWhite"
-                android:backgroundTint="@color/colorPrimary"
-                app:cornerRadius="12dp"
-                android:insetTop="0dp"
-                android:insetBottom="0dp" />
+                android:textSize="18sp"
+                app:cornerRadius="12dp" />
 
-            <!-- Result Section -->
+
+            <!-- ================================================= -->
+            <!-- BMI RESULT -->
+            <!-- ================================================= -->
+
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
                 android:layout_marginTop="@dimen/spacing_xl"
+                android:gravity="center"
                 android:text="@string/your_bmi"
                 android:textColor="@color/colorTextSecondary"
                 android:textSize="@dimen/text_body" />
 
+
             <TextView
                 android:id="@+id/tvBMIResult"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
+                android:gravity="center"
                 android:text="22.4"
                 android:textColor="@color/colorPrimary"
-                android:textSize="42sp" />
+                android:textSize="40sp"
+                android:textStyle="bold" />
+
 
             <TextView
                 android:id="@+id/tvBMICategory"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
+                android:gravity="center"
                 android:text="@string/bmi_normal"
                 android:textColor="@color/colorSuccess"
-                android:textSize="@dimen/text_lg" />
+                android:textSize="@dimen/text_lg"
+                android:textStyle="bold" />
 
-            <!-- BMI Scale with Indicator -->
+
+            <!-- ================================================= -->
+            <!-- BMI SCALE -->
+            <!-- ================================================= -->
+
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_xl">
 
+
+                <!-- Indicator -->
+
                 <ImageView
                     android:id="@+id/ivIndicator"
                     android:layout_width="16dp"
                     android:layout_height="16dp"
-                    android:src="@android:drawable/arrow_down_float"
                     android:contentDescription="@string/bmi_calculator"
-                    app:tint="@color/colorPrimaryDark"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
+                    android:src="@android:drawable/arrow_down_float"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintHorizontal_bias="0.5" />
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:tint="@color/colorPrimaryDark" />
+
+
+                <!-- ================================================= -->
+                <!-- SCALE -->
+                <!-- ================================================= -->
 
                 <LinearLayout
                     android:id="@+id/llScale"
@@ -255,6 +334,8 @@
                     android:layout_marginTop="4dp"
                     android:orientation="horizontal"
                     android:weightSum="4"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/ivIndicator">
 
                     <View
@@ -280,15 +361,22 @@
                         android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:background="@color/colorDanger" />
+
                 </LinearLayout>
 
-                <!-- Range Labels -->
+
+                <!-- ================================================= -->
+                <!-- RANGE LABELS -->
+                <!-- ================================================= -->
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:orientation="horizontal"
                     android:weightSum="4"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/llScale">
 
                     <TextView
@@ -296,6 +384,8 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="2dp"
                         android:text="@string/bmi_range_underweight_label"
                         android:textColor="@color/colorTextSecondary"
                         android:textSize="10sp"
@@ -306,6 +396,8 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="2dp"
                         android:text="@string/bmi_range_normal_label"
                         android:textColor="@color/colorTextSecondary"
                         android:textSize="10sp"
@@ -316,6 +408,8 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="2dp"
                         android:text="@string/bmi_range_overweight_label"
                         android:textColor="@color/colorTextSecondary"
                         android:textSize="10sp"
@@ -326,17 +420,24 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="2dp"
                         android:text="@string/bmi_range_obese_label"
                         android:textColor="@color/colorTextSecondary"
                         android:textSize="10sp"
                         android:textStyle="bold" />
+
                 </LinearLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- History -->
+
+            <!-- ================================================= -->
+            <!-- HISTORY -->
+            <!-- ================================================= -->
+
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_xl"
                 android:text="History"
@@ -344,12 +445,19 @@
                 android:textSize="@dimen/text_lg"
                 android:textStyle="bold" />
 
+
+            <!-- BMI History List -->
+
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvBmiHistory"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_sm"
-                android:nestedScrollingEnabled="false" />
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never" />
+
+
+            <!-- No History -->
 
             <TextView
                 android:id="@+id/tvNoHistory"
@@ -360,9 +468,11 @@
                 android:padding="@dimen/spacing_md"
                 android:text="No saved records yet"
                 android:textColor="@color/colorTextSecondary"
+                android:textSize="@dimen/text_body"
                 android:visibility="gone" />
 
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
 
 </LinearLayout>

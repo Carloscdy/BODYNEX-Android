@@ -11,8 +11,8 @@ import retrofit2.converter.gson.GsonConverterFactory;
 public class ApiClient {
 
     // Physical phone: use the PC's Wi-Fi IPv4 (from ipconfig). Same Wi-Fi required.
-    private static final String BASE_URL = "http://192.168.100.81:8080/";
-    // private static final String BASE_URL = "http://10.0.2.2:8080/";    // emulator only
+    private static final String BASE_URL = "http://10.251.27.42:8080/";
+//     private static final String BASE_URL = "http://10.0.2.2:8080/";    // emulator only
 
     private static Retrofit retrofit;
 

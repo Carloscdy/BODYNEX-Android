@@ -6,6 +6,7 @@
     android:background="@color/colorBackground"
     android:orientation="vertical">
 
+    <!-- Toolbar -->
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
@@ -13,9 +14,19 @@
         android:background="@color/colorBackground"
         app:navigationIcon="@drawable/ic_arrow_left"
         app:navigationIconTint="@color/colorTextPrimary">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:text="Family Invitations" android:textColor="@color/colorTextPrimary" android:textSize="18sp" android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Family Invitations"
+            android:textColor="@color/colorTextPrimary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
     </com.google.android.material.appbar.MaterialToolbar>
 
+    <!-- Invitations List -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvInvitations"
         android:layout_width="match_parent"
@@ -24,6 +35,7 @@
         android:padding="12dp"
         android:clipToPadding="false" />
 
+    <!-- Empty State -->
     <TextView
         android:id="@+id/tvEmptyInvites"
         android:layout_width="match_parent"
@@ -33,4 +45,5 @@
         android:text="No pending invitations"
         android:textColor="@color/colorTextSecondary"
         android:visibility="gone" />
+
 </LinearLayout>

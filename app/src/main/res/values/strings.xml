@@ -20,9 +20,9 @@
     <string name="welcome_back">Welcome Back! 👋</string>
     <string name="login_subtitle">Log in to continue</string>
     <string name="email">Email</string>
-    <string name="hint_email">example@gmail.com</string>
+    <string name="hint_email"> </string>
     <string name="password">Password</string>
-    <string name="hint_password">Password</string>
+    <string name="hint_password"> </string>
     <string name="btn_login">Log In</string>
     <string name="btn_google">Google</string>
     <string name="btn_phone">Phone</string>
@@ -36,19 +36,19 @@
     <string name="register_subtitle">Sign up to get started</string>
     <string name="full_name">Full Name</string>
     <string name="phone_number">Phone Number</string>
-    <string name="hint_full_name">John Doe</string>
-    <string name="hint_phone">+91 9876543210</string>
+    <string name="hint_full_name"> </string>
+    <string name="hint_phone"> </string>
     <string name="confirm_password">Confirm Password</string>
-    <string name="hint_confirm_password">Confirm Password</string>
+    <string name="hint_confirm_password"> </string>
     <string name="btn_register">Register</string>
     <string name="already_account">Already have an account? </string>
 
     <!-- User Info Setup -->
     <string name="complete_profile">Complete Your Health Profile</string>
     <string name="fill_subtitle">Fill your health details</string>
-    <string name="hint_height">175</string>
-    <string name="hint_weight">68</string>
-    <string name="hint_age">25</string>
+    <string name="hint_height"> </string>
+    <string name="hint_weight"> </string>
+    <string name="hint_age"> </string>
     <string name="label_height">Height</string>
     <string name="label_weight">Weight</string>
     <string name="label_age">Age</string>

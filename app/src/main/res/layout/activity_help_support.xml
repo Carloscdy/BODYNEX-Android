@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/colorBackground"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="@color/colorBackground">
+
+    <!-- ========================================================= -->
+    <!-- TOOLBAR                                                    -->
+    <!-- ========================================================= -->
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
@@ -13,15 +19,30 @@
         android:background="@color/colorBackground"
         app:navigationIcon="@drawable/ic_arrow_left"
         app:navigationIconTint="@color/colorTextPrimary">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_gravity="center" android:text="Help &amp; Support"
-            android:textColor="@color/colorTextPrimary" android:textSize="18sp" android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Help &amp; Support"
+            android:textColor="@color/colorTextPrimary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
     </com.google.android.material.appbar.MaterialToolbar>
 
+
+    <!-- ========================================================= -->
+    <!-- SCROLL CONTENT                                             -->
+    <!-- ========================================================= -->
+
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/helpScrollView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -29,103 +50,244 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- EMERGENCY -->
+
+            <!-- ================================================= -->
+            <!-- EMERGENCY NUMBERS                                  -->
+            <!-- ================================================= -->
+
             <androidx.cardview.widget.CardView
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                app:cardCornerRadius="18dp" app:cardElevation="3dp" app:cardBackgroundColor="@color/colorCard">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="vertical" android:padding="18dp">
-                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical">
-                        <ImageView android:layout_width="20dp" android:layout_height="20dp"
-                            android:src="@drawable/ic_heart_filled" app:tint="@color/colorDanger" android:contentDescription="emergency" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp" android:text="Emergency Numbers"
-                            android:textColor="@color/colorDanger" android:textSize="15sp" android:textStyle="bold" />
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/colorCard"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="3dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <!-- Title -->
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_heart_filled"
+                            app:tint="@color/colorDanger" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="Emergency Numbers"
+                            android:textColor="@color/colorDanger"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
                     </LinearLayout>
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp" android:orientation="horizontal">
+
+                    <!-- Emergency buttons -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnAmbulance"
-                            android:layout_width="0dp" android:layout_weight="1" android:layout_height="60dp"
-                            android:layout_marginEnd="4dp" android:text="Ambulance 102"
-                            android:textAllCaps="false" android:textSize="12sp"
+                            android:layout_width="0dp"
+                            android:layout_height="60dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="4dp"
+                            android:text="Ambulance 102"
+                            android:textAllCaps="false"
                             android:textColor="@color/colorTextWhite"
-                            app:backgroundTint="@color/colorDanger" app:cornerRadius="10dp" />
+                            android:textSize="12sp"
+                            app:backgroundTint="@color/colorDanger"
+                            app:cornerRadius="10dp" />
+
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnPolice"
-                            android:layout_width="0dp" android:layout_weight="1" android:layout_height="60dp"
-                            android:layout_marginStart="4dp" android:text="Police 100"
-                            android:textAllCaps="false" android:textSize="12sp"
+                            android:layout_width="0dp"
+                            android:layout_height="60dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="4dp"
+                            android:text="Police 100"
+                            android:textAllCaps="false"
                             android:textColor="@color/colorTextWhite"
-                            app:backgroundTint="@color/colorInfo" app:cornerRadius="10dp" />
+                            android:textSize="12sp"
+                            app:backgroundTint="@color/colorInfo"
+                            app:cornerRadius="10dp" />
+
                     </LinearLayout>
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
-            <!-- FAQ -->
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="20dp" android:layout_marginBottom="8dp"
+
+            <!-- ================================================= -->
+            <!-- FAQ                                                 -->
+            <!-- ================================================= -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp"
                 android:text="Frequently Asked Questions"
-                android:textColor="@color/colorTextPrimary" android:textSize="15sp" android:textStyle="bold" />
+                android:textColor="@color/colorTextPrimary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
 
             <androidx.cardview.widget.CardView
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                app:cardCornerRadius="18dp" app:cardElevation="2dp" app:cardBackgroundColor="@color/colorCard">
-                <LinearLayout android:id="@+id/faqContainer"
-                    android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="vertical" android:padding="6dp" />
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/colorCard"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:id="@+id/faqContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="6dp" />
+
             </androidx.cardview.widget.CardView>
 
-            <!-- TROUBLESHOOTING -->
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="20dp" android:layout_marginBottom="8dp"
+
+            <!-- ================================================= -->
+            <!-- TROUBLESHOOTING                                    -->
+            <!-- ================================================= -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp"
                 android:text="Troubleshooting"
-                android:textColor="@color/colorTextPrimary" android:textSize="15sp" android:textStyle="bold" />
+                android:textColor="@color/colorTextPrimary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
 
             <androidx.cardview.widget.CardView
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                app:cardCornerRadius="18dp" app:cardElevation="2dp" app:cardBackgroundColor="@color/colorCard">
-                <LinearLayout android:id="@+id/troubleContainer"
-                    android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="vertical" android:padding="6dp" />
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/colorCard"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:id="@+id/troubleContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="6dp" />
+
             </androidx.cardview.widget.CardView>
 
-            <!-- CONTACT -->
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="20dp" android:layout_marginBottom="8dp"
+
+            <!-- ================================================= -->
+            <!-- CONTACT US                                         -->
+            <!-- ================================================= -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp"
                 android:text="Contact Us"
-                android:textColor="@color/colorTextPrimary" android:textSize="15sp" android:textStyle="bold" />
+                android:textColor="@color/colorTextPrimary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
 
             <androidx.cardview.widget.CardView
-                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginBottom="32dp"
-                app:cardCornerRadius="18dp" app:cardElevation="2dp" app:cardBackgroundColor="@color/colorCard">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="vertical" android:padding="18dp">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/colorCard"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
                         android:text="Found a problem or have a suggestion? We'd like to hear from you."
-                        android:textColor="@color/colorTextSecondary" android:textSize="13sp" />
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp" android:orientation="horizontal">
+                        android:textColor="@color/colorTextSecondary"
+                        android:textSize="13sp" />
+
+
+                    <!-- Contact buttons -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnFeedback"
-                            android:layout_width="0dp" android:layout_weight="1" android:layout_height="60dp"
-                            android:layout_marginEnd="4dp" android:text="Send Feedback"
-                            android:textAllCaps="false" android:textSize="13sp"
+                            android:layout_width="0dp"
+                            android:layout_height="60dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="4dp"
+                            android:text="Send Feedback"
+                            android:textAllCaps="false"
                             android:textColor="@color/colorTextWhite"
-                            app:backgroundTint="@color/colorSuccess" app:cornerRadius="10dp" />
+                            android:textSize="13sp"
+                            app:backgroundTint="@color/colorSuccess"
+                            app:cornerRadius="10dp" />
+
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnReportBug"
-                            android:layout_width="0dp" android:layout_weight="1" android:layout_height="60dp"
-                            android:layout_marginStart="4dp" android:text="Report a Bug"
-                            android:textAllCaps="false" android:textSize="13sp"
+                            android:layout_width="0dp"
+                            android:layout_height="60dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="4dp"
+                            android:text="Report a Bug"
+                            android:textAllCaps="false"
                             android:textColor="@color/colorTextWhite"
-                            app:backgroundTint="@color/colorWarning" app:cornerRadius="10dp" />
+                            android:textSize="13sp"
+                            app:backgroundTint="@color/colorWarning"
+                            app:cornerRadius="10dp" />
+
                     </LinearLayout>
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
+
+
+            <!-- Bottom spacing -->
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="24dp" />
+
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
+
 </LinearLayout>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
@@ -8,55 +9,67 @@
     android:background="@color/colorSplashBg"
     tools:context=".activities.SplashActivity">
 
-    <!-- Full-bleed splash image: centerCrop ensures it fills all screen sizes (Tablet, Foldable, Desktop) -->
+    <!-- Full screen splash background -->
     <ImageView
         android:id="@+id/imgSplash"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:scaleType="centerCrop"
         android:src="@drawable/splash_bg1"
+        android:scaleType="centerCrop"
         android:contentDescription="@null"
         android:importantForAccessibility="no"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Loading area: Using constraints to keep it visible on all devices -->
-    <LinearLayout
+    <!-- Bottom loading section -->
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/loadingContainer"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:background="#33000000"
-        android:gravity="center_horizontal"
-        android:orientation="vertical"
-        android:paddingTop="24dp"
-        android:paddingBottom="64dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="48dp"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintBottom_toBottomOf="parent">
 
+        <!-- Responsive progress bar -->
         <ProgressBar
             android:id="@+id/progressBar"
             style="@style/Widget.AppCompat.ProgressBar.Horizontal"
-            android:layout_width="280dp"
+            android:layout_width="0dp"
             android:layout_height="4dp"
             android:indeterminate="false"
             android:max="100"
             android:progress="0"
-            android:progressDrawable="@drawable/splash_progress" />
+            android:progressDrawable="@drawable/splash_progress"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.78" />
 
+        <!-- Loading text -->
         <TextView
             android:id="@+id/txtLoading"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="14dp"
             android:alpha="0.9"
             android:letterSpacing="0.08"
             android:text="@string/loading"
             android:textColor="@color/colorTextWhite"
             android:textSize="15sp"
-            android:textStyle="bold" />
-    </LinearLayout>
+            android:textStyle="bold"
+            android:gravity="center"
+            app:layout_constraintTop_toBottomOf="@id/progressBar"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

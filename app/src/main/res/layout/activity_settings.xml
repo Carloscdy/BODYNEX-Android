@@ -1,241 +1,659 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/colorBackground"
     android:orientation="vertical">
 
+    <!-- ==================== TOOLBAR ==================== -->
+
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/colorBackground"
+        android:elevation="0dp"
         app:navigationIcon="@drawable/ic_arrow_left"
         app:navigationIconTint="@color/colorTextPrimary">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_gravity="center" android:text="Settings"
-            android:textColor="@color/colorTextPrimary" android:textSize="18sp" android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:maxWidth="240dp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="Settings"
+            android:textColor="@color/colorTextPrimary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
     </com.google.android.material.appbar.MaterialToolbar>
+
+
+    <!-- ==================== SCROLLABLE CONTENT ==================== -->
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="32dp">
 
+
+            <!-- ===================================================== -->
             <!-- HEALTH GOALS -->
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp" android:text="Daily Health Goals"
-                android:textColor="@color/colorTextPrimary" android:textSize="15sp" android:textStyle="bold" />
+            <!-- ===================================================== -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="Daily Health Goals"
+                android:textColor="@color/colorTextPrimary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
 
             <androidx.cardview.widget.CardView
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                app:cardCornerRadius="18dp" app:cardElevation="3dp" app:cardBackgroundColor="@color/colorCard">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="vertical" android:padding="18dp">
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/colorCard"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="3dp">
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical">
-                        <ImageView android:layout_width="22dp" android:layout_height="22dp"
-                            android:src="@drawable/ic_water_drop" app:tint="@color/colorWater" android:contentDescription="water" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:layout_marginStart="12dp"
-                            android:text="Water (litres)" android:textColor="@color/colorTextPrimary" android:textSize="14sp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp">
+
+
+                    <!-- WATER -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="52dp"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="water"
+                            android:src="@drawable/ic_water_drop"
+                            app:tint="@color/colorWater" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="12dp"
+                            android:maxLines="2"
+                            android:text="Water (litres)"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textSize="14sp" />
+
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etWaterGoal"
-                            android:layout_width="80dp" android:layout_height="wrap_content"
-                            android:inputType="numberDecimal" android:gravity="end"
-                            android:maxLines="1" android:textColor="@color/colorWater"
-                            android:textStyle="bold" android:background="@null" />
+                            android:layout_width="76dp"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:gravity="end|center_vertical"
+                            android:inputType="numberDecimal"
+                            android:maxLines="1"
+                            android:textColor="@color/colorWater"
+                            android:textStyle="bold"
+                            android:background="@null" />
+
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp"
-                        android:background="@color/colorDivider" android:layout_marginVertical="10dp" />
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical">
-                        <ImageView android:layout_width="22dp" android:layout_height="22dp"
-                            android:src="@drawable/ic_heart_filled" app:tint="@color/colorDanger" android:contentDescription="calories" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:layout_marginStart="12dp"
-                            android:text="Calories burned (kcal)" android:textColor="@color/colorTextPrimary" android:textSize="14sp" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="6dp"
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- CALORIES -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="52dp"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="calories"
+                            android:src="@drawable/ic_heart_filled"
+                            app:tint="@color/colorDanger" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="12dp"
+                            android:maxLines="2"
+                            android:text="Calories burned (kcal)"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textSize="14sp" />
+
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etCalorieGoal"
-                            android:layout_width="80dp" android:layout_height="wrap_content"
-                            android:inputType="number" android:gravity="end"
-                            android:maxLines="1" android:textColor="@color/colorDanger"
-                            android:textStyle="bold" android:background="@null" />
+                            android:layout_width="76dp"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:gravity="end|center_vertical"
+                            android:inputType="number"
+                            android:maxLines="1"
+                            android:textColor="@color/colorDanger"
+                            android:textStyle="bold"
+                            android:background="@null" />
+
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp"
-                        android:background="@color/colorDivider" android:layout_marginVertical="10dp" />
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical">
-                        <ImageView android:layout_width="22dp" android:layout_height="22dp"
-                            android:src="@drawable/footstep" app:tint="@color/colorSteps" android:contentDescription="steps" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:layout_marginStart="12dp"
-                            android:text="Steps" android:textColor="@color/colorTextPrimary" android:textSize="14sp" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="6dp"
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- STEPS -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="52dp"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="steps"
+                            android:src="@drawable/footstep"
+                            app:tint="@color/colorSteps" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="12dp"
+                            android:maxLines="2"
+                            android:text="Steps"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textSize="14sp" />
+
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etStepGoal"
-                            android:layout_width="90dp" android:layout_height="wrap_content"
-                            android:inputType="number" android:gravity="end"
-                            android:maxLines="1" android:textColor="@color/colorSteps"
-                            android:textStyle="bold" android:background="@null" />
+                            android:layout_width="76dp"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:gravity="end|center_vertical"
+                            android:inputType="number"
+                            android:maxLines="1"
+                            android:textColor="@color/colorSteps"
+                            android:textStyle="bold"
+                            android:background="@null" />
+
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp"
-                        android:background="@color/colorDivider" android:layout_marginVertical="10dp" />
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical">
-                        <ImageView android:layout_width="22dp" android:layout_height="22dp"
-                            android:src="@drawable/dream" app:tint="@color/colorSleep" android:contentDescription="sleep" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:layout_marginStart="12dp"
-                            android:text="Sleep (hours)" android:textColor="@color/colorTextPrimary" android:textSize="14sp" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="6dp"
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- SLEEP -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="52dp"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="sleep"
+                            android:src="@drawable/dream"
+                            app:tint="@color/colorSleep" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="12dp"
+                            android:maxLines="2"
+                            android:text="Sleep (hours)"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textSize="14sp" />
+
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etSleepGoal"
-                            android:layout_width="80dp" android:layout_height="wrap_content"
-                            android:inputType="numberDecimal" android:gravity="end"
-                            android:maxLines="1" android:textColor="@color/colorSleep"
-                            android:textStyle="bold" android:background="@null" />
+                            android:layout_width="76dp"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:gravity="end|center_vertical"
+                            android:inputType="numberDecimal"
+                            android:maxLines="1"
+                            android:textColor="@color/colorSleep"
+                            android:textStyle="bold"
+                            android:background="@null" />
+
                     </LinearLayout>
+
+
+                    <!-- SAVE GOALS -->
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSaveGoals"
-                        android:layout_width="match_parent" android:layout_height="60dp"
-                        android:layout_marginTop="16dp" android:text="Save Goals"
-                        android:textAllCaps="false" android:textColor="@color/colorTextWhite"
-                        app:backgroundTint="@color/colorSuccess" app:cornerRadius="12dp" />
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="54dp"
+                        android:layout_marginTop="16dp"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:text="Save Goals"
+                        android:textAllCaps="false"
+                        android:textColor="@color/colorTextWhite"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/colorSuccess"
+                        app:cornerRadius="12dp" />
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
+
+            <!-- ===================================================== -->
             <!-- APP BEHAVIOUR -->
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="20dp" android:layout_marginBottom="8dp" android:text="App Behaviour"
-                android:textColor="@color/colorTextPrimary" android:textSize="15sp" android:textStyle="bold" />
+            <!-- ===================================================== -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp"
+                android:text="App Behaviour"
+                android:textColor="@color/colorTextPrimary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
 
             <androidx.cardview.widget.CardView
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                app:cardCornerRadius="18dp" app:cardElevation="2dp" app:cardBackgroundColor="@color/colorCard">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="vertical" android:padding="4dp">
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/colorCard"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp">
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical" android:padding="14dp">
-                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:orientation="vertical">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                android:text="Keep screen on while walking" android:textColor="@color/colorTextPrimary" android:textSize="14sp" />
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                android:text="Prevents GPS tracking from pausing" android:textColor="@color/colorTextSecondary" android:textSize="11sp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+
+
+                    <!-- KEEP SCREEN ON -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="72dp"
+                        android:orientation="horizontal"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingEnd="12dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:maxLines="2"
+                                android:text="Keep screen on while walking"
+                                android:textColor="@color/colorTextPrimary"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:maxLines="2"
+                                android:text="Prevents GPS tracking from pausing"
+                                android:textColor="@color/colorTextSecondary"
+                                android:textSize="11sp" />
+
                         </LinearLayout>
-                        <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchKeepScreenOn"
-                            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:id="@+id/switchKeepScreenOn"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp"
-                        android:background="@color/colorDivider" android:layout_marginHorizontal="14dp" />
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical" android:padding="14dp">
-                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:orientation="vertical">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                android:text="Confirm before deleting" android:textColor="@color/colorTextPrimary" android:textSize="14sp" />
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                android:text="Ask before removing any record" android:textColor="@color/colorTextSecondary" android:textSize="11sp" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="14dp"
+                        android:layout_marginEnd="14dp"
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- CONFIRM DELETE -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="72dp"
+                        android:orientation="horizontal"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingEnd="12dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:maxLines="2"
+                                android:text="Confirm before deleting"
+                                android:textColor="@color/colorTextPrimary"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:maxLines="2"
+                                android:text="Ask before removing any record"
+                                android:textColor="@color/colorTextSecondary"
+                                android:textSize="11sp" />
+
                         </LinearLayout>
-                        <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchConfirmDelete"
-                            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:id="@+id/switchConfirmDelete"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+
                     </LinearLayout>
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
+
+            <!-- ===================================================== -->
             <!-- DATA & STORAGE -->
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="20dp" android:layout_marginBottom="8dp" android:text="Data &amp; Storage"
-                android:textColor="@color/colorTextPrimary" android:textSize="15sp" android:textStyle="bold" />
+            <!-- ===================================================== -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp"
+                android:text="Data &amp; Storage"
+                android:textColor="@color/colorTextPrimary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
 
             <androidx.cardview.widget.CardView
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                app:cardCornerRadius="18dp" app:cardElevation="2dp" app:cardBackgroundColor="@color/colorCard">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="vertical" android:padding="4dp">
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/colorCard"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp">
 
-                    <LinearLayout android:id="@+id/rowClearCache"
-                        android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical" android:padding="14dp"
-                        android:background="?attr/selectableItemBackground" android:clickable="true" android:focusable="true">
-                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:orientation="vertical">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                android:text="Clear cached data" android:textColor="@color/colorTextPrimary" android:textSize="14sp" />
-                            <TextView android:id="@+id/tvCacheSize" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                android:text="0 KB" android:textColor="@color/colorTextSecondary" android:textSize="11sp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+
+
+                    <!-- CLEAR CACHE -->
+
+                    <LinearLayout
+                        android:id="@+id/rowClearCache"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:minHeight="68dp"
+                        android:orientation="horizontal"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingEnd="12dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:maxLines="2"
+                                android:text="Clear cached data"
+                                android:textColor="@color/colorTextPrimary"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:id="@+id/tvCacheSize"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:text="0 KB"
+                                android:textColor="@color/colorTextSecondary"
+                                android:textSize="11sp" />
+
                         </LinearLayout>
-                        <ImageView android:layout_width="18dp" android:layout_height="18dp"
-                            android:src="@drawable/ic_arrow_right" app:tint="@color/colorTextSecondary" android:contentDescription="" />
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription=""
+                            android:src="@drawable/ic_arrow_right"
+                            app:tint="@color/colorTextSecondary" />
+
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp"
-                        android:background="@color/colorDivider" android:layout_marginHorizontal="14dp" />
 
-                    <LinearLayout android:id="@+id/rowExportData"
-                        android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical" android:padding="14dp"
-                        android:background="?attr/selectableItemBackground" android:clickable="true" android:focusable="true">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:text="Export my health report"
-                            android:textColor="@color/colorTextPrimary" android:textSize="14sp" />
-                        <ImageView android:layout_width="18dp" android:layout_height="18dp"
-                            android:src="@drawable/ic_arrow_right" app:tint="@color/colorTextSecondary" android:contentDescription="" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="14dp"
+                        android:layout_marginEnd="14dp"
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- EXPORT DATA -->
+
+                    <LinearLayout
+                        android:id="@+id/rowExportData"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:minHeight="60dp"
+                        android:orientation="horizontal"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:maxLines="2"
+                            android:text="Export my health report"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textSize="14sp" />
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription=""
+                            android:src="@drawable/ic_arrow_right"
+                            app:tint="@color/colorTextSecondary" />
+
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp"
-                        android:background="@color/colorDivider" android:layout_marginHorizontal="14dp" />
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:orientation="horizontal" android:gravity="center_vertical" android:padding="14dp">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                            android:layout_weight="1" android:text="App version"
-                            android:textColor="@color/colorTextPrimary" android:textSize="14sp" />
-                        <TextView android:id="@+id/tvAppVersion" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="1.0" android:textColor="@color/colorTextSecondary" android:textSize="13sp" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="14dp"
+                        android:layout_marginEnd="14dp"
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- APP VERSION -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="60dp"
+                        android:orientation="horizontal"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="App version"
+                            android:textColor="@color/colorTextPrimary"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tvAppVersion"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="1.0"
+                            android:textColor="@color/colorTextSecondary"
+                            android:textSize="13sp" />
+
                     </LinearLayout>
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
+
+            <!-- ===================================================== -->
             <!-- DANGER ZONE -->
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="20dp" android:layout_marginBottom="8dp" android:text="Danger Zone"
-                android:textColor="@color/colorDanger" android:textSize="15sp" android:textStyle="bold" />
+            <!-- ===================================================== -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp"
+                android:text="Danger Zone"
+                android:textColor="@color/colorDanger"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
 
             <androidx.cardview.widget.CardView
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginBottom="32dp"
-                app:cardCornerRadius="18dp" app:cardElevation="2dp" app:cardBackgroundColor="@color/colorCard">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="vertical" android:padding="18dp">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/colorCard"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineSpacingExtra="3dp"
                         android:text="Deleting your account permanently removes your profile, health records, reminders and family links. This cannot be undone."
-                        android:textColor="@color/colorTextSecondary" android:textSize="12sp" />
+                        android:textColor="@color/colorTextSecondary"
+                        android:textSize="12sp" />
+
+
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnDeleteAccount"
-                        android:layout_width="match_parent" android:layout_height="60dp"
-                        android:layout_marginTop="14dp" android:text="Delete My Account"
-                        android:textAllCaps="false" android:textColor="@color/colorTextWhite"
-                        app:backgroundTint="@color/colorDanger" app:cornerRadius="12dp" />
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="54dp"
+                        android:layout_marginTop="14dp"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:text="Delete My Account"
+                        android:textAllCaps="false"
+                        android:textColor="@color/colorTextWhite"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/colorDanger"
+                        app:cornerRadius="12dp" />
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
+
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
+
 </LinearLayout>

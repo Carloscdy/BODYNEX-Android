@@ -1,74 +1,271 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/colorBackground"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="@color/colorBackground">
+
+    <!-- ==================== TOOLBAR ==================== -->
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/colorBackground"
+        android:elevation="0dp"
         app:navigationIcon="@drawable/ic_arrow_left"
         app:navigationIconTint="@color/colorTextPrimary">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_gravity="center" android:text="Terms &amp; Conditions"
-            android:textColor="@color/colorTextPrimary" android:textSize="18sp" android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:maxWidth="250dp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="Terms &amp; Conditions"
+            android:textColor="@color/colorTextPrimary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
     </com.google.android.material.appbar.MaterialToolbar>
+
+
+    <!-- ==================== SCROLLABLE CONTENT ==================== -->
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingStart="@dimen/spacing_md"
+            android:paddingEnd="@dimen/spacing_md"
+            android:paddingTop="@dimen/spacing_md"
+            android:paddingBottom="@dimen/spacing_lg">
+
+
+            <!-- ==================== TERMS CARD ==================== -->
 
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="32dp"
+                app:cardBackgroundColor="@color/colorCard"
                 app:cardCornerRadius="20dp"
-                app:cardElevation="3dp"
-                app:cardBackgroundColor="@color/colorCard">
+                app:cardElevation="3dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:paddingStart="@dimen/spacing_md"
+                    android:paddingEnd="@dimen/spacing_md"
+                    android:paddingTop="20dp"
+                    android:paddingBottom="20dp">
 
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1. Acceptance of Terms" android:textColor="@color/colorTextPrimary" android:textStyle="bold" android:textSize="15sp" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" android:text="By creating an account and using BODYNEX, you agree to these terms. If you do not agree, please stop using the app." android:textColor="@color/colorTextSecondary" android:textSize="14sp" />
 
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="2. Not Medical Advice" android:textColor="@color/colorTextPrimary" android:textStyle="bold" android:textSize="15sp" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" android:text="BODYNEX is a personal health tracking tool. BMI values, risk predictions, health scores and reminders are informational estimates only and are not a diagnosis. Always consult a qualified doctor for medical decisions. In an emergency, contact your local emergency service immediately." android:textColor="@color/colorTextSecondary" android:textSize="14sp" />
+                    <!-- ================================================= -->
+                    <!-- 1. ACCEPTANCE OF TERMS -->
+                    <!-- ================================================= -->
 
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="3. Your Account" android:textColor="@color/colorTextPrimary" android:textStyle="bold" android:textSize="15sp" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" android:text="You are responsible for keeping your password secure and for all activity on your account. Please provide accurate health information, as inaccurate data will produce inaccurate results." android:textColor="@color/colorTextSecondary" android:textSize="14sp" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:maxLines="2"
+                        android:text="1. Acceptance of Terms"
+                        android:textColor="@color/colorTextPrimary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
 
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="4. Your Data" android:textColor="@color/colorTextPrimary" android:textStyle="bold" android:textSize="15sp" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" android:text="Your health records are stored on the BODYNEX server and linked to your account. Passwords are stored in encrypted form and are never visible to anyone, including the developer. Your data is not sold or shared with advertisers." android:textColor="@color/colorTextSecondary" android:textSize="14sp" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingExtra="3dp"
+                        android:text="By creating an account and using BODYNEX, you agree to these terms. If you do not agree, please stop using the app."
+                        android:textColor="@color/colorTextSecondary"
+                        android:textSize="14sp" />
 
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="5. Family Monitoring" android:textColor="@color/colorTextPrimary" android:textStyle="bold" android:textSize="15sp" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" android:text="A family member can only see your health information after you accept their invitation. You may decline an invitation at any time, and either side can remove the link, which immediately stops any further sharing." android:textColor="@color/colorTextSecondary" android:textSize="14sp" />
 
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="6. Permissions" android:textColor="@color/colorTextPrimary" android:textStyle="bold" android:textSize="15sp" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" android:text="Location is used only while you are actively tracking a walk. Camera and photo access are used only when you choose a profile picture. Notification permission is used to deliver the reminders you create." android:textColor="@color/colorTextSecondary" android:textSize="14sp" />
+                    <!-- ================================================= -->
+                    <!-- 2. NOT MEDICAL ADVICE -->
+                    <!-- ================================================= -->
 
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="7. Limitation of Liability" android:textColor="@color/colorTextPrimary" android:textStyle="bold" android:textSize="15sp" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" android:text="BODYNEX is provided as an academic project on an as-is basis. The developer is not liable for any health outcome, data loss, or decision made based on information shown in the app." android:textColor="@color/colorTextSecondary" android:textSize="14sp" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:maxLines="2"
+                        android:text="2. Not Medical Advice"
+                        android:textColor="@color/colorTextPrimary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/colorDivider" android:layout_marginVertical="18dp" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingExtra="3dp"
+                        android:text="BODYNEX is a personal health tracking tool. BMI values, risk predictions, health scores and reminders are informational estimates only and are not a diagnosis. Always consult a qualified doctor for medical decisions. In an emergency, contact your local emergency service immediately."
+                        android:textColor="@color/colorTextSecondary"
+                        android:textSize="14sp" />
 
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Last updated: July 2026" android:textColor="@color/colorTextSecondary" android:textSize="12sp" />
+
+                    <!-- ================================================= -->
+                    <!-- 3. YOUR ACCOUNT -->
+                    <!-- ================================================= -->
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:maxLines="2"
+                        android:text="3. Your Account"
+                        android:textColor="@color/colorTextPrimary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingExtra="3dp"
+                        android:text="You are responsible for keeping your password secure and for all activity on your account. Please provide accurate health information, as inaccurate data will produce inaccurate results."
+                        android:textColor="@color/colorTextSecondary"
+                        android:textSize="14sp" />
+
+
+                    <!-- ================================================= -->
+                    <!-- 4. YOUR DATA -->
+                    <!-- ================================================= -->
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:maxLines="2"
+                        android:text="4. Your Data"
+                        android:textColor="@color/colorTextPrimary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingExtra="3dp"
+                        android:text="Your health records are stored on the BODYNEX server and linked to your account. Passwords are stored in encrypted form and are never visible to anyone, including the developer. Your data is not sold or shared with advertisers."
+                        android:textColor="@color/colorTextSecondary"
+                        android:textSize="14sp" />
+
+
+                    <!-- ================================================= -->
+                    <!-- 5. FAMILY MONITORING -->
+                    <!-- ================================================= -->
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:maxLines="2"
+                        android:text="5. Family Monitoring"
+                        android:textColor="@color/colorTextPrimary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingExtra="3dp"
+                        android:text="A family member can only see your health information after you accept their invitation. You may decline an invitation at any time, and either side can remove the link, which immediately stops any further sharing."
+                        android:textColor="@color/colorTextSecondary"
+                        android:textSize="14sp" />
+
+
+                    <!-- ================================================= -->
+                    <!-- 6. PERMISSIONS -->
+                    <!-- ================================================= -->
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:maxLines="2"
+                        android:text="6. Permissions"
+                        android:textColor="@color/colorTextPrimary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingExtra="3dp"
+                        android:text="Location is used only while you are actively tracking a walk. Camera and photo access are used only when you choose a profile picture. Notification permission is used to deliver the reminders you create."
+                        android:textColor="@color/colorTextSecondary"
+                        android:textSize="14sp" />
+
+
+                    <!-- ================================================= -->
+                    <!-- 7. LIMITATION OF LIABILITY -->
+                    <!-- ================================================= -->
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:maxLines="2"
+                        android:text="7. Limitation of Liability"
+                        android:textColor="@color/colorTextPrimary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingExtra="3dp"
+                        android:text="BODYNEX is provided as an academic project on an as-is basis. The developer is not liable for any health outcome, data loss, or decision made based on information shown in the app."
+                        android:textColor="@color/colorTextSecondary"
+                        android:textSize="14sp" />
+
+
+                    <!-- ==================== DIVIDER ==================== -->
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="18dp"
+                        android:layout_marginBottom="16dp"
+                        android:background="@color/colorDivider" />
+
+
+                    <!-- ==================== LAST UPDATED ==================== -->
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Last updated: July 2026"
+                        android:textColor="@color/colorTextSecondary"
+                        android:textSize="12sp" />
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
+
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
+
 </LinearLayout>
