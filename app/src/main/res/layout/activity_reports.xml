@@ -67,8 +67,8 @@
             <!-- ==================== SCORE GAUGE ==================== -->
 
             <FrameLayout
-                android:layout_width="min(200dp, 70vw)"
-                android:layout_height="min(200dp, 70vw)"
+                android:layout_width="200dp"
+                android:layout_height="200dp"
                 android:layout_marginTop="12dp"
                 android:layout_gravity="center">
 
@@ -103,7 +103,7 @@
                             android:layout_height="wrap_content"
                             android:text="0"
                             android:textColor="@color/colorTextPrimary"
-                            android:textSize="clamp(42sp, 14vw, 56sp)"
+                            android:textSize="48sp"
                             android:textStyle="bold" />
 
                         <TextView
